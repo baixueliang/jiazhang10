@@ -1,0 +1,300 @@
+{
+  "_说明": "雷达的源清单。机器读这个文件决定去哪儿爬；status 由 discover.py 每天实测回写，不准手改 last_ok。",
+  "_字段": {
+    "name": "源名，人看的",
+    "url": "带 {kw} 的模板，没关键词就留空",
+    "kind": "json / rss / html",
+    "course": "给哪门课供货：热点 / 对标 / 读者原话 / 写法 / 开源 / 机会",
+    "use_in_daily": "true=每天跑；false=只在对应课程那天跑",
+    "adapter": "sources.py 里的解析函数名；空表示只探测不采"
+  },
+  "sources": [
+    {
+      "name": "百度热搜",
+      "url": "https://top.baidu.com/api/board?platform=wise&tab=realtime",
+      "kind": "json",
+      "course": "热点",
+      "use_in_daily": true,
+      "adapter": "fetch_hot",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 30,
+        "latency": 0.2,
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "头条热榜",
+      "url": "https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc",
+      "kind": "json",
+      "course": "热点",
+      "use_in_daily": true,
+      "adapter": "fetch_toutiao_hot",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 40,
+        "latency": 0.2,
+        "note": "民生政策多，给阿呆与头条",
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "澎湃右侧栏",
+      "url": "https://cache.thepaper.cn/contentapi/wwwIndex/rightSidebar",
+      "kind": "json",
+      "course": "对标",
+      "use_in_daily": true,
+      "adapter": "fetch_thepaper",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 20,
+        "latency": 0.1,
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "Google News（按关键词）",
+      "url": "https://news.google.com/rss/search?q={kw}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "kind": "rss",
+      "course": "对标",
+      "use_in_daily": true,
+      "adapter": "fetch_googlenews",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 6,
+        "latency": 3.7,
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "少数派 RSS",
+      "url": "https://sspai.com/feed",
+      "kind": "rss",
+      "course": "写法",
+      "use_in_daily": false,
+      "adapter": "fetch_rss",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 10,
+        "latency": 0.2,
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "Product Hunt",
+      "url": "https://www.producthunt.com/feed",
+      "kind": "rss",
+      "course": "机会",
+      "use_in_daily": false,
+      "adapter": "fetch_rss",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 10,
+        "latency": 1.2,
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "Hacker News",
+      "url": "https://hacker-news.firebaseio.com/v0/topstories.json",
+      "kind": "json",
+      "course": "开源",
+      "use_in_daily": false,
+      "adapter": "fetch_hn",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 10,
+        "latency": 17.6,
+        "note": "英文，只取标题，链接要再拼",
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "微博热搜",
+      "url": "https://weibo.com/ajax/side/hotSearch",
+      "kind": "json",
+      "course": "热点",
+      "use_in_daily": true,
+      "adapter": "fetch_weibo_hot",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 30,
+        "latency": 0.2,
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "知乎热榜",
+      "url": "https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total?limit=20",
+      "kind": "json",
+      "course": "读者原话",
+      "use_in_daily": true,
+      "adapter": "fetch_zhihu_hot",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 30,
+        "latency": 2.1,
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "微信公告",
+      "url": "https://mp.weixin.qq.com/cgi-bin/announce?action=getannouncementlist&token=&lang=zh_CN&f=json&ajax=1",
+      "kind": "json",
+      "course": "情报",
+      "use_in_daily": true,
+      "adapter": "fetch_wx_announce",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 12,
+        "latency": 0.2,
+        "note": "",
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "头条号重要通知",
+      "url": "https://mp.toutiao.com/api/msg/v1/list/?aid=13&app_name=news_article&from=pgc_important",
+      "kind": "json",
+      "course": "情报",
+      "use_in_daily": true,
+      "adapter": "fetch_toutiao_notice",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 0,
+        "latency": 0.2,
+        "note": "要登录态；有重要通知才出条目，空=链路通",
+        "note_auto": ""
+      },
+      "empty_ok": true
+    },
+    {
+      "name": "图法·谷歌新闻（图片排版）",
+      "url": "https://news.google.com/rss/search?q=图片排版&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "kind": "rss",
+      "course": "图法",
+      "use_in_daily": true,
+      "adapter": "fetch_googlenews",
+      "kw": "图片排版",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 6,
+        "latency": 2.7,
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "图法·谷歌新闻（版式设计）",
+      "url": "https://news.google.com/rss/search?q=版式设计 图片&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "kind": "rss",
+      "course": "图法",
+      "use_in_daily": true,
+      "adapter": "fetch_googlenews",
+      "kw": "版式设计 图片",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 6,
+        "latency": 2.4,
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "图法·谷歌新闻（海报图文）",
+      "url": "https://news.google.com/rss/search?q=海报 图文 排版&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "kind": "rss",
+      "course": "图法",
+      "use_in_daily": true,
+      "adapter": "fetch_googlenews",
+      "kw": "海报 图文 排版",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 6,
+        "latency": 2.2,
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "图法·谷歌新闻（小红书排版）",
+      "url": "https://news.google.com/rss/search?q=小红书 图文 排版&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "kind": "rss",
+      "course": "图法",
+      "use_in_daily": true,
+      "adapter": "fetch_googlenews",
+      "kw": "小红书 图文 排版",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 6,
+        "latency": 2.0,
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "图法·谷歌新闻（图片边框）",
+      "url": "https://news.google.com/rss/search?q=图片+边框+设计&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "kind": "rss",
+      "course": "图法",
+      "use_in_daily": true,
+      "adapter": "fetch_googlenews",
+      "kw": "图片 边框 设计",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 6,
+        "latency": 3.0,
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "图法·谷歌新闻（异形裁切）",
+      "url": "https://news.google.com/rss/search?q=异形+裁切+图片+设计&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "kind": "rss",
+      "course": "图法",
+      "use_in_daily": true,
+      "adapter": "fetch_googlenews",
+      "kw": "异形 裁切 图片 设计",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 6,
+        "latency": 2.0,
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "图法·谷歌新闻（拼贴叠压）",
+      "url": "https://news.google.com/rss/search?q=拼贴+照片+排版+设计&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "kind": "rss",
+      "course": "图法",
+      "use_in_daily": true,
+      "adapter": "fetch_googlenews",
+      "kw": "拼贴 照片 排版 设计",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 6,
+        "latency": 2.2,
+        "note_auto": ""
+      }
+    },
+    {
+      "name": "图法·谷歌新闻（杂志版式）",
+      "url": "https://news.google.com/rss/search?q=杂志+版式+图片+排版&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "kind": "rss",
+      "course": "图法",
+      "use_in_daily": true,
+      "adapter": "fetch_googlenews",
+      "kw": "杂志 版式 图片 排版",
+      "status": {
+        "last_ok": "2026-12-09",
+        "items": 6,
+        "latency": 1.7,
+        "note_auto": ""
+      }
+    }
+  ],
+  "growth": {
+    "_说明": "源不够用的时候去哪儿找新源。周日复盘时跑一次 discover.py --grow。",
+    "directions": [
+      "公开榜单接口：先看有没有现成 JSON，能用就不抓页面",
+      "同行常去的站：搜同类账号/同题材站点，看它们的 RSS 还开着没",
+      "开源聚合项目：RSSHub、news-aggregator 这类项目的 README 里常列几十个源，挑跟我们八门课对得上的"
+    ]
+  }
+}

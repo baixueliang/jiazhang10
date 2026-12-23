@@ -1,0 +1,55 @@
+{
+ "account": "jiazhang10",
+ "issue": "2026-12-17-006",
+ "cards": [
+  {
+   "file": "slides/slide-01.png",
+   "element": "struct-hero-img",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "封面：满幅实拍压顶（作业本＋黑屏手机，无人脸），左上芥末胶带签「先别收手机」，纸面大标题写动作（先让他说三句 / 再开手机），底部深墨结论条＋三条清单预告；IP 新动作「举纸细看」立在右下"
+  },
+  {
+   "file": "slides/slide-02.png",
+   "element": "struct-dialog",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "对话体三句：他「写完了。」／你「这句岁月静好，你自己想的？」／他「……你又不信我。」；下接作文本内页实拍（红笔批注）与深墨条「一小时·六百字 问法不对，第一句就吵起来了」"
+  },
+  {
+   "file": "slides/slide-03.png",
+   "element": "struct-fill-lines",
+   "is_new": true,
+   "borrowed": "—",
+   "shape": "口述三句格：三行横格纵排，每行左一枚芥末编号（①②③），右一句口述句头＋一条虚线待填横线＋一行小字提示；底下一句「三句说完，再开手机」"
+  },
+  {
+   "file": "slides/slide-04.png",
+   "element": "struct-compare-2col",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "两栏对照：左栏朱边「红线·不能交出去」三条（原始观察／情感顿悟／逻辑训练），右栏墨边「绿线·可以问它」三条（找灵感／查资料／挑错字看结构）；下压出处一行（人民日报 2026-09-03 受访老师）"
+  },
+  {
+   "file": "slides/slide-05.png",
+   "element": "struct-q3",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "三问三答：三行等宽问句条，各带一行短答（原话怎么想／它哪里说错了／离开它还能讲清楚吗）；下接条文引句卡（教育部框架答记者问「不把关键判断和最终决策交给人工智能」）"
+  },
+  {
+   "file": "slides/slide-06.png",
+   "element": "struct-swap-line",
+   "is_new": true,
+   "borrowed": "—",
+   "shape": "一句换一句：上卡朱边朱字（「AI 的开头」，整句被一道朱线划掉）→ 中间虚线箭头「换成他自己说的这句」→ 下卡墨边墨字（「他自己说的」＋句尾芥末划线）；卡外右下角一行示例小字"
+  },
+  {
+   "file": "slides/slide-07.png",
+   "element": "struct-checklist",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "勾选清单收口：三条可勾横卡（先说三句／只问一句／改完问三句），下接退阶说明与报数提问条（回个数字 0/1/2/3），政策口径一行，底部深墨条压结论"
+  }
+ ]
+}

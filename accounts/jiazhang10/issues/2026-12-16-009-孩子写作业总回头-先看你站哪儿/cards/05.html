@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+@font-face{font-family:SANS;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/MiSans-Bold.ttf')}
+@font-face{font-family:SER;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/lxgw-wenkai.ttf')}
+@font-face{font-family:CUTE;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-kuaile.ttf')}
+@font-face{font-family:TITLE;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-qingke.ttf')}
+:root{--paper:#FFFDF8;--ink:#2F4A3A;--gold:#D9A13B;--goldsoft:#F6E8C9;--line:#E3DDCD;--muted:#6B7A60;--card:#FFFEFA;--sh:rgba(47,74,58,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1440px;overflow:hidden}
+body{background:var(--paper);background-image:radial-gradient(#E3DDCD 1.2px,transparent 1.2px);background-size:28px 28px;color:var(--ink);font-family:SER}
+.wrap{position:relative;width:1080px;height:1440px;padding:56px 68px 50px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:2px solid var(--ink);position:relative}
+.top span{font-family:CUTE;font-size:24px}
+.top .pg{font-family:SANS;font-size:24px;color:#B98B2C;letter-spacing:.05em}
+.top:after{content:"";position:absolute;right:0;bottom:-2px;width:120px;height:6px;background:var(--gold)}
+.kick{display:inline-block;margin-top:24px;font-family:CUTE;font-size:24px;color:#8A6A2A;background:var(--goldsoft);border-left:8px solid var(--gold);padding:5px 14px;align-self:flex-start}
+.q{border:3px solid var(--ink);background:var(--card);box-shadow:9px 10px 0 var(--sh);margin-top:16px;padding:26px 30px 28px}
+.q .idx{font-family:SANS;font-size:22px;color:#B98B2C;letter-spacing:.08em}
+.q .txt{font-family:SANS;font-size:54px;line-height:1.16;margin-top:8px}
+.opts{margin-top:20px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.opt{flex:1;display:flex;align-items:center;gap:16px;border:2px solid var(--line);background:var(--card);padding:14px 18px}
+.opt .box{width:34px;height:34px;flex:0 0 34px;border:3px solid var(--ink);background:#fff}
+.opt .lt{font-family:SANS;font-size:26px;color:#B98B2C;width:30px;flex:0 0 30px}
+.opt .w{font-size:26px;line-height:1.4}
+.opt .w small{display:block;font-size:19px;color:var(--muted);margin-top:2px}
+.opt.pick{border-color:#B98B2C;background:#FBF4E2}
+.opt.pick .box{border-color:#B98B2C;background:#FBF4E2;position:relative}
+.opt.pick .box:after{content:"✓";position:absolute;left:0;top:-8px;width:34px;text-align:center;font-family:SANS;font-size:30px;color:#B98B2C}
+.note{margin-top:18px;border-top:2px solid var(--ink);padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.note .l{font-size:21px;line-height:1.6;color:#3A4A3E;max-width:620px}
+.note .r{font-family:SANS;font-size:38px;color:#8A5A12;white-space:nowrap;line-height:1.1;text-align:right}
+.deep{margin-top:16px;background:var(--ink);color:#FBF6E6;padding:18px 26px;display:flex;align-items:center;gap:22px}
+.deep .a{font-family:CUTE;font-size:22px;color:#D9C89A;white-space:nowrap}
+.deep .b{font-family:SANS;font-size:31px;line-height:1.2}
+.deep .b em{font-style:normal;color:#F2C15E}
+.wrap>h2,.wrap>.top,.wrap>.deep,.wrap>.foot,.wrap>.axis,.wrap>.kick{flex:none}
+h2{padding-top:8px;font-weight:400}
+h1,h2,.deep .t,.cell .nm,.ask .q,.q .txt,.stx .h,.huge .x,.it .w{letter-spacing:.09em}
+</style></head><body><div class="wrap">
+<div class="top"><span>十分钟家长 · 测验长什么样</span><span class="pg">05 / 07</span></div>
+<div class="kick">上个月我把它做成了个小工具</div>
+<div style="display:flex;flex-direction:column;flex:1;min-height:0">
+<div class="q">
+  <div class="idx">第 1 题 / 共 12 题</div>
+  <div class="txt">他写作业的时候<br>你一般待在哪儿</div>
+</div>
+<div class="opts">
+  <div class="opt"><span class="box"></span><span class="lt">A</span><span class="w">就站他身后，看他写<small>他写一行，你就在他背后站一行</small></span></div>
+  <div class="opt"><span class="box"></span><span class="lt">B</span><span class="w">坐他旁边，笔一停就指<small>他还没想完，你的手已经到了</small></span></div>
+  <div class="opt pick"><span class="box"></span><span class="lt">C</span><span class="w">坐他侧后方，各干各的<small>第 1 题选这儿的，后面几题多半也在这条线上</small></span></div>
+  <div class="opt"><span class="box"></span><span class="lt">D</span><span class="w">在别的屋，隔一会儿喊一句<small>他得停下来，先听清你问什么</small></span></div>
+</div>
+<div class="note">
+  <div class="l">12 道题都问这种事：你站哪儿、什么时候开口、他说不会的时候你先做什么。按两个轴算，最后给你一格。</div>
+  <div class="r">两分钟</div>
+</div>
+<div class="deep"><span class="a">它不打分，也不评孩子</span><span class="b">只告诉你<em>现在站在哪一格</em></span></div>
+</div>
+</div></body></html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+@font-face{font-family:SANS;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/MiSans-Bold.ttf')}
+@font-face{font-family:SER;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/lxgw-wenkai.ttf')}
+@font-face{font-family:CUTE;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-kuaile.ttf')}
+@font-face{font-family:TITLE;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-qingke.ttf')}
+@font-face{font-family:XW;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-xiaowei.ttf')}
+:root{--paper:#FFFDF8;--ink:#2F4A3A;--gold:#D9A13B;--goldsoft:#F6E8C9;--line:#E3DDCD;--muted:#6B7A60;--card:#FFFEFA;--sh:rgba(47,74,58,.13);--red:#B4472F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1440px;overflow:hidden}
+body{background:var(--paper);background-image:radial-gradient(#E3DDCD 1.2px,transparent 1.2px);background-size:28px 28px;color:var(--ink);font-family:SER}
+.wrap{position:relative;width:1080px;height:1440px;padding:56px 68px 46px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:2px solid var(--ink);position:relative;flex:none}
+.top span{font-family:CUTE;font-size:24px}
+.top .pg{font-family:SANS;font-size:24px;color:#B98B2C;letter-spacing:.05em}
+.top:after{content:"";position:absolute;right:0;bottom:-2px;width:120px;height:6px;background:var(--gold)}
+.kick{align-self:flex-start;margin-top:18px;font-family:CUTE;font-size:23px;color:#8A6A2A;background:var(--goldsoft);border-left:8px solid var(--gold);padding:4px 14px}
+h2{font-family:TITLE;font-weight:400;font-size:70px;line-height:1.08;letter-spacing:.05em;margin-top:14px;color:#1E3327}
+h2 .hl{display:inline-block;border-bottom:14px solid rgba(217,161,59,.5);padding-bottom:2px}
+.deep{background:var(--ink);color:#FBF6E6;padding:16px 26px;display:flex;align-items:center;gap:22px}
+.deep .a{font-family:CUTE;font-size:22px;color:#D9C89A;white-space:nowrap}
+.deep .b{font-family:SANS;font-size:34px;line-height:1.2}
+.deep .b em{font-style:normal;color:#F2C15E}
+.next{display:flex;justify-content:space-between;align-items:center}
+.next .n{font-family:CUTE;font-size:24px;color:#B98B2C}
+.next .t{font-size:26px;color:#3A4A3E}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid var(--ink);padding-top:12px;font-family:SANS;font-size:24px;color:var(--muted)}
+</style>
+<style>
+
+body{background:#213529;background-image:radial-gradient(#2E4638 1.2px,transparent 1.2px);background-size:28px 28px;color:#FBF6E6}
+.top{border-bottom-color:#FBF6E6}
+.top span{color:#E9DFC4}
+.top .pg{color:#F2C15E}
+.top:after{background:var(--gold)}
+.kick{background:#33493B;border-left-color:var(--gold);color:#F2C15E}
+h2{color:#FBF6E6}
+h2 .hl{border-bottom-color:rgba(217,161,59,.55)}
+.lead{margin-top:16px;font-family:SANS;font-size:31px;color:#E9DFC4;letter-spacing:.02em}
+.lead b{font-weight:400;color:#F2C15E}
+.barwrap{margin-top:14px}
+.bt{margin-top:20px;display:flex;justify-content:space-between;align-items:baseline;font-family:SANS;font-size:28px;color:#E9DFC4}
+.bt em{font-style:normal;color:#F2C15E}
+.bar{display:flex;gap:8px;margin-top:10px}
+.bar .c{flex:1;height:112px;border:2px solid rgba(251,246,230,.38);display:flex;align-items:center;justify-content:center;font-family:CUTE;font-size:24px;color:rgba(251,246,230,.55)}
+.bar .c.on{background:var(--gold);border-color:var(--gold);color:#213529;font-family:SANS;font-size:30px;letter-spacing:.02em}
+.bar.b2 .c.full{background:var(--gold);border-color:var(--gold)}
+.bar.b2 .c.part{position:relative;border-color:rgba(251,246,230,.38)}
+.bar.b2 .c.part i{position:absolute;left:-2px;top:-2px;bottom:-2px;width:32%;background:var(--red);border:2px solid #E06A50}
+.cut{position:relative;height:0}
+.cutline{position:absolute;left:0;top:-126px;width:4px;height:136px;background:#FBF6E6;opacity:.9}
+.cutline span{position:absolute;left:-14px;top:-40px;font-family:CUTE;font-size:23px;color:#FBF6E6;white-space:nowrap;background:#213529;padding:0 6px}
+.legend{margin-top:16px;display:flex;gap:22px;font-size:23px;color:#D8CFB6}
+.legend i{display:inline-block;width:20px;height:20px;margin-right:8px;vertical-align:-2px}
+.legend .g i{background:var(--gold)}
+.legend .r i{background:var(--red)}
+.eq{margin-top:20px;border-top:2px solid rgba(251,246,230,.5);padding-top:14px;font-family:SANS;font-size:30px;line-height:1.5;color:#FBF6E6;letter-spacing:.01em}
+.eq b{font-weight:400;color:#F2C15E}
+.eq small{display:block;font-family:SER;font-weight:400;font-size:24px;color:#BFB79E;margin-top:6px}
+.close{margin-top:auto;background:var(--gold);color:#213529;padding:18px 26px;display:flex;align-items:center;gap:20px}
+.close .a{font-family:CUTE;font-size:22px;line-height:1.3;white-space:nowrap}
+.close .b{font-family:SANS;font-size:36px;letter-spacing:.03em}
+.foot{color:#BFB79E;border-top:2px solid rgba(251,246,230,.6)}
+.foot span:last-child{color:#F2C15E;font-family:CUTE;font-size:26px}
+
+</style></head><body><div class="wrap">
+<div class="top"><span>十分钟家长 · 十分之一条</span><span class="pg">04 / 07</span></div>
+<div class="kick">十分之一，长这样</div>
+<h2>他的体重，<br>分成 <span class="hl">十格</span></h2>
+<div class="lead">34.8 公斤 ＝ 10 格，每格 <b>3.48 公斤</b>。书包只能用其中 <b>1 格</b>。</div>
+<div class="barwrap">
+  <div class="bt"><span>他的体重 · 34.8 公斤 ＝ 10 格</span><em>书包额度 ≤ 1 格</em></div>
+  <div class="bar b1">
+    <div class="c on">书包</div>
+    <div class="c">体重</div><div class="c">体重</div><div class="c">体重</div><div class="c">体重</div><div class="c">体重</div><div class="c">体重</div><div class="c">体重</div><div class="c">体重</div><div class="c">体重</div>
+  </div>
+  <div class="bt" style="margin-top:26px"><span>今晚称的 4.6 公斤 ＝ 1.3 格</span><em>多出 0.32 格</em></div>
+  <div class="bar b2">
+    <div class="c full"></div>
+    <div class="c part"><i></i></div>
+    <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
+  </div>
+  <div class="legend"><span class="g"><i></i>书包额度：1 格</span><span class="r"><i></i>超出来的：往外拿</span></div>
+</div>
+<div class="eq">34.8 × 10% ＝ <b>3.48</b>　｜　4.6 − 3.48 ＝ 1.12 → 多出 <b>1.12 公斤</b>
+<small>例：把 34.8 和 4.6 换成你家今晚秤上的两个数；超出一格的部分，就是该往外拿的。</small></div>
+<div class="close"><div class="a">十分之一<br>＝ 体重 ÷ 10</div><div class="b">书包只占 1 格，剩下是他自己</div></div>
+<div class="foot"><span>第 006 期 · 十分钟家长</span><span>书包 ≤ 体重 × 10%</span></div>
+</div></body></html>

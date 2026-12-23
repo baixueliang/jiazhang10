@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+@font-face{font-family:SANS;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/MiSans-Bold.ttf')}
+@font-face{font-family:SER;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/lxgw-wenkai.ttf')}
+@font-face{font-family:CUTE;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-kuaile.ttf')}
+@font-face{font-family:TITLE;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-qingke.ttf')}
+@font-face{font-family:XW;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-xiaowei.ttf')}
+:root{--paper:#FFFDF8;--strip:#F4EFE0;--hole:#FFFDF8;--holeline:#DCD4BF;--ink:#2F4A3A;--deep:#1E3A2B;--gold:#D9A13B;--goldsoft:#F6E8C9;--muted:#6B7A60;--red:#B4472F;--rule:#D8D0BB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1440px;overflow:hidden}
+body{background:var(--paper);color:#22382A;font-family:SER;position:relative}
+.wrap{position:relative;width:1080px;height:1440px;overflow:hidden}
+.strip{position:absolute;left:0;top:0;bottom:0;width:92px;background:var(--strip);border-right:2px solid var(--holeline);z-index:2}
+.hole{position:absolute;left:22px;width:46px;height:46px;border-radius:50%;background:var(--hole);box-shadow:inset 0 0 0 3px var(--holeline);z-index:3}
+.content{position:relative;z-index:4;height:100%;padding:54px 64px 130px 136px;display:flex;flex-direction:column}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.kick{display:flex;align-items:center;gap:12px;font-family:SANS;font-size:24px;letter-spacing:.06em;color:#6D7C6E}
+.kick .d{display:inline-block;width:17px;height:17px;border-radius:50%;background:var(--red)}
+.pn{font-family:SANS;font-size:30px;color:var(--deep);letter-spacing:.02em}
+.pn i{font-style:normal;font-size:20px;color:#8A978B;margin-left:6px}
+h2{font-family:TITLE;font-weight:400;font-size:90px;line-height:1.1;color:var(--deep);margin-top:26px;letter-spacing:.01em}
+h2 .du{display:inline-block;background:radial-gradient(circle, #B4472F 4.5px, transparent 5.2px) 0 100%/16px 14px repeat-x;padding-bottom:14px}
+h2 .rd{color:var(--red)}
+h2 .hl{position:relative;z-index:0;display:inline-block}
+h2 .hl:after{content:"";position:absolute;left:-4px;right:-4px;bottom:14px;height:28px;background:rgba(217,161,59,.5);z-index:-1;transform:rotate(-.8deg)}
+.lead{font-family:XW;font-size:30px;color:#5E6F62;margin-top:22px;line-height:1.55}
+/* 底部撕口 */
+.tear{position:absolute;left:136px;right:64px;bottom:98px;border-top:2px dashed #C8C0A8;z-index:4}
+.ft{position:absolute;left:136px;right:64px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-family:SANS;font-size:20px;color:#7C8B7C;letter-spacing:.02em;z-index:4}
+.ft b{font-family:SANS;font-weight:400;color:var(--red)}
+.tc{display:flex;align-items:center;gap:12px;font-family:CUTE;font-size:40px;line-height:1.25;color:var(--red);transform:rotate(-1deg);margin-top:20px}
+.tc .ck{font-family:SANS;font-size:38px;color:var(--red)}
+.dot{display:inline-block;border-radius:50%;background:var(--red)}
+</style>
+<style>
+
+.ruler{margin-top:44px;display:flex;align-items:flex-end;height:92px;gap:0}
+.ruler .seg{position:relative;height:56px;display:flex;align-items:center;justify-content:center;font-family:SANS;font-size:24px;color:#FFFDF8}
+.ruler .seg.s1{width:20%;background:var(--gold);color:#2A2110}
+.ruler .seg.s2{width:40%;background:var(--ink)}
+.ruler .seg.s3{width:30%;background:var(--red)}
+.ruler .seg.s4{width:10%;background:#8A978B}
+.ruler .tick{position:absolute;bottom:-10px;left:-2px;width:3px;height:16px;background:#2F4A3A}
+.ruler .tick.r{left:auto;right:-2px}
+.ruler-lbl{display:flex;justify-content:space-between;font-family:SANS;font-size:24px;color:#5E6F62;margin-top:14px}
+.tab{margin-top:22px;border:3px solid var(--deep);background:#FFFEFA}
+.tr{display:flex;border-top:2px solid #E6DFCB}
+.tr.th{border-top:none;background:var(--deep);color:#FFFDF8;font-family:SANS;font-size:26px;letter-spacing:.05em}
+.tr .c1{flex:0 0 190px;padding:26px 20px;font-family:SANS;font-size:32px;color:var(--red);display:flex;align-items:center}
+.tr.th .c1{color:#FFFDF8;font-size:25px}
+.tr .c2{flex:1;padding:26px 12px;font-family:SER;font-size:31px;color:#1E3A2B;display:flex;align-items:center;line-height:1.4}
+.tr.th .c2{font-family:SANS;font-size:25px;color:#FFFDF8}
+.tr .c3{flex:0 0 250px;padding:26px 16px;font-family:SER;font-size:26px;color:#4C5E50;display:flex;align-items:center;border-left:2px dashed #DCD4BF;line-height:1.45}
+.tr.th .c3{font-family:SANS;font-size:25px;color:#FFFDF8}
+.tr .c2 b{font-family:SANS;font-weight:400;color:var(--red)}
+
+</style></head><body><div class="wrap"><div class="strip"></div><div class="hole" style="top:130px"></div><div class="hole" style="top:295px"></div><div class="hole" style="top:460px"></div><div class="hole" style="top:625px"></div><div class="hole" style="top:790px"></div><div class="hole" style="top:955px"></div><div class="hole" style="top:1120px"></div><div class="hole" style="top:1285px"></div>
+<div class="content">
+<div class="hd"><span class="kick"><i class="d"></i>家长十分钟 · 周末 10 分钟</span><span class="pn">06<i>/ 07</i></span></div>
+<h2>周六 10 分钟，<br>只清<span class="du">画点的题</span></h2>
+<div class="ruler">
+  <div class="seg s1"><span class="tick"></span>翻开 · 点数<span class="tick r"></span></div>
+  <div class="seg s2"><span class="tick"></span>重做一道<span class="tick r"></span></div>
+  <div class="seg s3"><span class="tick"></span>打勾 / 没对<span class="tick r"></span></div>
+  <div class="seg s4"><span class="tick"></span>停</div>
+</div>
+<div class="ruler-lbl"><span>第 0 分钟</span><span>2</span><span>6</span><span>9</span><span>10 分钟</span></div>
+<div class="tab">
+  <div class="tr th"><div class="c1">分钟</div><div class="c2">做什么</div><div class="c3">做到哪算过</div></div>
+  <div class="tr"><div class="c1">0–2</div><div class="c2">翻开卷子，数这一周的点</div><div class="c3">报个数：这周几个点</div></div>
+  <div class="tr"><div class="c1">2–6</div><div class="c2">挑一道，让他自己重做</div><div class="c3">不提示，不伸手指</div></div>
+  <div class="tr"><div class="c1">6–9</div><div class="c2">对了打勾；没对，<b>再点一个点</b></div><div class="c3">不抄十遍，不重讲</div></div>
+  <div class="tr"><div class="c1">9–10</div><div class="c2">收卷子，到点就停</div><div class="c3">剩下的留给下周六</div></div>
+</div>
+<div class="tc"><span class="ck">√</span><span>10 分钟到，就停。</span></div>
+</div>
+<div class="tear"></div>
+<div class="ft"><span>一张表：时间、动作、算过的标准</span><span><b>06</b> / 07</span></div>
+</div></body></html>

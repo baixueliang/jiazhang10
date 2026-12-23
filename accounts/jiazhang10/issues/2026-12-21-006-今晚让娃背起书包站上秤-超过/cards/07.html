@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+@font-face{font-family:SANS;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/MiSans-Bold.ttf')}
+@font-face{font-family:SER;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/lxgw-wenkai.ttf')}
+@font-face{font-family:CUTE;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-kuaile.ttf')}
+@font-face{font-family:TITLE;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-qingke.ttf')}
+@font-face{font-family:XW;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-xiaowei.ttf')}
+:root{--paper:#FFFDF8;--ink:#2F4A3A;--gold:#D9A13B;--goldsoft:#F6E8C9;--line:#E3DDCD;--muted:#6B7A60;--card:#FFFEFA;--sh:rgba(47,74,58,.13);--red:#B4472F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1440px;overflow:hidden}
+body{background:var(--paper);background-image:radial-gradient(#E3DDCD 1.2px,transparent 1.2px);background-size:28px 28px;color:var(--ink);font-family:SER}
+.wrap{position:relative;width:1080px;height:1440px;padding:56px 68px 46px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:2px solid var(--ink);position:relative;flex:none}
+.top span{font-family:CUTE;font-size:24px}
+.top .pg{font-family:SANS;font-size:24px;color:#B98B2C;letter-spacing:.05em}
+.top:after{content:"";position:absolute;right:0;bottom:-2px;width:120px;height:6px;background:var(--gold)}
+.kick{align-self:flex-start;margin-top:18px;font-family:CUTE;font-size:23px;color:#8A6A2A;background:var(--goldsoft);border-left:8px solid var(--gold);padding:4px 14px}
+h2{font-family:TITLE;font-weight:400;font-size:70px;line-height:1.08;letter-spacing:.05em;margin-top:14px;color:#1E3327}
+h2 .hl{display:inline-block;border-bottom:14px solid rgba(217,161,59,.5);padding-bottom:2px}
+.deep{background:var(--ink);color:#FBF6E6;padding:16px 26px;display:flex;align-items:center;gap:22px}
+.deep .a{font-family:CUTE;font-size:22px;color:#D9C89A;white-space:nowrap}
+.deep .b{font-family:SANS;font-size:34px;line-height:1.2}
+.deep .b em{font-style:normal;color:#F2C15E}
+.next{display:flex;justify-content:space-between;align-items:center}
+.next .n{font-family:CUTE;font-size:24px;color:#B98B2C}
+.next .t{font-size:26px;color:#3A4A3E}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid var(--ink);padding-top:12px;font-family:SANS;font-size:24px;color:var(--muted)}
+</style>
+<style>
+
+.hd07{position:relative;margin-top:20px;padding-right:150px}
+.hd07 h2{font-family:SANS;font-weight:700;font-size:62px;line-height:1.12;letter-spacing:.04em;color:#1E3327;border-bottom:none;margin-top:0}
+.hd07 h2 .hl{display:inline-block;background:linear-gradient(transparent 62%,rgba(217,161,59,.55) 62%);border-bottom:none;padding-bottom:0}
+.seal{position:absolute;right:4px;top:-6px;width:118px;height:118px;background:var(--red);color:#FDF3E4;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:XW;font-size:46px;line-height:1.05;letter-spacing:.06em;transform:rotate(3deg);box-shadow:4px 5px 0 rgba(0,0,0,.12);border-radius:8px}
+.seal:after{content:"";position:absolute;left:8px;right:8px;top:8px;bottom:8px;border:3px solid rgba(253,243,228,.75);border-radius:4px}
+.pact{margin-top:20px;display:flex;flex-direction:column;gap:13px}
+.pr{display:flex;gap:14px;border:3px solid var(--ink);background:var(--card);box-shadow:7px 8px 0 var(--sh);padding:15px 20px;align-items:center}
+.pr .no{font-family:SANS;font-size:34px;color:#B98B2C;flex:0 0 52px}
+.pr .nm{font-family:SANS;font-size:33px;letter-spacing:.04em;flex:0 0 126px}
+.pr .val{font-family:SANS;font-size:31px;line-height:1.25;flex:1}
+.pr .val b{font-weight:400;color:var(--red)}
+.pr .val small{display:block;font-family:SER;font-weight:400;font-size:21px;color:var(--muted);margin-top:2px}
+.exc{margin-top:16px;border:3px dashed #B98B2C;padding:14px 18px;font-size:24px;line-height:1.45;color:#5A4A22;background:rgba(246,232,201,.5)}
+.exc b{font-family:SANS;font-weight:400;color:#8A5A12}
+.ask{margin-top:16px;display:flex;align-items:center;justify-content:space-between;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:12px 0}
+.ask .q{font-family:SANS;font-size:33px;letter-spacing:.01em}
+.ask .r{font-family:CUTE;font-size:24px;color:#B98B2C}
+.pol{margin-top:14px;font-size:20px;line-height:1.45;color:var(--muted)}
+.fin{margin-top:22px;background:var(--red);color:#FDF3E4;padding:16px 26px;display:flex;align-items:center;gap:20px}
+.fin .a{font-family:CUTE;font-size:22px;line-height:1.3;white-space:nowrap;color:#F8DEC6}
+.fin .b{font-family:SANS;font-size:36px;letter-spacing:.03em}
+
+</style></head><body><div class="wrap">
+<div class="top"><span>十分钟家长 · 今晚四步</span><span class="pg">07 / 07</span></div>
+<div class="hd07">
+  <h2>今晚四步，<br><span class="hl">照着做</span></h2>
+  <div class="seal">上秤</div>
+</div>
+<div class="pact">
+  <div class="pr"><div class="no">01</div><div class="nm">称人</div><div class="val">体重 × 10% ＝ 上限<small>例：34.8 → 3.48 公斤</small></div></div>
+  <div class="pr"><div class="no">02</div><div class="nm">称包</div><div class="val">书包和里面的东西一起称<small>今晚称得 4.6 公斤，空包也算在里头</small></div></div>
+  <div class="pr"><div class="no">03</div><div class="nm">往外拿</div><div class="val">明天课表上没有的，<b>拿出来</b><small>拿出 1.2 公斤 → 书包 3.4 公斤</small></div></div>
+  <div class="pr"><div class="no">04</div><div class="nm">调带子</div><div class="val">最重的书贴背；包底齐腰，<b>扣胸带</b><small>肩带 40 毫米以上，带缓冲棉</small></div></div>
+</div>
+<div class="exc"><b>每周洗澡、换衣服时看一眼：</b>双肩是否等高；弯腰时背部是不是平的、有没有不对称。不对劲，去专业机构检查。</div>
+<div class="ask"><span class="q">你家孩子的书包，今晚称出来多少公斤？</span><span class="r">回个数字</span></div>
+<div class="pol">出处：9 月 3 日开学季发布会（学校卫生专家郭欣）——「书包建议选择双肩式，重量也不要超过孩子体重的十分之一」；北京 5 月 31 日《书包选对 成长不累》；青海 5 月 28 日发布会（骨科主任医师鲍呈元）。是给家长的建议，不是诊断，也不承诺背了就怎样。</div>
+<div class="fin"><div class="a">今晚<br>一句话</div><div class="b">今晚把书包放上秤：别超体重十分之一</div></div>
+<div class="foot"><span>第 006 期 · 十分钟家长</span><span style="font-family:CUTE;font-size:26px;color:#B98B2C">明晚同一时间</span></div>
+</div></body></html>

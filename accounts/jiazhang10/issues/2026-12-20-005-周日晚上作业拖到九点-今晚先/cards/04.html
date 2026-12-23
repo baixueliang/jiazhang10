@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+@font-face{font-family:SANS;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/MiSans-Bold.ttf')}
+@font-face{font-family:SER;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/lxgw-wenkai.ttf')}
+@font-face{font-family:CUTE;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-kuaile.ttf')}
+@font-face{font-family:TITLE;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-qingke.ttf')}
+@font-face{font-family:XW;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-xiaowei.ttf')}
+:root{--paper:#FFFDF8;--ink:#2F4A3A;--gold:#D9A13B;--goldsoft:#F6E8C9;--line:#E3DDCD;--muted:#6B7A60;--card:#FFFEFA;--sh:rgba(47,74,58,.13);--red:#B4472F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1440px;overflow:hidden}
+body{background:var(--paper);background-image:radial-gradient(#E3DDCD 1.2px,transparent 1.2px);background-size:28px 28px;color:var(--ink);font-family:SER}
+.wrap{position:relative;width:1080px;height:1440px;padding:56px 68px 46px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:2px solid var(--ink);position:relative;flex:none}
+.top span{font-family:CUTE;font-size:24px}
+.top .pg{font-family:SANS;font-size:24px;color:#B98B2C;letter-spacing:.05em}
+.top:after{content:"";position:absolute;right:0;bottom:-2px;width:120px;height:6px;background:var(--gold)}
+.kick{align-self:flex-start;margin-top:18px;font-family:CUTE;font-size:23px;color:#8A6A2A;background:var(--goldsoft);border-left:8px solid var(--gold);padding:4px 14px}
+h2{font-family:TITLE;font-weight:400;font-size:70px;line-height:1.08;letter-spacing:.05em;margin-top:14px;color:#1E3327}
+h2 .hl{display:inline-block;border-bottom:14px solid rgba(217,161,59,.5);padding-bottom:2px}
+.deep{background:var(--ink);color:#FBF6E6;padding:16px 26px;display:flex;align-items:center;gap:22px}
+.deep .a{font-family:CUTE;font-size:22px;color:#D9C89A;white-space:nowrap}
+.deep .b{font-family:SANS;font-size:34px;line-height:1.2}
+.deep .b em{font-style:normal;color:#F2C15E}
+.next{display:flex;justify-content:space-between;align-items:center}
+.next .n{font-family:CUTE;font-size:24px;color:#B98B2C}
+.next .t{font-size:26px;color:#3A4A3E}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid var(--ink);padding-top:12px;font-family:SANS;font-size:24px;color:var(--muted)}
+</style>
+<style>
+
+.board{margin-top:18px;display:flex;gap:18px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;border:3px solid var(--ink);background:var(--card);box-shadow:8px 9px 0 var(--sh);padding:16px 20px 14px}
+.col.off{flex:1.12;border-color:var(--red)}
+.col.keep{flex:.88}
+.col .hd{display:flex;align-items:baseline;justify-content:space-between;border-bottom:3px solid currentColor;padding-bottom:8px}
+.col.off .hd{color:var(--red)}
+.col.keep .hd{color:var(--ink)}
+.col .hd .nm{font-family:SANS;font-size:44px;letter-spacing:.04em}
+.col .hd .tag{font-family:CUTE;font-size:22px;color:var(--muted)}
+.grid{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0;grid-auto-rows:1fr}
+.chip{display:flex;align-items:center;gap:10px;background:#F4EFE3;border:2px solid #D8CDB2;padding:10px 12px;font-family:SANS;font-size:29px;color:#6E6455;line-height:1.2}
+.chip i{display:flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-family:SANS;font-size:26px;font-style:normal;line-height:1}
+.keep-r{flex:1;display:flex;flex-direction:column;gap:14px;margin-top:14px;min-height:0}
+.kit{flex:1;display:flex;align-items:center;gap:16px;border:3px solid var(--ink);background:#fff;padding:14px 16px}
+.kit i{display:flex;align-items:center;justify-content:center;flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#F6EEDC;font-family:SANS;font-size:32px;font-style:normal;line-height:1}
+.kit .w{font-family:SANS;font-size:36px;line-height:1.25;letter-spacing:.02em}
+.kit .w small{display:block;font-family:SER;font-weight:400;font-size:23px;color:var(--muted);margin-top:4px}
+.src{margin-top:12px;font-size:20px;line-height:1.42;color:var(--muted);border-top:2px solid var(--ink);padding-top:8px}
+
+</style></head><body><div class="wrap">
+<div class="top"><span>十分钟家长 · 清桌面</span><span class="pg">04 / 07</span></div>
+<div class="kick">第一步 · 清桌面</div>
+<h2>桌上，<span class="hl">只留两样</span></h2>
+<div class="board">
+  <div class="col off">
+    <div class="hd"><span class="nm">移走</span><span class="tag">拿到他看不见的地方</span></div>
+    <div class="grid">
+      <div class="chip"><i>×</i>课外书</div>
+      <div class="chip"><i>×</i>玩具</div>
+      <div class="chip"><i>×</i>平板</div>
+      <div class="chip"><i>×</i>手机</div>
+      <div class="chip"><i>×</i>另一科作业</div>
+      <div class="chip"><i>×</i>零食</div>
+    </div>
+  </div>
+  <div class="col keep">
+    <div class="hd"><span class="nm">留下</span><span class="tag">眼睛看得见，只有这些</span></div>
+    <div class="keep-r">
+      <div class="kit"><i>✓</i><div class="w">今晚这一科作业<small>就这一科的这一页</small></div></div>
+      <div class="kit"><i>✓</i><div class="w">一支笔<small>橡皮、尺子要用，再拿</small></div></div>
+    </div>
+  </div>
+</div>
+<div class="src">出处：中国教育报 2026-10-21 专家答问——「书桌上只放和当前任务相关的东西，玩具、课外书、电子产品等全部清走，放在孩子看不到的地方。」</div>
+<div class="deep" style="margin-top:10px"><span class="a">一张桌</span><span class="b">眼睛看得见的，<em>只有这一科</em></span></div>
+<div class="next" style="margin-top:10px"><span class="n">下一步</span><span class="t">闹钟拨到 15 分钟，看下一张</span></div>
+<div class="foot"><span>第 005 期 · 十分钟家长</span><span>清完再坐下</span></div>
+</div></body></html>

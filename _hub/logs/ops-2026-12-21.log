@@ -1,0 +1,32 @@
+
+== 2026-12-22 期推审（2026-12-21 14:25） ==
+用户“全部推到线上，我看一下”。topics.csv 补 6 行（2026-12-22-001..006，待审/pass），push.py --id ... --run 全部成功。
+线上 #840/#841/#842(adai article/note/video)、#843/#844(zhouling)、#845/#846(chengzhengyu)、#847/#848(baixue)、#849/#850(zhangfang)、#851(jiazhang10)，共 12 期，均 unreviewed，待审入口 console/content?stage=unreviewed。
+
+== 2026-12-22 期全量重推+审核通过（2026-12-21 16:40） ==
+用户“把明天所有的内容全量再重新推一遍，然后直接审核通过”。push.py 重推 6 期，旧期 #840–#851 已删；新线上 #852/#853/#854(adai article/note/video)、#855/#856(zhouling)、#857/#858(chengzhengyu)、#859/#860(baixue)、#861/#862(zhangfang)、#863(jiazhang10)，共 12 期。全部 stage=ready，写 events issue_review_pass 12 条；topics.csv 6 行改「待发布/通过/pass」。
+
+== 2026-12-23 选题池出稿（2026-12-22 09:40） ==
+生成 _hub/选题池/2026-12-23.cards.json：6 号 × 2 卡（adai / zhouling / chengzhengyu / baixue / zhangfang / jiazhang10，家长十分钟偏干货）。build_topic_cards.py --day 2026-12-23 出 平台/reports/2026-12-23.{html,candidates.json,topic-cards.json}，rsync 上传并验证 200。等老白拍板，未写稿、未推审。
+
+（2026-12-22 09:50）按要求重选 adai、jiazhang10：adai A 忘带钥匙别翻窗 / B 长围巾坐扶梯；家长十分钟 A 应用题三读两圈画线段 / B 英语单词按音节拆。已重建 2026-12-23 选题页并 rsync 上传，线上 200。
+
+== 2026-12-23 全量重推+审核通过（2026-12-22 10:50） ==
+用户“全量推一下并审核通过”。补 topics.csv 6 行待审；push.py 逐期推线上，adai 三期 #867/#868/#869，zhouling #870/#871，chengzhengyu #872/#873，baixue #874/#875，zhangfang #876/#877，jiazhang10 #878，共 12 期。清理旧草稿 #864–#866。全部 stage=ready，写 events issue_review_pass 12 条；topics.csv 6 行改「待发布/通过/pass」。修复平台/.venv/bin/python3 软链指向 /opt/homebrew/bin/python3.14。
+
+== 2026-12-24 选题池出稿（2026-12-23 10:45） ==
+生成 _hub/选题池/2026-12-24.cards.json：6 号 × 2 卡（adai / zhouling / chengzhengyu / baixue / zhangfang / jiazhang10，家长十分钟偏干货）。build_topic_cards.py --day 2026-12-24 出 平台/reports/2026-12-24.{html,candidates.json,topic-cards.json}，rsync 上传并验证 200。等老白拍板，未写稿、未推审。
+
+（2026-12-23 11:00）按新口径全部重做 2026-12-24 选题：adai 高压锅/油烟机；zhouling 速冻饺子/保暖内衣；chengzhengyu 奶奶抱孙子/高二儿子脱外套；baixue 梨/枣；zhangfang 当伴娘/拒相亲；jiazhang10 古诗画图/英语听力。每张卡新增 source_urls 本地链接。已重建并 rsync 2026-12-24 选题页，线上 200。
+
+（2026-12-23 11:20）阿呆 2026-12-24 重新选题，按“爸妈家的安全感”与省事君错开：A 起夜路线夜灯/清绊脚物/防滑/起身三步慢；B 电热毯睡前预热上床断电/6 年更换/取暖器 1 米。已重建并上传 12-24 选题页，线上 200。
+
+（2026-12-23 11:35）阿呆 2026-12-24 再重选，偏民生：A 带爸妈看病前一晚装就医文件袋/取号报到回诊；B 爸妈被困电梯按警铃/不扒门/等维保。已重建并上传 12-24 选题页，线上 200。
+
+（2026-12-23 11:50）阿呆 2026-12-24 再重选，避开历史已写的就医（12-20）和电热毯（12-18）/燃气软管（12-19）：A 楼道电动车/电池不进楼入户；B 炭盆/围炉煮茶不一氧化碳中毒。已重建并上传 12-24 选题页，线上 200。
+
+（2026-12-23 12:05）排查“原文目录是无”：根因是 cards.json 只写 source_urls，平台只认 source_url，build_topic_cards 未映射，picks.source_url 为空。已给 12 张卡补 source_url、builder 加兜底、补 12-24 六个 picks 的 source_url；为阿呆 12-24 #879 建期目录，落盘 选题卡.md、素材/原文.md（贵阳市政府主原文全文）、素材/拆解卡.md。
+
+（2026-12-23 11:40）按“爆款原文→拆→出选题”重出 2026-12-24 六号 12 张卡：adai 床头充电线阴燃（21,834赞）/免费鸡蛋别登记证件（8,111赞）；zhouling 租房采光3步（35,067赞）/一人食一锅出（10,078赞）；chengzhengyu 爷奶突然出现（76,648赞）/抱宝宝回家（5,316赞）；baixue 山药两次避讳（源300,612赞道地药材）/杜仲人名（源181,709赞）；zhangfang 随份子别被气势架住（43,251赞）/大姑姐随礼先分明目（33,372赞）；jiazhang10 写作业顺序（7,460赞）/允许错+复盘（5,200赞）。已重建上传，线上200。
+
+（2026-12-23 11:45）按老白要求回退 2026-12-24 全部已确认选题：删除 picks 6 条、issues 879-884 草稿 6 条，删本地 adai 12-24 旧期目录。picks/issues 均为 0，等老白重新点确认。

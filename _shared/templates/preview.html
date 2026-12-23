@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ACCOUNT}} · {{ISSUE}} · 预览稿</title>
+<style>
+/* 一、主题变量：按账号改这 6 个值，其余别动
+   省事君（赛博朋克）：--bg #0B0E12 / --panel #12161C / --ink #E6F4F1 / --mut #7FA6A0 / --accent #35E0C8 / --hot #FF3D7F
+   阿呆：--bg #FFFDF7 / --panel #FFFFFF / --ink #22201B / --mut #7A7468 / --accent #F4A93B / --hot #E4572E
+   本草：--bg #F7F1E3 / --panel #FFFDF6 / --ink #2E2A22 / --mut #8A7F6A / --accent #6F7F4E / --hot #A6462F */
+:root{
+  --bg:#0B0E12; --panel:#12161C; --ink:#E6F4F1; --mut:#7FA6A0;
+  --accent:#35E0C8; --hot:#FF3D7F; --line:rgba(230,244,241,.12);
+  --font:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+
+/* 二、手机 / 桌面双视图：只改 .paper 宽度 */
+.bar{position:sticky;top:0;z-index:9;display:flex;gap:10px;justify-content:center;align-items:center;
+  padding:10px;background:var(--bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar button{appearance:none;border:1px solid var(--line);background:transparent;color:var(--mut);
+  font:500 12px/1 var(--font);padding:8px 14px;border-radius:999px;cursor:pointer}
+.bar button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.stage{display:flex;justify-content:center;padding:0 12px 60px}
+.paper{width:390px;max-width:100%;background:transparent;border:0;border-radius:0;
+  overflow:visible;transition:width .22s ease}
+body.wide .paper{width:760px}
+
+/* 三、头部 */
+.mast{padding:22px 22px 14px;border-bottom:1px solid var(--line)}
+.mast .row{display:flex;justify-content:space-between;gap:10px;font:500 11px/1.4 var(--mono);color:var(--mut);letter-spacing:.06em}
+.mast .acc{color:var(--accent)}
+h1{font-size:24px;line-height:1.4;margin:14px 0 8px;letter-spacing:-.3px}
+.sum{margin:0;color:var(--mut);font-size:13.5px;line-height:1.7}
+.cover{margin:16px 0 0}
+.cover img{width:100%;display:block;border-radius:0}
+
+/* 四、正文 */
+.body{padding:20px 22px 8px;font-size:15.5px;line-height:1.95}
+.body h2{font-size:17px;margin:28px 0 10px;padding-left:10px;border-left:3px solid var(--accent);color:var(--accent)}
+.body h3{font-size:15.5px;margin:22px 0 8px;color:var(--accent)}
+.body p{margin:0 0 14px;text-align:justify}
+.body p:first-child{font-size:16px}
+.body strong{color:var(--ink)}
+.body ul,.body ol{margin:0 0 14px;padding-left:20px}
+.body blockquote{margin:18px 0;padding:10px 14px;border-left:3px solid var(--hot);background:var(--panel);color:var(--mut)}
+.body figure{margin:24px 0}
+.body figure img{width:100%;display:block;border-radius:0}
+.body figcaption{margin-top:8px;font-size:12px;color:var(--mut)}
+.body table{width:100%;border-collapse:collapse;font-size:13px}
+.body th,.body td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+
+/* 五、贴图（图 + 整段文案，不逐页对应） */
+.slides{padding:8px 22px 22px}
+.slides h2{font-size:13px;color:var(--mut);letter-spacing:.08em;margin:18px 0 12px;font-family:var(--mono)}
+.sgrid{display:grid;grid-template-columns:1fr;gap:18px}
+body.wide .sgrid{grid-template-columns:1fr 1fr}
+.slide{border:0;border-radius:0;overflow:visible;background:transparent}
+.slide img{width:100%;display:block}
+.copy{margin:18px 0 0;padding:16px 18px 4px;border-top:2px solid var(--accent);background:var(--panel)}
+.copy b{display:block;font-size:12px;letter-spacing:.08em;color:var(--accent);margin-bottom:10px;font-family:var(--mono)}
+.copy p{margin:0 0 12px;font-size:14px;line-height:1.85;color:var(--ink)}
+
+/* 六、页脚自检 */
+.check{padding:18px 22px 24px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--mut)}
+.check b{display:block;color:var(--accent);letter-spacing:.08em;margin-bottom:8px}
+.check ul{margin:0;padding-left:16px}
+@media (max-width:430px){.paper{width:100%}.stage{padding:0 0 50px}body.wide .paper{width:100%}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="btn-phone" aria-pressed="true" type="button">手机 390</button>
+  <button id="btn-wide" aria-pressed="false" type="button">桌面 760</button>
+</div>
+<div class="stage">
+  <div class="paper">
+    <header class="mast">
+      <div class="row"><span class="acc">{{ACCOUNT}}</span><span>{{DATE}} · {{ISSUE}}</span></div>
+      <h1>{{TITLE}}</h1>
+      <p class="sum">{{SUMMARY}}</p>
+      <div class="cover"><img src="{{COVER}}" alt="封面"></div>
+    </header>
+    <section class="body">
+{{BODY_HTML}}
+    </section>
+    <section class="slides">
+      <h2>贴图（图归图 · 文案一整段）</h2>
+      <div class="sgrid">
+{{STICKERS}}
+      </div>
+      <div class="copy"><b>贴图文案</b>
+{{COPY}}
+      </div>
+    </section>
+    <footer class="check">
+      <b>自检 11 项</b>
+      <ul>
+{{SELFCHECK}}
+      </ul>
+    </footer>
+  </div>
+</div>
+<script>
+(function(){
+  var b=document.body, p=document.getElementById('btn-phone'), w=document.getElementById('btn-wide');
+  function set(wide){ b.classList.toggle('wide', wide); p.setAttribute('aria-pressed', String(!wide)); w.setAttribute('aria-pressed', String(wide)); }
+  p.addEventListener('click', function(){ set(false); });
+  w.addEventListener('click', function(){ set(true); });
+  set(location.hash === '#wide' || window.innerWidth > 1000);
+})();
+</script>
+</body>
+</html>

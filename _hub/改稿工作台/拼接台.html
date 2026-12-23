@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>提示词拼接台 · 本地版</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap">
+<style>
+:root{--bg:#EDEAE2;--paper:#FBFAF7;--ink:#1B2126;--ink2:#5B646B;--line:#E1DBD0;--rust:#A4492F;--green:#2F6D63}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC",sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+.wrap{width:1160px;max-width:100%;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 8px 40px rgba(0,0,0,.08)}
+.wrap.narrow{width:390px}
+header{position:sticky;top:0;z-index:9;background:rgba(251,250,247,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hin{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;gap:8px;flex-wrap:wrap}
+.hin b{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:900}
+.hbtns{display:flex;gap:6px;align-items:center}
+.hbtn{border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:11px;padding:5px 9px;border-radius:99px;cursor:pointer}
+.hbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{display:grid;grid-template-columns:430px minmax(0,1fr);gap:18px;padding:16px 18px 26px;align-items:start}
+.col-l{display:flex;flex-direction:column;gap:14px;min-width:0}
+.col-r{position:sticky;top:58px;align-self:start;min-width:0}
+.block{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}
+.btitle{display:flex;align-items:baseline;gap:7px;margin:0 0 3px;flex-wrap:wrap}
+.btitle .n{font-size:10px;color:var(--rust);letter-spacing:.12em}
+.btitle h2{font-family:"Noto Serif SC",serif;font-size:15px;margin:0;font-weight:700}
+.btitle .hint{font-size:10.5px;color:#8C8578;margin-left:auto}
+.bdesc{font-size:11.5px;color:var(--ink2);line-height:1.7;margin:3px 0 9px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);background:#FFFDF9;border-radius:8px;padding:7px 9px;cursor:pointer;flex:1 1 118px;min-width:112px}
+.chip span{font-size:10.5px;color:#8C8578;line-height:1.4}
+.chip b{font-size:12.5px;font-weight:600}
+.chip.on{border-color:var(--green);background:#E9F1EE}
+.chip.on b{color:#21564C}
+.grp{margin-top:9px}
+.grp h3{margin:0 0 5px;font-size:11px;font-weight:600;color:var(--rust);letter-spacing:.06em}
+.row{display:flex;gap:8px;align-items:flex-start;background:#FFFDF9;border:1px solid var(--line);border-radius:8px;padding:8px 9px;margin-bottom:5px;cursor:pointer}
+.row.on{border-color:#B9CEC8;background:#F3FAF7}
+.row .box{flex:0 0 13px;height:13px;margin-top:2px;border:1px solid #C9C3B7;border-radius:4px;position:relative;background:#fff}
+.row.on .box{border-color:var(--green);background:var(--green)}
+.row.on .box::after{content:"";position:absolute;left:2.5px;top:0.5px;width:6px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(42deg)}
+.row .txt{flex:1;min-width:0}
+.row .txt b{display:block;font-size:12px;font-weight:600;margin-bottom:1px}
+.row .txt span{font-size:11px;color:var(--ink2);line-height:1.6;display:block}
+.row .st{font-size:10px;padding:1px 5px;border-radius:4px;white-space:nowrap;margin-top:2px}
+.st.wait{background:#F2EDE2;color:#8A6A3A}
+.st.done{background:#E4F0EA;color:#2A6155}
+.row.dis{opacity:.42;cursor:not-allowed}
+.params{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.field{background:#FFFDF9;border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.field label{display:block;font-size:10.5px;color:#8C8578;margin-bottom:3px}
+.field input,.field select{width:100%;border:none;outline:none;font-size:12.5px;background:transparent;font-family:inherit;color:var(--ink)}
+.field textarea{width:100%;border:none;outline:none;resize:vertical;min-height:38px;font-size:12px;line-height:1.65;background:transparent;font-family:inherit}
+.field.full{grid-column:1/-1}
+.rl{display:flex;flex-direction:column;gap:6px}
+.rl .acts{display:flex;gap:6px;flex-wrap:wrap}
+.xbtn{border:1px solid var(--line);background:#F6F3EC;font-size:11px;padding:5px 9px;border-radius:6px;cursor:pointer;color:var(--ink2)}
+.rules{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;max-height:180px;overflow:auto}
+.rules li{font-size:11px;background:#F7F4EC;border-radius:6px;padding:6px 8px;color:var(--ink2);line-height:1.6}
+.rules li b{color:var(--ink)}
+.empty{font-size:11px;color:#9A958A;background:#F7F4EC;border-radius:6px;padding:8px}
+.outbox{display:flex;flex-direction:column;background:#1E252A;border-radius:13px;padding:11px 12px 9px;height:calc(100vh - 80px);min-height:520px}
+.obar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.obar span{font-size:10.5px;color:#9FB3B0;letter-spacing:.08em}
+.btns{display:flex;gap:5px;flex-wrap:wrap}
+.obtn{border:1px solid #3C4A50;background:#26333A;color:#DCE7E4;font-size:11px;padding:4px 8px;border-radius:6px;cursor:pointer}
+.obtn.main{background:var(--green);border-color:var(--green);color:#fff}
+.oinfo{font-size:10.5px;color:#8FA5A1;margin:0 0 6px}
+#out{flex:1;width:100%;min-height:0;border:none;outline:none;resize:none;background:transparent;color:#E7EDEA;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;line-height:1.75;white-space:pre-wrap}
+.intro{padding:20px 18px 2px}
+.intro h1{font-family:"Noto Serif SC",serif;font-size:25px;line-height:1.35;margin:0 0 8px;font-weight:900}
+.intro h1 em{font-style:normal;color:var(--rust)}
+.intro p{margin:0;font-size:12.5px;line-height:1.85;color:var(--ink2)}
+.how{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 0}
+.how span{font-size:11px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 8px;color:var(--ink2)}
+footer{padding:16px 18px 26px;border-top:1px solid var(--line);font-size:10.5px;color:#8C8578;line-height:1.8}
+.jump{display:none}
+@media(max-width:1150px){
+ main{grid-template-columns:1fr;gap:12px;padding:12px 14px 22px}
+ .col-r{position:static}
+ .outbox{height:auto;min-height:0}
+ #out{height:520px;flex:none}
+ .jump{display:flex;align-items:center;justify-content:center;position:fixed;right:14px;bottom:16px;z-index:20;background:var(--green);color:#fff;font-size:12px;border:none;border-radius:99px;padding:10px 16px;box-shadow:0 8px 20px rgba(0,0,0,.2);cursor:pointer}
+}
+@media(max-width:860px){
+ .wrap{width:100%;box-shadow:none}
+ .hin,.intro,main,footer{padding-left:14px;padding-right:14px}
+ .params{grid-template-columns:1fr}
+ .chips .chip{flex:1 1 46%}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<header><div class="hin"><b>提示词拼接台 · 本地版</b>
+  <div class="hbtns">
+    <button class="hbtn" onclick="document.getElementById('rlfile').click()">载入规则库</button>
+    <button class="hbtn" onclick="exportRules()">导出规则库</button>
+    <button class="hbtn on" id="bwide" onclick="setView(1160)">桌面</button>
+    <button class="hbtn" id="b390" onclick="setView(390)">手机</button>
+  </div>
+</div></header>
+
+<div class="intro">
+  <h1>先列问题，<em>结论进来再拼</em></h1>
+  <p>规则库现在是空的，所以拼出来的只是骨架＋“待议”。每议完一条，往 <b>规则库.json</b> 里加一句，点「载入规则库」就生效。</p>
+  <div class="how"><span><b>1</b> 载入规则库.json</span><span><b>2</b> 左选账号与问题</span><span><b>3</b> 右复制提示词</span></div>
+</div>
+
+<main>
+  <div class="col-l">
+    <div class="block">
+      <div class="btitle"><span class="n">01</span><h2>选账号</h2><span class="hint" id="accHint">已选 0 / 7</span></div>
+      <p class="bdesc">口径、字数、形态、标题公式按号带入。</p>
+      <div class="chips" id="accs"></div>
+    </div>
+
+    <div class="block">
+      <div class="btitle"><span class="n">02</span><h2>选问题</h2><span class="hint" id="keyHint">已选 0 项</span></div>
+      <p class="bdesc">右侧标签说明这条问题有没有结论：<b>待议</b>＝规则库还没有这一项。</p>
+      <div id="issues"></div>
+    </div>
+
+    <div class="block">
+      <div class="btitle"><span class="n">03</span><h2>任务参数</h2></div>
+      <div class="params">
+        <div class="field"><label>期号（发布日）</label><input id="day" value="2026-12-14"></div>
+        <div class="field"><label>力度</label><select id="mode"><option value="conservative">保守：只改指定项</option><option value="rebuild">重做：按规则重写</option></select></div>
+        <div class="field full"><label>附加要求（可留空）</label><textarea id="extra" placeholder="例：只给标题三版，正文一个字不动。"></textarea></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="btitle"><span class="n">04</span><h2>规则库现状</span><span class="hint" id="ruleHint">0 条</span></div>
+      <p class="bdesc">只读展示，改内容请改本地 <b>规则库.json</b> 再载入。</p>
+      <div class="rl">
+        <div class="acts">
+          <button class="xbtn" onclick="document.getElementById('rlfile').click()">载入 json</button>
+          <button class="xbtn" onclick="exportRules()">导出 json</button>
+          <button class="xbtn" onclick="clearRules()">清空规则</button>
+        </div>
+        <ul class="rules" id="ruleList"></ul>
+      </div>
+      <input id="rlfile" type="file" accept=".json" style="display:none" onchange="loadRules(this)">
+    </div>
+  </div>
+
+  <div class="col-r">
+    <div class="outbox">
+      <div class="obar"><span>PROMPT · 一个号一段</span>
+        <div class="btns"><button class="obtn main" onclick="copyOut()">复制全部</button><button class="obtn" onclick="download()">下载 .md</button><button class="obtn" onclick="clearSel()">清空选择</button></div>
+      </div>
+      <p class="oinfo" id="lenHint">—</p>
+      <textarea id="out" spellcheck="false"></textarea>
+    </div>
+  </div>
+</main>
+<button class="jump" onclick="document.getElementById('out').scrollIntoView({behavior:'smooth',block:'start'})">看提示词 ↓</button>
+<footer>本地版：规则存在同目录 规则库.json，问题清单在 问题台账.md。页面只负责拼接，不存结论。</footer>
+</div>
+
+<script>
+const ACCS=[
+ {id:'adai',name:'阿呆有办法',pos:'45–70 爸妈＋年轻人｜办事方法',words:'1900 汉字',forms:'公众号图文＋贴图＋视频号',title:'事务名 + 几件事 + 最反直觉那件',tlen:'20–24 字',tscene:'读者正拿着材料要去办，搜的是事务名，最怕漏带东西'},
+ {id:'zhouling',name:'省事君',pos:'独居年轻人｜实测小妙招',words:'1900 汉字',forms:'公众号图文＋贴图',title:'我先没做 X，只动了三个地方',tlen:'18–22 字',tscene:'读者刚碰上麻烦，要的是“现在就能试”的动作'},
+ {id:'chengzhengyu',name:'山海永相逢',pos:'35–60 照顾老人、和父母关系',words:'1900 汉字',forms:'公众号图文＋贴图',title:'她的一个物件 + 一个数 + 一处反转',tlen:'15–19 字',tscene:'读者被父母关系牵住，标题给物证，不给方法'},
+ {id:'baixue',name:'本草',pos:'35–65 家里常备中药｜核对原文',words:'1900 汉字',forms:'公众号图文＋贴图',title:'反常识断言，紧跟答案',tlen:'20–24 字',tscene:'读者被网上说法绕晕，要纠正＋给答案'},
+ {id:'zhangfang',name:'人情账房',pos:'25–45 离家在城市、被老规矩绊住',words:'1900 汉字',forms:'公众号图文＋贴图',title:'他的原话 + 我问的那一句',tlen:'16–20 字',tscene:'读者刚被人情场面卡住，标题要像那顿饭桌上的一句话'},
+ {id:'banshi',name:'生活办事指南',pos:'30–70 头条读者｜时政民生',words:'800 汉字',forms:'头条图文',title:'生效日 + 这月你家会怎样',tlen:'22–28 字',tscene:'头条读者刷的是“跟我有没有关系”'},
+ {id:'jiazhang10',name:'家长十分钟',pos:'小学生家长｜帮家长把学校的活干完',words:'320 汉字',forms:'小红书笔记（贴图承载）',title:'孩子一句原话 + 你是哪一种',tlen:'14–20 字',tscene:'家长在小红书搜场景、对号入座'}
+];
+const GROUPS=[
+ {g:'内容',items:[
+  {k:'title',n:'标题',d:'Q1：方法／答案是否落在前半句，缩略是否可读'},
+  {k:'body',n:'正文结构',d:'Q2：小标题、可抄清单、关键动作是否前移'},
+  {k:'opening',n:'开头',d:'Q3：第一句进现场、第二句给代价，禁背景交代'}
+ ]},
+ {g:'视觉',items:[
+  {k:'cover',n:'封面',d:'Q4：300px 缩略可读、一图一件事、图与题相关'},
+  {k:'slides',n:'贴图',d:'Q5：页码与角标、一张一个结构、实拍物证、首图'}
+ ]},
+ {g:'视频',items:[
+  {k:'video',n:'视频',d:'Q6：竖屏重排、持续动效、开头冲突、结尾互动、竖版封面',only:'adai'}
+ ]},
+ {g:'交付',items:[
+  {k:'deliver',n:'交付与自检',d:'Q7：meta 字段、slides 路径、selfcheck 11 项、预览只留当期'},
+  {k:'split',n:'三形态分工',d:'Q8：图文论证／贴图清单／视频场景，不许同一批句子'}
+ ]},
+ {g:'未议',items:[
+  {k:'q9',n:'选题同质化',d:'Q9：连续几期撞在电费退租、红白事随礼、包税医保',only:'none'},
+  {k:'q10',n:'排版元素登记',d:'Q10：在役结构复用被判新增、三处登记不一致',only:'none'},
+  {k:'q11',n:'数据回流',d:'Q11：发布后没有阅读数／完播率回填',only:'none'}
+ ]}
+];
+const DIM_NAMES={title:'标题',body:'正文结构',opening:'开头',cover:'封面',slides:'贴图',video:'视频',deliver:'交付与自检',split:'三形态分工',q9:'选题同质化',q10:'排版元素登记',q11:'数据回流'};
+
+const S={accs:new Set(['adai']),keys:new Set(['title']),rules:[]};
+
+function renderAccs(){
+  const el=document.getElementById('accs');el.innerHTML='';
+  ACCS.forEach(a=>{
+    const d=document.createElement('div');
+    d.className='chip'+(S.accs.has(a.id)?' on':'');
+    d.innerHTML='<b>'+a.name+'</b><span>'+a.pos+'</span>';
+    d.onclick=()=>{S.accs.has(a.id)?S.accs.delete(a.id):S.accs.add(a.id);renderAccs();renderIssues();build()};
+    el.appendChild(d);
+  });
+  document.getElementById('accHint').textContent='已选 '+S.accs.size+' / 7';
+}
+function hasRule(k,acc){
+  if(acc===null)return S.rules.some(r=>r.key===k);
+  return S.rules.some(r=>r.key===k && (r.scope==='all'||r.scope===acc));
+}
+function renderIssues(){
+  const el=document.getElementById('issues');el.innerHTML='';
+  const first=[...S.accs][0];
+  GROUPS.forEach(g=>{
+    const box=document.createElement('div');box.className='grp';
+    box.innerHTML='<h3>'+g.g+'</h3>';
+    g.items.forEach(it=>{
+      const dis=(it.only==='none')||(it.only && !S.accs.has(it.only));
+      const done=hasRule(it.k,first||null);
+      const row=document.createElement('div');
+      row.className='row'+(S.keys.has(it.k)?' on':'')+(dis?' dis':'');
+      row.innerHTML='<div class="box"></div><div class="txt"><b>'+it.n+'</b><span>'+it.d+'</span></div>'+
+        '<span class="st '+(done?'done':'wait')+'">'+(done?'已定':'待议')+'</span>';
+      if(!dis){row.onclick=()=>{S.keys.has(it.k)?S.keys.delete(it.k):S.keys.add(it.k);renderIssues();build()};}
+      box.appendChild(row);
+    });
+    el.appendChild(box);
+  });
+  document.getElementById('keyHint').textContent='已选 '+S.keys.size+' 项';
+}
+function renderRules(){
+  const el=document.getElementById('ruleList');el.innerHTML='';
+  document.getElementById('ruleHint').textContent=S.rules.length+' 条';
+  if(!S.rules.length){el.innerHTML='<div class="empty">规则库为空。议出结论后写进 规则库.json，再点「载入规则库」。</div>';return;}
+  S.rules.forEach((r,i)=>{
+    const li=document.createElement('li');
+    const scope=r.scope==='all'?'全部号':(ACCS.find(a=>a.id===r.scope)||{name:r.scope}).name;
+    li.innerHTML='<b>'+(DIM_NAMES[r.key]||r.key)+' · '+scope+'</b><br>'+r.text;
+    el.appendChild(li);
+  });
+}
+
+function textOf(k,acc){
+  return S.rules.filter(r=>r.key===k && (r.scope==='all'||r.scope===acc.id)).map(r=>'- '+r.text).join('\n');
+}
+function build(){
+  const daySel=document.getElementById('day').value.trim()||'2026-12-14';
+  const mode=document.getElementById('mode').value;
+  const extra=document.getElementById('extra').value.trim();
+  if(!S.accs.size){document.getElementById('out').value='先选账号。';document.getElementById('lenHint').textContent='—';return;}
+  const parts=[];
+  ACCS.filter(a=>S.accs.has(a.id)).forEach(a=>{
+    const items=[];
+    S.keys.forEach(k=>{
+      const def=findItem(k);if(!def)return;
+      if(def.only && def.only!=='none' && def.only!==a.id)return;
+      items.push(k);
+    });
+    if(!items.length)return;
+    const L=[];
+    L.push('# 任务：'+a.name+'（'+a.id+'）· '+daySel+' 期 · '+items.map(k=>DIM_NAMES[k]).join(' / '));
+    L.push('');
+    L.push('## 先读（读完再动手）');
+    L.push('1. accounts/'+a.id+'/AGENT.md');
+    L.push('2. accounts/'+a.id+'/persona_v1.md');
+    L.push('3. accounts/'+a.id+'/style/spec.json');
+    L.push('4. _shared/rules/口径.md、排版元素库.md、redlines.md');
+    L.push('5. 当期目录 accounts/'+a.id+'/issues/'+daySel+'-*/');
+    L.push('');
+    L.push('## 这个号的口径');
+    L.push('- 定位：'+a.pos);
+    L.push('- 形态：'+a.forms);
+    L.push('- 字数下限：'+a.words);
+    L.push('- 标题参考公式（本轮如已定规则，以规则为准）：'+a.title+'；'+a.tlen);
+    L.push('');
+    L.push('## 本次要改的');
+    items.forEach((k,i)=>{
+      const t=textOf(k,a);
+      L.push('### '+(i+1)+'. '+DIM_NAMES[k]);
+      if(t){L.push(t);}
+      else{L.push('- 【待议】这一项还没有结论：先只做检查与现状说明，不许改稿，等我给规则。');}
+      L.push('');
+    });
+    const noTouch=[];
+    if(!S.keys.has('title'))noTouch.push('标题三版、title.txt、titles.md');
+    if(!S.keys.has('body')&&!S.keys.has('opening'))noTouch.push('body.md 既有事实与段落顺序');
+    if(!S.keys.has('cover'))noTouch.push('cover.png');
+    if(!S.keys.has('slides'))noTouch.push('slides/ 全部图片与 copy.md');
+    if(!S.keys.has('video'))noTouch.push('video/ 全部文件');
+    noTouch.push('其他号的所有文件','素材原图','已审过的音频');
+    L.push('## 不许动');
+    noTouch.forEach(x=>L.push('- '+x));
+    L.push('');
+    L.push('## 力度');
+    L.push(mode==='conservative'?'- 保守：能留的原句尽量留，只补不删。':'- 重做：按规则重写，只保留事实与数字，不复用旧句子。');
+    L.push('');
+    if(extra){L.push('## 附加要求');L.push('- '+extra);L.push('');}
+    L.push('## 回执（一行）');
+    L.push(a.name+' '+daySel+' 已处理：'+items.map(k=>DIM_NAMES[k]).join('＋')+'；规则状态：'+items.map(k=>DIM_NAMES[k]+(textOf(k,a)?'已定':'待议')).join('、')+'；未动：'+noTouch.slice(0,2).join('、')+'。');
+    parts.push(L.join('\n'));
+  });
+  const txt=parts.length?parts.join('\n\n===== 账号分隔 =====\n\n'):'当前选择没有可用的组合。';
+  document.getElementById('out').value=txt;
+  document.getElementById('lenHint').textContent=txt.length+' 字符 · '+parts.length+' 段';
+}
+function findItem(k){let f=null;GROUPS.forEach(g=>g.items.forEach(it=>{if(it.k===k)f=it;}));return f;}
+
+function loadRules(input){
+  const f=input.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{try{
+    const c=JSON.parse(rd.result);
+    const arr=Array.isArray(c)?c:(c.rules||[]);
+    S.rules=arr.filter(r=>r&&r.key&&r.text);
+    renderRules();renderIssues();build();
+    toast('载入 '+S.rules.length+' 条规则');
+  }catch(e){alert('json 读不出来');}};
+  rd.readAsText(f);input.value='';
+}
+function exportRules(){
+  const blob=new Blob([JSON.stringify({version:1,updated:new Date().toISOString().slice(0,10),rules:S.rules},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='规则库.json';a.click();
+}
+function clearRules(){S.rules=[];renderRules();renderIssues();build();}
+function copyOut(){
+  const t=document.getElementById('out');t.focus();t.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(()=>toast('已复制'));}
+  else{document.execCommand('copy');toast('已复制');}
+}
+function toast(msg){
+  const b=document.createElement('div');b.textContent=msg;
+  b.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1B2126;color:#fff;font-size:12px;padding:8px 14px;border-radius:8px;z-index:30';
+  document.body.appendChild(b);setTimeout(()=>b.remove(),1400);
+}
+function download(){
+  const blob=new Blob([document.getElementById('out').value],{type:'text/markdown'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='改稿提示词-'+document.getElementById('day').value+'.md';a.click();
+}
+function clearSel(){S.accs.clear();S.keys.clear();renderAccs();renderIssues();build();}
+function setView(w){
+  const wrap=document.getElementById('wrap');
+  if(w===390){wrap.classList.add('narrow');document.getElementById('b390').classList.add('on');document.getElementById('bwide').classList.remove('on');}
+  else{wrap.classList.remove('narrow');document.getElementById('bwide').classList.add('on');document.getElementById('b390').classList.remove('on');}
+}
+renderAccs();renderIssues();renderRules();build();
+['day','mode','extra'].forEach(id=>document.getElementById(id).addEventListener('input',build));
+</script>
+</body>
+</html>

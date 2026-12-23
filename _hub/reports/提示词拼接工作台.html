@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>提示词拼接工作台</title>
+<style>
+  :root{
+    --paper:#FAF9F6; --ink:#1A1A1D; --ink2:#4C4C55; --ink3:#82828B;
+    --line:#E3DFD4; --card:#fff; --accent:#1F5E46; --accentbg:#EDF4EF;
+    --warn:#8A5A00; --warnbg:#FBF3E4; --red:#B4231F;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;font-size:14.5px;line-height:1.7;-webkit-text-size-adjust:100%}
+  header{position:sticky;top:0;z-index:10;background:rgba(250,249,246,.93);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  .hwrap{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .hwrap h1{font-size:16px;margin:0;letter-spacing:-.01em}
+  .hwrap .sub{font-size:12px;color:var(--ink3)}
+  .hbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:9px;cursor:pointer;transition:.15s}
+  button:hover{border-color:#C9C2B2}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{filter:brightness(1.06)}
+  button.ghost{background:transparent}
+
+  main{max-width:1180px;margin:0 auto;padding:18px;display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  @media (max-width:1020px){ main{grid-template-columns:1fr;padding:14px} }
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .panel h2{font-size:13px;color:var(--ink3);font-weight:600;letter-spacing:.06em;margin:0 0 10px}
+
+  .acct{display:block;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:9px 10px;margin-bottom:4px;cursor:pointer}
+  .acct:hover{background:#F5F3EC}
+  .acct.on{background:var(--accentbg);border-color:#CFE0D4}
+  .acct .n{font-size:13.5px}
+  .acct .id{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
+
+  .sec{border-top:1px solid var(--line);padding:10px 0 4px}
+  .sec:first-of-type{border-top:none;padding-top:0}
+  .sec .row{display:flex;gap:8px;align-items:flex-start}
+  .sec label{font-size:12.5px;color:var(--ink2);display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+  .sec input[type=checkbox]{margin:0;accent-color:var(--accent)}
+  textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit;font-size:12.8px;line-height:1.65;background:#FCFBF8;color:var(--ink);resize:vertical;margin-top:6px}
+  textarea:focus{outline:none;border-color:#B9D2C3;background:#fff}
+  textarea:disabled{opacity:.45}
+
+  .fieldhead{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--ink2);margin-top:10px}
+  .fieldhead .hint{font-size:11px;color:var(--ink3)}
+
+  .out{white-space:pre-wrap;word-break:break-word;font-family:"SF Mono",Menlo,Consolas,"PingFang SC",monospace;font-size:12.4px;line-height:1.72;background:#FCFBF8;border:1px solid var(--line);border-radius:10px;padding:12px;max-height:62vh;overflow:auto}
+  .meters{display:flex;gap:12px;font-size:11.5px;color:var(--ink3);margin:8px 0 0;font-variant-numeric:tabular-nums}
+  .tip{font-size:11.5px;color:var(--ink3);margin-top:10px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);background:#1A1A1D;color:#fff;font-size:12.5px;padding:8px 14px;border-radius:99px;opacity:0;pointer-events:none;transition:.22s}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .warnbox{background:var(--warnbg);border:1px solid #EBD9B6;color:var(--warn);border-radius:9px;padding:8px 10px;font-size:11.8px;margin-top:10px}
+  kbd{font:inherit;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#FCFBF8}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hwrap">
+    <h1>提示词拼接工作台</h1>
+    <span class="sub">选号 → 勾通用段 → 改本号三行 → 复制</span>
+    <div class="hbtns">
+      <button id="copyAll" class="ghost">复制全部 7 份</button>
+      <button id="download" class="ghost">下载 .txt</button>
+      <button id="reset" class="ghost">恢复默认</button>
+      <button id="copyOne" class="primary">复制这一份</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===== 左：账号 ===== -->
+  <section class="panel">
+    <h2>账号</h2>
+    <div id="acctList"></div>
+    <div class="tip">改过的内容自动存在本机浏览器里，下次打开还在。</div>
+  </section>
+
+  <!-- ===== 中：拼装 ===== -->
+  <section class="panel">
+    <h2>通用块（全号共用，改一处即全号生效）</h2>
+    <div id="secs"></div>
+
+    <h2 style="margin-top:16px">本号三行</h2>
+    <div class="fieldhead"><span>情绪</span><span class="hint">能不能用强情绪</span></div>
+    <textarea id="fEmo" rows="2"></textarea>
+    <div class="fieldhead"><span>开头</span><span class="hint">第一句写什么</span></div>
+    <textarea id="fOpen" rows="3"></textarea>
+    <div class="fieldhead"><span>语气</span><span class="hint">怎么写、不写什么</span></div>
+    <textarea id="fTone" rows="3"></textarea>
+
+    <div class="warnbox" id="specHint"></div>
+  </section>
+
+  <!-- ===== 右：结果 ===== -->
+  <section class="panel">
+    <h2>拼好的提示词</h2>
+    <div class="out" id="out"></div>
+    <div class="meters">
+      <span id="mChars">0 字</span>
+      <span id="mSections">0 段</span>
+      <span id="mName"></span>
+    </div>
+    <div class="tip">复制后直接贴进该号 AGENT.md 或记忆里。别把七个号拼在一起塞给一个 agent，会串味。</div>
+  </section>
+</main>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+/* ========== 数据 ========== */
+const DEFAULT_SECTIONS = [
+  {
+    id: "s1", title: "一、第一段", on: true,
+    body: `1. 正文第一段最多两句。第一句进现场：具体时间、地点、动作，或两个不该并存的事实并排。
+2. 第一句禁止：背景交代、「很多人问我」、「最近不少读者留言」、「下面来说明一下」。
+3. 第二句给代价：钱、时间、身体、面子，四选一，写具体。
+4. 反差必须有证据（温度计、单子、账面）。没证据的对立不许写，那是编。`
+  },
+  {
+    id: "s2", title: "二、标题", on: true,
+    body: `5. 标题必须与内容一致。吸引但内容撑不住＝标题欺诈，伤整号权重。
+6. 不写收益承诺，不编日期，时间限定必须真实。`
+  },
+  {
+    id: "s3", title: "三、可信度", on: true,
+    body: `7. 数字与政策只用原文里有的，缺了就标【待核】，不编不猜。
+8. 平台机制类说法不进正文：任何「权重多少」「首段停留」「第一秒判定」「90% 不是内容」都不当事实写。要引就引官方口径：推荐偏好是标题清晰完整、主题明确的原创、真人真实分享、有价值或共鸣、专业领域认证；单篇流量波动属正常。
+9. 不引用不可核的个案数字，也不写进简介和招商话术。`
+  },
+  {
+    id: "s4", title: "四、学别人只学结构", on: true,
+    body: `10. 可学：开头结构、标题公式、贴图三段式（图片信息＋个人经历＋个人观点）。
+11. 不许学：句子、故事、数字。同一天七个号不许同题材、同开头句式。`
+  }
+];
+
+const DEFAULT_ACCOUNTS = [
+  { id:"adai", name:"阿呆有办法", form:"公众号 · 1900 字 · 贴图 6–8",
+    emo:"陈述型，禁强情绪，不写「我崩溃了」这类。",
+    open:"具体场景（窗口前、单子、排队），第二句给「不办会怎样」。",
+    tone:"办事口径，可给一句能照做的话，不评价人。" },
+  { id:"zhouling", name:"省事君", form:"公众号 · 1900 字 · 赛博朋克",
+    emo:"痛点直击可用，但句子仍要短。",
+    open:"直接点名困境（押金、房东、退租当天），不铺垫。",
+    tone:"赛博朋克视觉，文案克制，不喊口号。" },
+  { id:"chengzhengyu", name:"山海永相逢", form:"公众号 · 1200 字",
+    emo:"克制，可用场景提问，不煽情。",
+    open:"一个人、一个动作、一个时间，留白不解释。",
+    tone:"白描，两段内不给答案。" },
+  { id:"baixue", name:"本草有出处", form:"公众号 · 1900 字 · 古风",
+    emo:"陈述，禁情绪词。",
+    open:"直接给「我查了几本书，几本写了、几本没写」这类查证现场。",
+    tone:"只写名与记载，不写功效、不说「古人说」。" },
+  { id:"zhangfang", name:"人情账房", form:"公众号 · 1900 字",
+    emo:"白描，可用反问，不用感叹。",
+    open:"一个账本、一个动作（翻到第几页停住），第二句给那笔数。",
+    tone:"只讲记法与还法，不给行情价、不报金额。" },
+  { id:"banshi", name:"生活办事指南", form:"头条 · 800 字 · 无贴图",
+    emo:"无情绪，结论先行。",
+    open:"第一句就是「谁、什么时候、带什么」，不铺垫不要背景。",
+    tone:"三条以内讲完，每条一句。" },
+  { id:"jiazhang10", name:"家长十分钟", form:"小红书 · 320 字 · 7 张 3:4",
+    emo:"痛点直击可用，但不吓人。",
+    open:"一句家长的原话或一个具体时刻（晚上十点、作业本第三页）。",
+    tone:"每页 ≤60 字，一句一个动作。" }
+];
+
+/* ========== 状态 ========== */
+const LS = "prompt-workbench-v1";
+let state = load();
+
+function load(){
+  try{
+    const raw = localStorage.getItem(LS);
+    if(raw){
+      const s = JSON.parse(raw);
+      if(s && s.sections && s.accounts) return s;
+    }
+  }catch(e){}
+  return {
+    current:"adai",
+    sections: DEFAULT_SECTIONS.map(s=>({...s})),
+    accounts: DEFAULT_ACCOUNTS.map(a=>({...a}))
+  };
+}
+function save(){
+  try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){}
+}
+function cur(){ return state.accounts.find(a=>a.id===state.current) || state.accounts[0]; }
+
+/* ========== 渲染 ========== */
+const acctList = document.getElementById("acctList");
+const secsEl = document.getElementById("secs");
+const outEl = document.getElementById("out");
+
+function renderAccounts(){
+  acctList.innerHTML = "";
+  state.accounts.forEach(a=>{
+    const b = document.createElement("button");
+    b.className = "acct" + (a.id===state.current ? " on" : "");
+    b.innerHTML = `<span class="n">${esc(a.name)}</span><br><span class="id">${a.id}</span>`;
+    b.onclick = ()=>{ state.current = a.id; save(); renderAll(); };
+    acctList.appendChild(b);
+  });
+}
+
+function renderSections(){
+  secsEl.innerHTML = "";
+  state.sections.forEach(s=>{
+    const d = document.createElement("div");
+    d.className = "sec";
+    d.innerHTML = `
+      <div class="row">
+        <label><input type="checkbox" ${s.on?"checked":""}> ${esc(s.title)}</label>
+      </div>
+      <textarea data-sid="${s.id}" rows="${Math.min(9, s.body.split("\n").length+1)}" ${s.on?"":"disabled"}>${esc(s.body)}</textarea>`;
+    d.querySelector("input").onchange = e=>{ s.on = e.target.checked; save(); renderAll(); };
+    d.querySelector("textarea").oninput = e=>{ s.body = e.target.value; save(); renderOut(); };
+    secsEl.appendChild(d);
+  });
+}
+
+const fEmo = document.getElementById("fEmo"),
+      fOpen = document.getElementById("fOpen"),
+      fTone = document.getElementById("fTone");
+
+function fillFields(){
+  const a = cur();
+  fEmo.value = a.emo; fOpen.value = a.open; fTone.value = a.tone;
+  document.getElementById("specHint").textContent = "本号规格：" + a.form;
+}
+fEmo.oninput = ()=>{ cur().emo = fEmo.value; save(); renderOut(); };
+fOpen.oninput = ()=>{ cur().open = fOpen.value; save(); renderOut(); };
+fTone.oninput = ()=>{ cur().tone = fTone.value; save(); renderOut(); };
+
+function esc(s){ return String(s).replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+function buildText(acct){
+  const parts = [];
+  parts.push("【开头与可信度口径 · 通用（2026-12 起）】");
+  state.sections.filter(s=>s.on).forEach(s=>{
+    parts.push(s.title + "\n" + s.body.trim());
+  });
+  parts.push("【本号追加 · " + acct.name + "（" + acct.id + "）】");
+  parts.push("情绪：" + acct.emo.trim());
+  parts.push("开头：" + acct.open.trim());
+  parts.push("语气：" + acct.tone.trim());
+  parts.push("（本号规格：" + acct.form + "）");
+  return parts.join("\n\n");
+}
+
+function renderOut(){
+  const text = buildText(cur());
+  outEl.textContent = text;
+  document.getElementById("mChars").textContent = text.length + " 字";
+  document.getElementById("mSections").textContent = state.sections.filter(s=>s.on).length + " 段通用";
+  document.getElementById("mName").textContent = cur().name;
+}
+
+function renderAll(){
+  renderAccounts();
+  renderSections();
+  fillFields();
+  renderOut();
+}
+
+/* ========== 动作 ========== */
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 1400);
+}
+
+async function copyText(text, msg){
+  try{
+    await navigator.clipboard.writeText(text);
+    toast(msg || "已复制");
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast(msg || "已复制"); }
+    catch(err){ toast("复制失败，手动全选复制"); }
+    document.body.removeChild(ta);
+  }
+}
+
+document.getElementById("copyOne").onclick = ()=> copyText(buildText(cur()), "已复制「" + cur().name + "」");
+
+document.getElementById("copyAll").onclick = ()=>{
+  const all = state.accounts.map(a =>
+    "==================== " + a.name + "（" + a.id + "） ====================\n\n" + buildText(a)
+  ).join("\n\n\n");
+  copyText(all, "7 份已复制");
+};
+
+document.getElementById("download").onclick = ()=>{
+  const all = state.accounts.map(a =>
+    "==================== " + a.name + "（" + a.id + "） ====================\n\n" + buildText(a)
+  ).join("\n\n\n");
+  const blob = new Blob([all], {type:"text/plain;charset=utf-8"});
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = u; a.download = "提示词-七号拼接.txt";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(u), 2000);
+  toast("已下载");
+};
+
+document.getElementById("reset").onclick = ()=>{
+  if(!confirm("恢复默认会清掉你改过的通用段和三行，继续？")) return;
+  state = {
+    current: state.current,
+    sections: DEFAULT_SECTIONS.map(s=>({...s})),
+    accounts: DEFAULT_ACCOUNTS.map(a=>({...a}))
+  };
+  save(); renderAll(); toast("已恢复默认");
+};
+
+/* 快捷键：⌘/Ctrl + Enter 复制当前 */
+document.addEventListener("keydown", e=>{
+  if((e.metaKey||e.ctrlKey) && e.key === "Enter"){
+    e.preventDefault();
+    copyText(buildText(cur()), "已复制「" + cur().name + "」");
+  }
+});
+
+renderAll();
+</script>
+</body>
+</html>

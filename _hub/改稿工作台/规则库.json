@@ -1,0 +1,6 @@
+{
+  "_说明": "改稿规则库。rules 为空表示尚无结论。每条：key 取 title/body/opening/cover/slides/video/deliver/split；scope 取 all 或账号 id；text 写成给 agent 的指令句。",
+  "version": 1,
+  "updated": "2026-12-13",
+  "rules": []
+}

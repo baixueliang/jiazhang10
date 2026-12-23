@@ -1,0 +1,7 @@
+{
+  "_note": "雷达打分权重。周复盘后按实际数据调，不凭感觉。gate 只用 score 字段判断强弱，不做自动淘汰。",
+  "version": "v1",
+  "updated": "2026-12-10",
+  "score": { "match": 0.4, "writeable": 0.35, "freshness": 0.15, "novelty": 0.10 },
+  "adjust_log": []
+}

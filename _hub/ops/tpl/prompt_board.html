@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>写稿流程 · 提示词拼装台</title>
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --sub:#6e6e73; --line:#e5e5ea;
+    --accent:#0a84ff; --warn:#b25000; --warnbg:#fff6e8;
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; font-size:15px; line-height:1.6;
+    padding-bottom:96px;
+  }
+  header.bar{
+    position:sticky; top:0; z-index:20;
+    background:rgba(245,245,247,.82); backdrop-filter:saturate(180%) blur(18px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar-in{max-width:720px;margin:0 auto;padding:10px 16px 8px;display:flex;flex-direction:column;gap:2px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;letter-spacing:.2px}
+  .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#34c759,#0a84ff)}
+  .bar-sub{font-size:12px;color:var(--sub)}
+  .tabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0 2px;padding-bottom:2px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;border-radius:999px;padding:6px 11px;font-size:12.5px;
+    color:#3a3a3c;background:#ececf0;text-decoration:none;white-space:nowrap
+  }
+  .tab[aria-current="page"]{background:#1d1d1f;color:#fff}
+  .view[hidden]{display:none}
+  .doc h3{font-size:15px;font-weight:600;margin:18px 0 8px}
+  .doc h3:first-child{margin-top:2px}
+  .doc p{margin:0 0 8px;color:#3a3a3c}
+  .doc ol,.doc ul{margin:0 0 10px;padding-left:20px}
+  .doc li{margin-bottom:6px;color:#3a3a3c}
+  .doc li b{color:#1d1d1f}
+  .cmd{background:#f7f7f9;border:1px solid #ececf0;border-radius:10px;padding:10px 12px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.75;
+    white-space:pre-wrap;word-break:break-word;margin:0 0 10px;color:#1d1d1f}
+  .judge{background:#f0f9f1;border-radius:11px;padding:10px 12px;margin:4px 0 12px;font-size:13px;color:#1f5c2e}
+  .judge b{color:#12803a}
+  .pit{background:#fff6e8;border-radius:11px;padding:10px 12px;margin:4px 0 12px;font-size:13px;color:#8a4b00}
+  .pit b{color:#b25000}
+  .lead{font-size:14px;color:#1d1d1f;background:#f2f7ff;border-radius:12px;padding:11px 13px;margin:0 0 6px;line-height:1.7}
+  main{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;flex-direction:column;gap:14px}
+  .card{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  h1,h2{font-size:14px;font-weight:600;margin:0 0 10px;color:var(--sub);letter-spacing:.3px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 6px}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:999px;padding:7px 13px;font-size:13.5px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;transition:.15s;
+    font-family:inherit;
+  }
+  .chip span{white-space:nowrap}
+  .chip[aria-pressed="true"]{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+  .params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+  .kv{background:#fafafa;border-radius:12px;padding:9px 11px;min-width:0}
+  .kv .k{font-size:11px;color:var(--sub);display:block}
+  .kv .v{font-size:13px;font-weight:500;display:block;overflow-wrap:anywhere}
+  .kv.wide{grid-column:1/-1}
+  .swatches{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}
+  .sw{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--sub)}
+  .sw i{width:12px;height:12px;border-radius:4px;border:1px solid rgba(0,0,0,.08);display:inline-block}
+  .autoline{display:block;font-size:12.5px;line-height:1.6;color:#0070e0;background:#f2f7ff;
+    border-radius:9px;padding:8px 10px;margin:0 0 10px;word-break:break-all}
+  .autoline.empty{color:var(--warn);background:var(--warnbg)}
+  .field{margin-bottom:10px}
+  .field label{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+  .field input,.field textarea{
+    width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;
+    padding:10px 12px;font-size:14px;color:var(--ink);font-family:inherit;
+    -webkit-appearance:none;
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(10,132,255,.12)}
+  .field textarea{min-height:96px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  button.ghost{
+    border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;
+    padding:8px 12px;font-size:13px;cursor:pointer;font-family:inherit;
+  }
+  button.ghost:active{background:#f2f2f7}
+  .warn{display:none;margin-top:10px;background:var(--warnbg);color:var(--warn);
+    border-radius:10px;padding:8px 11px;font-size:12.5px}
+  .warn.on{display:block}
+  .step-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+  .num{
+    width:22px;height:22px;border-radius:50%;background:#1d1d1f;color:#fff;
+    font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto
+  }
+  .step-head h2{margin:0;font-size:14px;color:var(--ink);font-weight:600;flex:1}
+  .copy{
+    border:none;background:#f2f2f7;color:var(--accent);border-radius:9px;
+    padding:6px 11px;font-size:12.5px;font-weight:500;cursor:pointer;font-family:inherit
+  }
+  .copy:active{background:#e5e5ea}
+  pre{
+    margin:0;background:#fafafa;border:1px solid #f0f0f2;border-radius:12px;
+    padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word;
+    color:#1d1d1f;-webkit-user-select:text;user-select:text
+  }
+  .note{font-size:12px;color:var(--sub);margin:8px 0 0}
+  .note.hot{color:var(--warn)}
+  .allbar{
+    position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));
+    z-index:30;display:flex;justify-content:center;pointer-events:none;
+  }
+  .allbar-in{pointer-events:auto}
+  #copyAll{
+    border:none;background:#0a84ff;color:#fff;border-radius:999px;
+    padding:12px 22px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;
+    box-shadow:0 8px 24px rgba(10,132,255,.32)
+  }
+  #copyAll:active{transform:scale(.995);background:#0070e0}
+  .batch{display:flex;flex-direction:column}
+  .brow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f2f2f5}
+  .brow:last-child{border-bottom:none}
+  .bmain{flex:1;min-width:0}
+  .bmain b{display:block;font-size:13.5px}
+  .bsub{display:block;font-size:11.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mini{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:8px;
+    padding:5px 9px;font-size:11.5px;color:#3a3a3c;cursor:pointer;font-family:inherit
+  }
+  .mini.primary{border-color:#d6e6ff;background:#f2f7ff;color:#0070e0;font-weight:500}
+  .mini[disabled]{opacity:.45;cursor:default}
+  .trouble{display:grid;gap:8px}
+  .tr{background:#fafafa;border-radius:10px;padding:9px 11px}
+  .tr b{display:block;font-size:12px;color:var(--warn);font-weight:600;margin-bottom:2px}
+  .tr span{font-size:12.5px;color:#3a3a3c;line-height:1.65}
+  .rhythm{margin-top:10px;font-size:12.5px;color:var(--sub);line-height:1.8}
+  footer{max-width:720px;margin:0 auto;padding:14px 16px 24px;color:#96969b;font-size:11.5px;line-height:1.7}
+  #toast{
+    position:fixed;left:50%;bottom:84px;transform:translate(-50%,12px);
+    background:rgba(29,29,31,.92);color:#fff;padding:9px 16px;border-radius:999px;
+    font-size:13px;opacity:0;pointer-events:none;transition:.22s;z-index:40;max-width:86vw;text-align:center
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:400px){
+    .params{grid-template-columns:1fr}
+    pre{font-size:12px}
+    .bar-in{padding:8px 14px 6px}
+    main{padding:10px 14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand"><i class="dot"></i><span>写稿流程</span></div>
+    <div class="bar-sub" id="barSub">选账号 → 填期号 → 复制三句</div>
+    <nav class="tabs" id="tabs">
+      <a class="tab" data-view="board" href="#/board">拼提示词</a>
+      <a class="tab" data-view="s1" href="#/s1">① 选题</a>
+      <a class="tab" data-view="s2" href="#/s2">② 写作</a>
+      <a class="tab" data-view="s3" href="#/s3">③ 推审</a>
+      <a class="tab" data-view="s4" href="#/s4">④ 审核</a>
+      <a class="tab" data-view="s5" href="#/s5">⑤ 接新号</a>
+    </nav>
+  </div>
+</header>
+
+<main class="view" id="view-board">
+  <!-- ===== 视图：账号与参数 ===== -->
+  <section class="card">
+    <h1>选账号</h1>
+    <div class="chips" id="chips" role="group" aria-label="账号"></div>
+    <div class="params" id="params"></div>
+  </section>
+
+  <!-- ===== 视图：本期信息 ===== -->
+  <section class="card">
+    <h2>本期信息</h2>
+    <div class="autoline" id="autoLine"></div>
+    <div class="field">
+      <label for="fId">期号（工单 id）</label>
+      <input id="fId" placeholder="2026-12-10-006" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="fDir">期目录</label>
+      <input id="fDir" placeholder="accounts/jiazhang10/issues/2026-12-10-006-…" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="fTopic">题目（可省，默认用选题卡原题）</label>
+      <input id="fTopic" placeholder="留空就用选题卡原题；要换题填这里" autocomplete="off">
+    </div>
+    <div class="row">
+      <button class="ghost" id="pasteToggle">粘贴 claim 输出，自动填</button>
+      <button class="ghost" id="clearBtn">清空本期</button>
+    </div>
+    <div class="field" id="pasteWrap" hidden style="margin-top:10px">
+      <textarea id="pasteBox" placeholder='把 python3 _hub/ops/bus.py claim --account jiazhang10 --json 的输出整段粘进来（含 [ { "id": … } ]）'></textarea>
+    </div>
+    <div class="warn" id="warn"></div>
+  </section>
+
+  <!-- ===== 视图：七号俯瞰 ===== -->
+  <section class="card">
+    <div class="step-head"><i class="num">0</i><h2>七个号一起看（批量派题后在这里各拷三句）</h2></div>
+    <div id="batchList" class="batch"></div>
+    <p class="note">每行是总线里该号最近一期。不用来回切号：点「复制写作指令」就把给这个号子 Agent 的那一句拷走。</p>
+  </section>
+
+  <!-- ===== 视图：提示词 1 ===== -->
+  <section class="card">
+    <div class="step-head"><i class="num">1</i><h2>发给主 Agent · 选题（我选好，写进文件）</h2><button class="copy" data-copy="p1">复制</button></div>
+    <pre id="p1"></pre>
+    <p class="note">主 Agent 会回你三行：期号、目录、形态与字数图数。把那三行填到上面。</p>
+  </section>
+
+  <!-- ===== 视图：提示词 2 ===== -->
+  <section class="card">
+    <div class="step-head"><i class="num">2</i><h2>发给子 Agent · 写作（去哪拿题）</h2><button class="copy" data-copy="p2">复制</button></div>
+    <pre id="p2"></pre>
+    <p class="note" id="n2">这一句只让它读和领，读完就停；读之前动笔的参数全是猜的。</p>
+  </section>
+
+  <!-- ===== 视图：提示词 3 ===== -->
+  <section class="card">
+    <div class="step-head"><i class="num">3</i><h2>发给主 Agent · 推审（打包上平台）</h2><button class="copy" data-copy="p3">复制</button></div>
+    <pre id="p3"></pre>
+    <p class="note">这句话是你说给我的，不是给子 Agent 的。我打包、推线上、把状态置为未审核。</p>
+  </section>
+
+  <!-- ===== 视图：提示词 4 ===== -->
+  <section class="card">
+    <div class="step-head"><i class="num">4</i><h2>发给主 Agent · 审核结果（通过 / 打回 / 重审）</h2><button class="copy" data-copy="p4">复制</button></div>
+    <pre id="p4"></pre>
+    <p class="note">审核在平台上做；结论只有三句：通过、不通过（指到位置）、改完重审。</p>
+  </section>
+
+  <!-- ===== 视图：提示词 5 ===== -->
+  <section class="card">
+    <div class="step-head"><i class="num">5</i><h2>发给子 Agent · 按意见修改</h2><button class="copy" data-copy="p5">复制</button></div>
+    <pre id="p5"></pre>
+    <p class="note">给子 Agent 的修改意见必须指到第几张/第几段，它只改这几处，别整篇重写。</p>
+  </section>
+
+  <!-- ===== 视图：卡点处置 ===== -->
+  <section class="card">
+    <div class="step-head"><i class="num">6</i><h2>卡住了怎么办</h2></div>
+    <div class="trouble">
+      <div class="tr"><b>它回「无活，等派单」</b><span>先跑 <code>python3 _hub/ops/bus.py status</code>。状态是「写作中」= 已被领走，别再 claim，直接发第二句；状态还是「已派发」才是真没领到。</span></div>
+      <div class="tr"><b>它贴了一大段正文，但没写文件</b><span>回：「停。把这段写进 &lt;工单目录&gt;/main.md，写完 ls -l 贴给我。」settle 只认磁盘，聊天里的字不算交付。</span></div>
+      <div class="tr"><b>它说「需要更多信息才能写」</b><span>回：「角度用选题卡里那句，别自己另选；拿不准的标【待核】，先写完。」别把判断权丢回去。</span></div>
+      <div class="tr"><b>字数不够</b><span>按本号下限直接报数：「本号下限 <b id="wordNum">0</b> 字，补一个具体场景，别加形容词。」</span></div>
+      <div class="tr"><b>交了两种形态 / 交了不该有的形态</b><span>回：「这号只有这几个形态，删掉多余的，别留半成品。」它没读 spec 才会这样。</span></div>
+      <div class="tr"><b>自检 pass=true 但 evidence 是空的</b><span>回：「evidence 必须是句子，不是『已检查』；空的按 false 重填。」</span></div>
+      <div class="tr"><b>settle 同一项被退回两次</b><span>换打法：你直接给它那一句该怎么写，让它只改这一句，别整篇重写。</span></div>
+    </div>
+    <div class="rhythm">每天 20 分钟够用：早上勾题 → 派 1–2 个号 → 中午收稿终审 → 晚上发布回写。七个号同时写你审不过来，稿子会堵在「待审」。</div>
+  </section>
+
+  <div class="allbar"><div class="allbar-in"><button id="copyAll">复制给子 Agent 的两段（写作 / 修改）</button></div></div>
+</main>
+
+<main class="view doc" id="view-s1" hidden>
+  <section class="card">
+    <div class="lead">一句话：你说一句「今天给七个号各出一条题」，我选、我写进文件，再回你一张表。你不用管池子和期号。</div>
+
+    <h3>你说什么</h3>
+    <div class="cmd">@全体 今天给七个号各出一条题：
+优先窗口 A、标「可写」的；标「待核」的不用；每号 1 条，定完直接写进文件。</div>
+    <p>只想派一部分，就点名；只想一条，就给单号加题目和角度。</p>
+    <div class="cmd">@省事君 @阿呆有办法 这两个今天各出一条。
+
+@本草有出处 写这个：杜仲、茯苓、陈皮、天麻、黄芪怎么区分。
+角度：只看外形和断面，给一张对着买的判断表；别写功效。</div>
+
+    <h3>我做什么（你不用看）</h3>
+    <ol>
+      <li>把选题写进 <code>_hub/bus/candidates.csv</code>（选中的行 <code>pick=1</code>）。</li>
+      <li>入表过闸：<code>dispatch</code> → <code>gate --all</code>（红线、撞题、素材三查）。</li>
+      <li>给它建好期目录、写好 <code>选题卡.md</code>，状态置「写作中」——子 Agent 直接去读，不用领。</li>
+    </ol>
+    <div class="cmd">python3 _hub/ops/bus.py dispatch
+python3 _hub/ops/bus.py gate --all
+python3 _hub/ops/bus.py prepare --all      # 建目录 + 写选题卡</div>
+
+    <h3>我回你什么</h3>
+    <p>一张表，一行一个号，不是七条散消息：</p>
+    <div class="cmd">期号            号            形态            字数   目录
+2026-12-10-001  阿呆有办法     图文+贴图       1900   accounts/adai/issues/2026-12-10-001-…
+2026-12-10-002  生活办事指南   仅头条图文      800    accounts/banshi/issues/2026-12-10-002-…
+2026-12-10-006  家长十分钟     仅小红书贴图    320    accounts/jiazhang10/issues/2026-12-10-006-…
+…（共七行）</div>
+    <p>表就是「拼提示词」页第 0 张卡的来源：每行点「复制写作指令」，发给对应子 Agent。</div>
+
+    <h3>怎么算成了</h3>
+    <div class="judge"><b>判据</b>：七个期目录里都有 <code>选题卡.md</code>，状态都是「写作中」。这时子 Agent 才有可读的题。</div>
+    <div class="pit"><b>两个坑</b>：一期塞两题（拆两期）；选题没写进文件只在对话里说了一句（换个会话就丢了）。</div>
+  </section>
+</main>
+
+<main class="view doc" id="view-s2" hidden>
+  <section class="card">
+    <div class="lead">一句话：给子 Agent 的话只有「题在哪、底线多少、交到哪、回一句」；怎么写是它的事，别教它分几段。</div>
+
+    <h3>你发的那一句</h3>
+    <div class="cmd">你是「家长十分钟」的账号 Agent，只负责 jiazhang10 一个号。
+这期选题已经定好，写在这份文件里，现在就能读，不用去总线领：
+accounts/jiazhang10/issues/2026-12-10-006-学霸时间规划-大段给/选题卡.md
+另读两份底档：persona_v1.md（口吻、禁区）、style/spec.json（字数下限 320、贴图 6–8 张）。
+怎么写、分几段、用什么结构，你定。
+写完把三样落在同一个目录：main.md、platforms/xhs-cards.md、selfcheck.json。
+只回一句：「006 写完，字数 N，卡点在 X」，不要贴正文。</div>
+
+    <h3>为什么不再让它 claim</h3>
+    <p>选题阶段我已经把目录和选题卡写好了，它要的题就在文件里。让它再跑 <code>claim</code> 只会拿到 <code>[]</code>（期已被占），白停一次。</p>
+
+    <h3>它交什么才算写完</h3>
+    <div class="cmd">accounts/&lt;id&gt;/issues/&lt;期号&gt;-&lt;短名&gt;/
+  main.md              正文（不少于本号字数下限）
+  platforms/&lt;形态&gt;.md  这个号的形态文件（贴图号只排图，文案交 slides/copy.md 一整段）
+  selfcheck.json       自检：pass、score、待核项、缺图</div>
+
+    <h3>怎么算成了</h3>
+    <div class="judge"><b>判据</b>：<code>main.md</code> 在、字数够、<code>selfcheck.json</code> 的 <code>pass</code> 为 true。三样齐了，你才进行下一步「推审」。</div>
+    <div class="pit"><b>两个坑</b>：它把正文贴在聊天里没落盘（一律退回重写）；你顺手教它结构，最后七个号一个模子（写法是它自己的事）。</div>
+  </section>
+</main>
+
+<main class="view doc" id="view-s3" hidden>
+  <section class="card">
+    <div class="lead">一句话：你说「某个号某一期写完了」，我把它打包成平台能吃的待审包，导进平台，你在「未审核」里看。</div>
+
+    <h3>你说什么</h3>
+    <div class="cmd">006 家长十分钟写完了，推上平台让我审。</div>
+
+    <h3>我做什么</h3>
+    <div class="cmd">python3 _hub/ops/push.py --id 2026-12-10-006 --run</div>
+    <p>打包出平台导入脚本认的形状，放在 <code>平台/inbox/&lt;账号&gt;/&lt;期号&gt;-&lt;短名&gt;/</code>：</p>
+    <div class="cmd">文案.md      **标题** / **摘要** / **标签** + 正文（导入脚本按这三个字段取）
+贴图.html    贴图形态版：图按张数排 + 一整段文案（图文号是 article.html，头条是 body.html）
+审核.md      给你审的对照单：自检分、字数、待核、缺图
+图片         本篇 assets 里的图，有多少带多少</div>
+    <p>然后导库：<code>node import_local.js</code>，期状态写 <code>unreviewed</code>，审核结论留空——等你在平台给。</p>
+
+    <h3>你在哪看</h3>
+    <div class="cmd">线上工作台：https://work.182-92-225-151.sslip.io/console/content?stage=unreviewed
+（未审核那一栏，就是刚推进去的那一期；只推线上，本地 平台/workbench 只当预览，不进库）</div>
+
+    <h3>怎么算成了</h3>
+    <div class="judge"><b>判据</b>：平台上「未审核」里出现这一期，点开能看到 <code>审核.md</code> 的对照单和正文。看到就算推成功。</div>
+    <div class="pit"><b>两个限制</b>：平台吃的是 HTML + 图，我只做文本与图位，不生成成品配图；平台服务/数据库没起时导入会失败，包会留在 <code>平台/inbox</code>，起来后重跑一条命令即可。</div>
+  </section>
+</main>
+
+<main class="view doc" id="view-s4" hidden>
+  <section class="card">
+    <div class="lead">一句话：审核在平台上做。通过就进「待发布」；不通过你把意见转给子 Agent，它改完你再说一句「重审」，我再推一次。</div>
+
+    <h3>通过</h3>
+    <div class="cmd">你说：006 通过。
+我执行：python3 _hub/ops/bus.py review --id 2026-12-10-006 --verdict pass
+平台上：unreviewed → ready（待发布）</div>
+
+    <h3>不通过</h3>
+    <div class="cmd">你说：006 不通过，第 2 张「每天 20 分钟」改成「先做 15 分钟」，数字那处要来源。
+我执行：review --verdict fix --note "…"（本地退回写作中）
+你转给子 Agent：006 没过，只改这两处，别动别的；改完回一句「006 改完」。</div>
+
+    <h3>重审</h3>
+    <div class="cmd">你说：006 改完了，重审。
+我执行：重新 python3 _hub/ops/push.py --id 2026-12-10-006 --run
+平台上：rejected → unreviewed（回到未审核，等你再看一遍）</div>
+
+    <h3>怎么算成了</h3>
+    <div class="judge"><b>判据</b>：通过后本地状态「已审」、平台「待发布」；不通过后本地「写作中」、平台「不通过」，改完重推回「未审核」。</div>
+    <div class="pit"><b>两个坑</b>：只说「再改改」不指位置（子 Agent 会整篇重写）；通过了又让它继续改（已审的稿子改动不会自动回平台）。</div>
+  </section>
+</main>
+
+<main class="view doc" id="view-s5" hidden>
+  <section class="card">
+    <div class="lead">一句话：新号 = 一个 id + 一份人设 + 一个目录 + 一条注册。注册完它和七个号完全一样：能领活、能结算、能发布。</div>
+
+    <h3>第 1 步 · 定 id</h3>
+    <p>小写英文、无空格，和平台账号表一致，例如 <code>newid</code>。叫错 id = 领不到活。</p>
+
+    <h3>第 2 步 · 注册到总线</h3>
+    <p>编辑 <code>_hub/ops/common.py</code> 的 <code>ACCOUNTS</code>，加一项：</p>
+    <div class="cmd">"newid": {
+    "cn": "新号名",
+    "platform": "wechat",                      # wechat / toutiao / xhs
+    "forms": ["wechat-article", "wechat-cards"] # 头条只 toutiao；小红书只 xhs-cards
+},</div>
+
+    <h3>第 3 步 · 放平台档案</h3>
+    <div class="cmd">平台/accounts/newid/profile.json</div>
+    <p>没有这份档案时，生成器会拿「生活办事指南」的兜底口径——口吻会偏，别直接用。</p>
+
+    <h3>第 4 步 · 生成人设、版式、素材索引、自检脚本</h3>
+    <div class="cmd">python3 _hub/ops/make_persona.py --only newid</div>
+    <p>会写出 <code>persona_v1.md</code>、<code>style/spec.json</code>、<code>assets/INDEX.md</code>、<code>README.md</code>、<code>bin/init.py</code>。人设要改就另存 <code>persona_v2.md</code>，别原地改。</p>
+
+    <h3>第 5 步 · 接素材</h3>
+    <p>把图放进 <code>平台/workbench/public/account-assets/newid/</code>（或在制图放本号 <code>assets/</code>），重跑上一步，索引里的张数会自己更新。</p>
+
+    <h3>第 6 步 · 自检 + 冒烟</h3>
+    <div class="cmd">python3 _hub/ops/bus.py init --account newid
+# 造一张测试工单，走一遍 派发 → 过闸 → 认领 → 写三件 → 结算</div>
+    <div class="judge"><b>判据</b>：<code>init</code> 回 <b>READY</b>；<code>claim</code> 拿到工单；<code>settle</code> 能进「待审」。三样齐了才算接好。</div>
+
+    <h3>第 7 步 · 训练好的 Agent 怎么搬进来</h3>
+    <ol>
+      <li>它的<b>口吻与禁区</b>写进 <code>accounts/newid/persona_v1.md</code>；它的<b>版式参数</b>写进 <code>style/spec.json</code>（画布、色板、字体、字数与图数下限）。</li>
+      <li>它原来的提示词不用改结构：id、字数、贴图张数、形态都由「拼提示词」页自动拼，别再手写。</li>
+      <li>它只认 <code>accounts/newid/</code>；<code>_shared/</code>、<code>平台/</code>、<code>_hub/</code> 只读。这是隔离线，迁移时别放宽。</li>
+    </ol>
+    <div class="pit"><b>别做</b>：复制别的号目录改名（人设 hash、素材索引全串）；用中文或大写做 id；把旧号的 prompt 直接粘过来当人设（口径会打架）。</div>
+  </section>
+</main>
+
+<footer>
+  离线单页，参数直接取自 accounts/&lt;id&gt;/style/spec.json（字数下限、贴图张数、画布、色板）。
+  参数变了就跑 <code>python3 _hub/ops/make_prompt_board.py</code> 重新生成。地址栏 <code>#/账号id</code> 可直达某个号。
+</footer>
+
+<div id="toast"></div>
+
+<script>
+const DATA = __DATA__;
+const BUS = __BUS__;
+const KEY = "qfn-prompt-board-v2";
+
+const S = { acc: "jiazhang10", by: {}, id: "", dir: "", topic: "", status: "", claimed: false };
+
+function A(){ return DATA.find(a => a.id === S.acc) || DATA[0]; }
+function $id(x){ return document.getElementById(x); }
+
+const VIEWS = ["board", "s1", "s2", "s3", "s4", "s5"];
+const VIEW_TITLE = {
+  board: "选账号 → 填期号 → 复制三句",
+  s1: "① 选题：你跟我怎么说，我回你什么",
+  s2: "② 写作：子 Agent 交哪四个文件",
+  s3: "③ 推审：打包上平台，未审核里看",
+  s4: "④ 审核：通过 / 不通过 / 重审",
+  s5: "⑤ 接新号：注册到能领活"
+};
+let CURRENT_VIEW = "board";
+
+function parseHash(){
+  const parts = (location.hash || "").replace(/^#\/?/, "").split("/");
+  return { view: parts[0] || "board", acc: parts[1] || "" };
+}
+
+function showView(v){
+  const cur = VIEWS.includes(v) ? v : "board";
+  VIEWS.forEach(k => { const el = $id("view-" + k); if(el) el.hidden = (k !== cur); });
+  document.querySelectorAll("#tabs .tab").forEach(a => {
+    a.setAttribute("aria-current", a.dataset.view === cur ? "page" : "false");
+  });
+  const bar = document.querySelector(".allbar");
+  if(bar) bar.style.display = (cur === "board") ? "flex" : "none";
+  CURRENT_VIEW = cur;
+  $id("barSub").textContent = VIEW_TITLE[cur];
+}
+
+/* ---------- 总线快照：自动带出该号最近一期 ---------- */
+function latestFor(acc){
+  const rows = BUS.filter(r => r.acc === acc);
+  if(!rows.length) return null;
+  rows.sort((a, b) => (b.at || "").localeCompare(a.at || ""));
+  return rows[0];
+}
+
+function applyRow(row){
+  S.id = row ? row.id : "";
+  S.dir = row ? row.dir : "";
+  S.topic = row ? row.topic : "";
+  S.status = row ? row.status : "";
+  S.claimed = !!row && row.status !== "已派发";
+}
+
+function memOf(){
+  return { id: S.id, dir: S.dir, topic: S.topic, status: S.status, claimed: S.claimed };
+}
+
+function fillFields(){
+  $id("fId").value = S.id;
+  $id("fDir").value = S.dir;
+  $id("fTopic").value = S.topic;
+}
+
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+}
+
+function load(){
+  try{ const raw = localStorage.getItem(KEY); if(raw) Object.assign(S, JSON.parse(raw)); }catch(e){}
+  if(!S.by) S.by = {};
+  const r = parseHash();
+  if(r.acc && DATA.some(a => a.id === r.acc)) S.acc = r.acc;
+  showView(r.view);
+  const mem = S.by[S.acc];
+  if(mem && (mem.id || mem.dir)){ Object.assign(S, mem); }
+  else { applyRow(latestFor(S.acc)); S.by[S.acc] = memOf(); }
+}
+
+function esc(s){ return String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+function videoBlock(a){
+  const v = a.video;
+  if(!v) return "";
+  return `
+
+__DIR__/deliver/video/ 另出视频号六样（形态里的「视频号」走这里，不进 platforms/）：
+成片.mp4              ${v.canvas}；${v.length}
+封面.png              1080×1920 首帧；另出 封面-3x4.png 1080×1440 列表——两版分别构图，不许互裁
+发布文案.md           标题 ≤20 字 + 2 条备选 + 简介（三句以内，写什么按 spec 里的 video 块）+ 5–6 个 # 标签
+分镜与配音稿.md       逐镜：时间 / 配音 / 画面 / 动效层 / 元素，配音一句一行
+验收.json             静帧占比、最长连续静止、帧差中位，用 _shared/bin/静帧统计.py 实测
+
+视频与这期图文同源：同一件器物、同一个错法，不另起一题。判定看 _shared/rules/视频语言.md 和 accounts/${a.id}/memory/06-视频.md。`;
+}
+
+function fill(t, a, c){
+  c = c || S;
+  return t
+    .replace(/__VIDEO__/g, videoBlock(a))
+    .replace(/__ID__/g, c.id || "{{ID}}")
+    .replace(/__DIR__/g, c.dir || "{{DIR}}")
+    .replace(/__CN__/g, a.cn)
+    .replace(/__ACC__/g, a.id)
+    .replace(/__WORDS__/g, a.minWords)
+    .replace(/__FORMS__/g, a.formsCn.join(" + "))
+    .replace(/__TOPIC__/g, c.topic || "（把题目填到上面，或让我派一条）");
+}
+
+function ctxFor(acc){
+  const mem = S.by[acc];
+  if(mem && (mem.id || mem.dir)) return mem;
+  const row = latestFor(acc);
+  if(!row) return { id: "", dir: "", topic: "", status: "", claimed: false };
+  return { id: row.id, dir: row.dir, topic: row.topic, status: row.status, claimed: row.status !== "已派发" };
+}
+
+/* ---------- 提示词 ---------- */
+function p1(a, c){
+  return fill(
+`@__CN__ 写这个：__TOPIC__。
+角度：（从哪切、给谁看、落什么动作）
+形态要__FORMS__；正文下限 __WORDS__ 字。`, a, c);
+}
+
+function p2(a, c){
+  c = c || S;
+  return fill(
+`你是「__CN__」的账号 Agent，只负责 __ACC__ 一个号。
+
+这期选题已经定好，写在这份文件里，现在就能读，不用去总线领：
+__DIR__/选题卡.md
+__DIR__/素材/原文.md        原文正文；只有链接就你开工先补抓、写回这个文件
+__DIR__/素材/拆解卡.md      钩子 / 结构 / 证据 / 不能搬；空着就你先拆原文
+
+先拆后写（顺序不能反）：
+1 先读 素材/原文.md；只有链接/没有正文 → 按链接抓原文写回；抓不到就停手回「原文不可达」，不许凭标题编。
+2 读 素材/拆解卡.md；空着或只有模板 → 先拆这篇爆款：钩子（第一句原话）/ 开头三行 / 段落骨架 / 证据与数字 / 可借哪层 / 不能搬 / 同题不同；填完再动笔。
+3 只借结构，不搬原句、数字、故事；成稿至少换对象、场景、证据三处。
+
+另读两份底档（只读，不许改）：
+accounts/__ACC__/AGENT.md          开工顺序、本号规格、交付清单与禁区
+accounts/__ACC__/style/spec.json   字数下限 __WORDS__ 字、形态与贴图张数、视频号规格
+
+写什么角度、怎么写、分几段、出什么成品，你定；数字和政策只用 素材/原文.md 里有的，没有就标待核。
+
+写完把这些落在同一个目录：
+__DIR__/main.md
+__DIR__/platforms/<形态>.md
+__DIR__/assets/           成品图：cover.png + v4-1.png、v4-2.png…（贴图号按张数出齐，3:4）
+__DIR__/selfcheck.json__VIDEO__
+
+版式、分页、图怎么出，都是你的事；我不替你定，也不替你出图。
+
+只回一句：「__ID__ 写完，字数 N，卡点在 X」，不要贴正文。`, a, c);
+}
+
+function p3(a, c){
+  c = c || S;
+  return fill(
+`__ID__ 写完了，推上平台让我审。
+
+（主 Agent 收到这句就打包 → 推线上：状态 unreviewed；你在线上 /console/content?stage=unreviewed 看）`, a, c);
+}
+
+function p4(a, c){
+  c = c || S;
+  return fill(
+`__ID__ 通过 → 进待发布
+__ID__ 不通过：第 2 张「每天 20 分钟」改成「先做 15 分钟」；数字那处要来源
+__ID__ 改完了，重审
+
+（主 Agent 收到「通过」就跑 review --verdict pass；收到「改完了」就重跑 push）`, a, c);
+}
+
+function p5(a, c){
+  c = c || S;
+  return fill(
+`__ID__ 审核没过，按这几处改，**别动别的**：
+1）（第几张/第几段）改成……
+2）（哪个数字/说法）换成……，要能查到出处
+
+改完只回一句「__ID__ 改完，改了哪几处」，不要贴全文。`, a, c);
+}
+
+/* ---------- 渲染 ---------- */
+function renderChips(){
+  const box = $id("chips");
+  box.innerHTML = DATA.map(a =>
+    `<button class="chip" data-acc="${a.id}" aria-pressed="${a.id === S.acc}"><span>${esc(a.cn)}</span></button>`
+  ).join("");
+  box.querySelectorAll(".chip").forEach(el => el.addEventListener("click", () => {
+    if(el.dataset.acc === S.acc) return;
+    S.acc = el.dataset.acc;
+    location.hash = "#/board/" + S.acc;
+    const mem = S.by[S.acc];
+    if(mem && (mem.id || mem.dir)) Object.assign(S, mem);
+    else { applyRow(latestFor(S.acc)); S.by[S.acc] = memOf(); }
+    fillFields(); save(); render();
+  }));
+}
+
+function renderParams(){
+  const a = A();
+  const pal = [];
+  [["纸", a.palette.paper], ["墨", a.palette.ink], ["强调", a.palette.accent]].forEach(([k, v]) => {
+    if(v) pal.push(`<span class="sw"><i style="background:${v}"></i>${k} ${v}</span>`);
+  });
+  const items = [
+    ["平台", a.plat],
+    ["形态", a.formsCn.join(" + ")],
+    ["正文下限", a.minWords + " 字"],
+    ["贴图", a.stripLo ? `${a.stripLo}–${a.stripHi} 张` : "无"],
+  ];
+  $id("params").innerHTML =
+    items.map(([k, v]) => `<div class="kv"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join("")
+    + `<div class="kv wide"><span class="k">画布 / 交付</span><span class="v">${esc(a.canvas || "—")}</span></div>`
+    + (pal.length ? `<div class="kv wide"><span class="k">色板</span><div class="swatches">${pal.join("")}</div></div>` : "");
+}
+
+function renderAuto(){
+  const line = $id("autoLine");
+  if(S.id){
+    const tail = S.claimed ? " · 已领过，别再 claim" : " · 等领，直接跑 claim";
+    line.className = "autoline on";
+    line.textContent = `已带入 ${S.id}${S.status ? " · " + S.status : ""}${tail}`;
+  }else if(S.dir){
+    line.className = "autoline on";
+    line.textContent = "已手填目录；期号还空着。";
+  }else{
+    line.className = "autoline on empty";
+    line.textContent = "这个号现在没有进行中的工单：让主 Agent 派一条，或手填期号与目录。";
+  }
+}
+
+function renderWarn(){
+  const w = $id("warn");
+  const miss = [];
+  if(!S.id) miss.push("期号");
+  if(!S.dir) miss.push("期目录");
+  if(miss.length){
+    w.className = "warn on";
+    w.textContent = `还差 ${miss.join("、")}：模板里会保留 {{ID}} / {{DIR}}，复制前记得替掉。`;
+  }else{
+    w.className = "warn"; w.textContent = "";
+  }
+}
+
+function renderBatch(){
+  const box = $id("batchList");
+  if(!box) return;
+  box.innerHTML = DATA.map(a => {
+    const c = ctxFor(a.id);
+    const st = c.id ? (c.status || "—") : "无工单";
+    const dis = c.id ? "" : "disabled";
+    return `<div class="brow">
+      <div class="bmain"><b>${esc(a.cn)}</b><span class="bsub">${esc(c.id || "还没派题")}${c.id ? " · " + esc(st) : ""}</span></div>
+      <button class="mini" data-use="${a.id}" ${dis}>切到</button>
+      <button class="mini primary" data-copy3="${a.id}" ${dis}>复制写作指令</button>
+    </div>`;
+  }).join("");
+  box.querySelectorAll("[data-use]").forEach(b => b.addEventListener("click", () => {
+    location.hash = "#/board/" + b.dataset.use;
+  }));
+  box.querySelectorAll("[data-copy3]").forEach(b => b.addEventListener("click", () => {
+    const a = DATA.find(x => x.id === b.dataset.copy3);
+    const c = ctxFor(a.id);
+    const t = [p2(a, c), p5(a, c)].join("\n\n");
+    copyText(t).then(() => toast(a.cn + " 写作+修改指令已复制")).catch(() => toast("复制失败，手动选中"));
+  }));
+}
+
+function render(){
+  const a = A();
+  if(CURRENT_VIEW === "board") $id("barSub").textContent = `${a.cn} · ${a.plat} · 正文 ≥${a.minWords} 字`;
+  renderChips();
+  renderParams();
+  renderAuto();
+  const ctx = { id: S.id, dir: S.dir, topic: S.topic, status: S.status, claimed: S.claimed };
+  $id("p1").textContent = p1(a, ctx);
+  $id("p2").textContent = p2(a, ctx);
+  $id("p3").textContent = p3(a, ctx);
+  $id("p4").textContent = p4(a, ctx);
+  $id("p5").textContent = p5(a, ctx);
+  renderBatch();
+  const wn = $id("wordNum"); if(wn) wn.textContent = a.minWords;
+  const n2 = $id("n2");
+  n2.className = "note" + (S.claimed ? " hot" : "");
+  n2.textContent = S.claimed
+    ? "这期已经领过了：不要再 claim，直接发第二句，用上面带入的期号和目录。"
+    : "这一句只让它读和领，读完就停；读之前动笔的参数全是猜的。";
+  renderWarn();
+}
+
+function toast(msg){
+  const t = $id("toast");
+  t.textContent = msg; t.className = "on";
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { t.className = ""; }, 1600);
+}
+
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text);
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.top = "-9999px";
+  document.body.appendChild(ta); ta.select();
+  const ok = document.execCommand("copy");
+  document.body.removeChild(ta);
+  return ok ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+}
+
+/* ---------- 交互 ---------- */
+function bindInputs(){
+  ["fId", "fDir", "fTopic"].forEach(k => {
+    $id(k).addEventListener("input", () => {
+      S.id = $id("fId").value.trim();
+      S.dir = $id("fDir").value.trim();
+      S.topic = $id("fTopic").value.trim();
+      S.by[S.acc] = memOf();
+      save(); render();
+    });
+  });
+}
+
+function bindPaste(){
+  const wrap = $id("pasteWrap");
+  const box = $id("pasteBox");
+  $id("pasteToggle").addEventListener("click", () => {
+    wrap.hidden = !wrap.hidden;
+    if(!wrap.hidden) box.focus();
+  });
+  box.addEventListener("input", () => {
+    const raw = box.value.trim();
+    if(!raw) return;
+    let obj = null;
+    try{
+      const j = JSON.parse(raw);
+      obj = Array.isArray(j) ? j[0] : j;
+    }catch(e){
+      const m1 = raw.match(/"id"\s*:\s*"([^"]+)"/);
+      const m2 = raw.match(/"dir"\s*:\s*"([^"]+)"/);
+      const m3 = raw.match(/"topic"\s*:\s*"([^"]+)"/);
+      if(m1 || m2) obj = { id: m1 && m1[1], dir: m2 && m2[1], topic: m3 && m3[1] };
+    }
+    if(!obj){ toast("没认出工单，确认贴的是 claim 的 JSON"); return; }
+    if(!obj.id && !obj.dir){ toast("这是空数组：本期已被领走或还没派发"); return; }
+    S.id = obj.id || S.id;
+    S.dir = obj.dir || S.dir;
+    S.topic = obj.topic || S.topic;
+    S.claimed = true;
+    const row = BUS.find(r => r.id === S.id);
+    if(row) S.status = row.status;
+    S.by[S.acc] = memOf();
+    fillFields(); save(); render();
+    toast("已填好期号与目录");
+  });
+}
+
+function bindClear(){
+  $id("clearBtn").addEventListener("click", () => {
+    applyRow(null);
+    S.by[S.acc] = memOf();
+    fillFields(); save(); render(); toast("本期已清空");
+  });
+}
+
+function bindCopy(){
+  document.querySelectorAll("[data-copy]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const el = $id(btn.dataset.copy);
+      copyText(el.textContent).then(() => toast("已复制")).catch(() => toast("复制失败，手动选中"));
+    });
+  });
+  $id("copyAll").addEventListener("click", () => {
+    const t = ["p2", "p5"].map(k => $id(k).textContent).join("\n\n");
+    copyText(t).then(() => toast("两段已复制")).catch(() => toast("复制失败，手动选中"));
+  });
+}
+
+load();
+fillFields();
+bindInputs();
+bindPaste();
+bindClear();
+bindCopy();
+render();
+window.addEventListener("hashchange", () => {
+  const r = parseHash();
+  showView(r.view);
+  if(r.acc && DATA.some(a => a.id === r.acc) && r.acc !== S.acc){
+    S.acc = r.acc;
+    const mem = S.by[S.acc];
+    if(mem && (mem.id || mem.dir)) Object.assign(S, mem);
+    else { applyRow(latestFor(S.acc)); S.by[S.acc] = memOf(); }
+    fillFields(); save(); render();
+  }
+});
+
+</script>
+</body>
+</html>

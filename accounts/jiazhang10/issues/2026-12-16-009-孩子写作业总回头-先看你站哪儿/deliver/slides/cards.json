@@ -1,0 +1,55 @@
+{
+ "account": "jiazhang10",
+ "issue": "2026-12-16-009",
+ "cards": [
+  {
+   "file": "slides/slide-01.png",
+   "element": "struct-hero-img",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "封面：满幅实拍空椅铺大半页（无人脸），芥末胶带签压在照片左上角，IP 小人（站着低头、手捏毛衣下摆）立在画面右侧地板上、朝空椅方向低头，底部深墨条收口"
+  },
+  {
+   "file": "slides/slide-02.png",
+   "element": "struct-compare-2col",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "两栏并置两个事实：左栏空椅实拍＋“外套搭上去／人没坐”，右栏巨号数字 7＋“他写一个字回头一次”"
+  },
+  {
+   "file": "slides/slide-03.png",
+   "element": "struct-quadrant",
+   "is_new": true,
+   "borrowed": "—",
+   "shape": "四象限站位：两轴（管得多↔管得少／坐不住↔坐得住）切 2×2，每格一个位置名＋一句你做的事＋一句你会说的话＋一句他的反应＋一行结果，右下格浅金高亮为不打扰的那格"
+  },
+  {
+   "file": "slides/slide-04.png",
+   "element": "struct-steps",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "三步编号卡：01 搬／02 坐／03 闭嘴，各带一行做法与一行自注；右侧当期 IP 动作＋虚线“别硬套”例外框"
+  },
+  {
+   "file": "slides/slide-05.png",
+   "element": "struct-quiz-options",
+   "is_new": true,
+   "borrowed": "—",
+   "shape": "一道题四选项：题号与题干占整宽，下面四条等高档位各带方框与 A–D，C 项已勾并挂一行小注，底部一行说明＋“两分钟”"
+  },
+  {
+   "file": "slides/slide-06.png",
+   "element": "struct-table",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "三列四行对照表：看什么／站在身后／侧后方坐下，每格一句大字＋一行小注；表下一块虚线“这不是孩子变乖了”"
+  },
+  {
+   "file": "slides/slide-07.png",
+   "element": "struct-checklist",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "勾选清单收口：三条可勾横卡，下接退阶说明与“他回头几次？”提问条，底部深墨条压一句判语"
+  }
+ ]
+}

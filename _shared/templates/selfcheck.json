@@ -1,0 +1,20 @@
+{
+  "_note": "子 Agent 交付前必填。pass 必须为 true 才能进「待审」；两轮仍不过就带 red 交付，不许自己降标准。",
+  "id": "{{issue_id}}",
+  "account": "{{account}}",
+  "pass": false,
+  "score": 0,
+  "rounds": 1,
+  "checks": [
+    { "name": "去AI味", "ok": false, "evidence": "举一句改前改后" },
+    { "name": "事实可核", "ok": false, "evidence": "列出所有数字/政策/引文的出处" },
+    { "name": "标题的度", "ok": false, "evidence": "字数 + 是否夸大到越线" },
+    { "name": "配图位够", "ok": false, "evidence": "要几张/有几张/缺哪张" },
+    { "name": "字数区间", "ok": false, "evidence": "实际字数 vs 本号下限" },
+    { "name": "版式硬线", "ok": false, "evidence": "对照 style/spec.json 的逐条结论" },
+    { "name": "红线扫描", "ok": false, "evidence": "redlines.md 逐条过，无命中" },
+    { "name": "跨号串味", "ok": false, "evidence": "是否出现别号口吻/别号素材" }
+  ],
+  "red": [],
+  "note": "两轮不过的原因写这里，不要静默放行"
+}

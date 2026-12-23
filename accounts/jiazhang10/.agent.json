@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "account": "jiazhang10",
+  "display_name": "家长十分钟",
+  "persona_hash": "c4c4c48d1dfd",
+  "forms": [
+    "xhs-cards"
+  ],
+  "layout_ready": true,
+  "ready": true,
+  "missing": [],
+  "warn": [
+    "人设已更新（469344e4f7cd → c4c4c48d1dfd），重读 persona_v1.md 再动笔"
+  ],
+  "checked_at": "2026-12-10 09:26:28",
+  "persona_changed": true,
+  "first_ready_at": "2026-12-10 08:37:41"
+}

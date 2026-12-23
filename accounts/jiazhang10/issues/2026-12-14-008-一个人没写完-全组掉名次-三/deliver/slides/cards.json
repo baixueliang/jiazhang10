@@ -1,0 +1,55 @@
+{
+  "account": "jiazhang10",
+  "issue": "2026-12-14-008",
+  "cards": [
+    {
+      "file": "slides/slide-01.png",
+      "element": "struct-board-list",
+      "is_new": false,
+      "borrowed": "—",
+      "shape": "封面：家长群积分榜纸条（名字马赛克、名次升降标色），下接胶带便签两句对话与深墨结论"
+    },
+    {
+      "file": "slides/slide-02.png",
+      "element": "struct-identity-row",
+      "is_new": false,
+      "borrowed": "—",
+      "shape": "三张身份横条卡，左墨绿方块 A/B/C，右身份句加说明，右侧指页码；下接两张打叉／对号卡"
+    },
+    {
+      "file": "slides/slide-03.png",
+      "element": "struct-dialog",
+      "is_new": false,
+      "borrowed": "—",
+      "shape": "两个气泡带小尾巴（他抱怨／你回一句），下接四条打叉清单与一张“这句话教他说”卡"
+    },
+    {
+      "file": "slides/slide-04.png",
+      "element": "struct-quad-2x2",
+      "is_new": true,
+      "borrowed": "—",
+      "shape": "2×2 四格卡点表，每格右角编号、一个卡点词、一句处理，四格下接政策条与三小格"
+    },
+    {
+      "file": "slides/slide-05.png",
+      "element": "struct-script-3",
+      "is_new": false,
+      "borrowed": "—",
+      "shape": "三张台词卡竖排，左大号数字，卡内标题、原话台词、一行小注"
+    },
+    {
+      "file": "slides/slide-06.png",
+      "element": "struct-msg-card",
+      "is_new": true,
+      "borrowed": "—",
+      "shape": "群消息卡：墨绿群名条、右侧白底气泡一句可发的话、右下三枚小签"
+    },
+    {
+      "file": "slides/slide-07.png",
+      "element": "struct-act-list",
+      "is_new": false,
+      "borrowed": "—",
+      "shape": "三张行动横条卡（A/B/C），每张一句今晚能说的话与何时说；下压深墨收口"
+    }
+  ]
+}

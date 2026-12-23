@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>十分钟家长 · 第 02 期 · 复习范围</title>
+<style>
+@font-face{font-family:"QingKe";src:url("../03-素材/fonts/zcool-qingke.ttf") format("truetype");font-display:block}
+@font-face{font-family:"WenKai";src:url("../03-素材/fonts/lxgw-wenkai.ttf") format("truetype");font-display:block}
+@font-face{font-family:"XiaoWei";src:url("../03-素材/fonts/zcool-xiaowei.ttf") format("truetype");font-display:block}
+:root{
+  --paper:#fbfaf4; --ink:#1b1a18; --soft:#6f685c; --line:#ddd6c6;
+  --red:#b03a2e; --red-soft:#f6ddd8; --go:#2f4a3a; --gold:#c8912f;
+  --kai:"WenKai","Kaiti SC","STKaiti",serif;
+  --qk:"QingKe","ZCOOL QingKe HuangYou",sans-serif;
+  --xw:"XiaoWei","Songti SC",serif;
+  --num:"Helvetica Neue","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#dcd7c9;font-family:var(--kai);color:var(--ink);-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1440px;background:var(--paper);position:relative;overflow:hidden;
+  padding:52px 64px 44px 86px;display:none;flex-direction:column}
+.slide.on{display:flex}
+body.all .slide{display:flex;margin:0 auto 30px}
+/* 左竖红栏 */
+.rail{position:absolute;left:46px;top:0;bottom:0;width:3px;background:var(--red);opacity:.55}
+.rail-txt{position:absolute;left:20px;top:120px;writing-mode:vertical-rl;font-family:var(--xw);font-size:22px;
+  color:var(--red);letter-spacing:.28em;opacity:.9}
+/* 页眉 */
+.hd{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:10px;border-bottom:1px solid #b9b1a0}
+.hd .l{font-family:var(--xw);font-size:23px;color:var(--go);letter-spacing:.04em}
+.hd .r{font-family:var(--num);font-size:19px;color:#9a9284;letter-spacing:.12em}
+h2{font-family:var(--xw);letter-spacing:.03em;font-size:84px;line-height:1.1;margin-top:30px;letter-spacing:.01em}
+h2 .r{color:var(--red)}
+.sub{font-family:var(--kai);font-size:27px;color:#3d3830;line-height:1.7;margin-top:16px}
+.cta{margin-top:auto;padding-top:14px;border-top:1px solid #c9c1b0;display:flex;justify-content:space-between;align-items:center}
+.cta .s{font-family:var(--kai);font-size:22px;color:var(--soft)}
+.cta .s b{color:var(--ink)}
+/* 通用纸条 */
+.sheet{background:#fff;border:1px solid #cfc7b5;box-shadow:2px 3px 0 rgba(47,74,58,.10);position:relative}
+.tape{position:absolute;width:150px;height:34px;background:rgba(200,145,47,.30);border-left:1px dashed rgba(255,255,255,.7);border-right:1px dashed rgba(255,255,255,.7)}
+.pen{font-family:var(--xw);color:var(--red);line-height:1.35}
+.note{font-family:var(--kai);font-size:24px;color:#5b5448;line-height:1.8}
+.strike-txt{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:#8f8779}
+
+/* ---------- S1 ---------- */
+.cv-h{font-family:var(--xw);font-size:104px;line-height:1.04;margin-top:16px;letter-spacing:.01em}
+.cv-h span{position:relative;color:var(--red)}
+.cv-h span::after{content:"";position:absolute;left:-6px;right:-6px;top:6px;bottom:-2px;border:3px solid var(--red);border-radius:50%/46%;transform:rotate(-2deg);opacity:.75}
+.cv-sub{font-size:30px;line-height:1.6;color:#3d3830;margin-top:18px}
+.cv-stats{display:flex;margin-top:26px;width:560px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.cv-stats div{flex:1;padding:12px 0}
+.cv-stats .k{font-family:var(--kai);font-size:18px;color:var(--soft)}
+.cv-stats .v{font-family:var(--num);font-weight:700;font-size:36px;margin-top:2px}
+.cv-stats .v.r{color:var(--red)}
+.cv-stats div+div{border-left:1px solid var(--line);padding-left:16px}
+.cv-sheet{position:absolute;right:56px;top:300px;width:398px;padding:22px 20px 18px;transform:rotate(3.2deg)}
+.cv-sheet .t{font-family:var(--num);font-size:16px;color:#9a9284;letter-spacing:.06em;padding-bottom:8px;border-bottom:1px solid #e6dfd0}
+.cv-sheet .li{display:flex;gap:9px;align-items:baseline;font-size:18px;line-height:1.5;margin-top:7px;color:#6f685c}
+.cv-sheet .li.c{color:var(--ink)}
+.cv-sheet .li .n{font-family:var(--num);font-size:14px;color:#b3aa9a;flex:0 0 18px}
+.cv-ring{position:absolute;inset:auto 8px 60px 8px;height:150px;border:2px solid var(--red);border-radius:10px;opacity:.0}
+.cv-fig{position:absolute;left:10px;bottom:150px;height:440px;z-index:3}
+.cv-fig img{height:100%;filter:drop-shadow(4px 6px 0 rgba(47,74,58,.10))}
+.cv-hand{position:absolute;right:412px;top:250px;font-family:var(--xw);font-size:30px;color:var(--red);transform:rotate(-7deg)}
+.cv-note{position:relative;margin-top:22px;font-family:var(--kai);font-size:23px;color:#6b6456;z-index:4;max-width:430px}
+
+/* ---------- S2 ---------- */
+.pdf{background:#fff;border:1px solid #cfc7b5;box-shadow:2px 3px 0 rgba(47,74,58,.10);padding:18px 22px 16px;position:relative}
+.pdf .ph{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:9px;border-bottom:1px solid #e6dfd0}
+.pdf .ph .a{font-family:var(--num);font-size:15px;color:#9a9284;letter-spacing:.05em}
+.pdf .ph .b{font-family:var(--kai);font-size:17px;color:var(--soft)}
+.pdf .rows{column-count:2;column-gap:22px;margin-top:6px}
+.pdf .rw{font-size:17px;line-height:1.55;color:#4a443a;break-inside:avoid;padding:2px 0}
+.pdf .rw i{font-family:var(--num);font-style:normal;color:#b3aa9a;margin-right:7px;font-size:14px}
+.pdf .rw u{text-decoration:none;color:var(--red);border-bottom:1px dashed rgba(176,58,46,.55)}
+.whyrow{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.whyrow .k{font-family:var(--xw);font-size:26px;color:var(--red);flex:0 0 40px;line-height:1.1}
+.whyrow .t{font-size:22px;line-height:1.65;color:#3d3830}
+.whyrow .t b{color:var(--ink)}
+
+/* ---------- S3 ---------- */
+.rule{display:flex;align-items:flex-start;gap:18px;padding:14px 0;border-bottom:1px solid #e0d9c9;position:relative}
+.rule .no{font-family:var(--num);font-weight:700;font-size:20px;color:var(--red);border:2px solid var(--red);width:52px;height:52px;flex:0 0 52px;
+  display:flex;align-items:center;justify-content:center;transform:rotate(-4deg)}
+.rule .bd{flex:1}
+.rule h3{font-family:var(--xw);letter-spacing:.02em;font-size:30px;line-height:1.15;letter-spacing:.01em}
+.rule p{font-size:20px;line-height:1.6;color:#4a443a;margin-top:5px}
+.rule .ask{font-family:var(--kai);font-size:20px;color:#6b6456;margin-top:6px}
+.rule .x{font-family:var(--xw);font-size:22px;color:var(--red);flex:0 0 150px;text-align:right;line-height:1.4;transform:rotate(-2deg)}
+
+/* ---------- S4 ---------- */
+.cut .h{display:grid;grid-template-columns:96px 1fr 300px;gap:14px;padding:10px 0;border-bottom:2px solid var(--ink);
+  font-family:var(--num);font-size:16px;color:var(--soft);letter-spacing:.08em}
+.row{display:grid;grid-template-columns:88px 1fr 292px;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px dashed #e0d9c9}
+.row .tag{font-family:var(--xw);font-size:19px;color:var(--red)}
+.row .tag.keep{color:var(--go)}
+.row .nm{font-size:18px;line-height:1.4;color:#4a443a}
+.row .nm.keep{color:var(--ink);font-size:19px}
+.row .rr{font-family:var(--kai);font-size:18px;color:#7a7264;line-height:1.45;text-align:right}
+.row .rr.m{font-family:var(--num);color:var(--red);font-size:17px}
+
+/* ---------- S5 ---------- */
+.day{display:flex;gap:18px;align-items:flex-start;padding-bottom:18px}
+.day .d{flex:0 0 132px;border-right:2px solid var(--line);padding-right:16px}
+.day .d .dn{font-family:var(--num);font-weight:700;font-size:26px;color:var(--go)}
+.day .d .dt{font-family:var(--kai);font-size:18px;color:var(--soft);margin-top:2px}
+.day .b{flex:1;padding-top:2px}
+.day .b .it{display:flex;gap:10px;align-items:baseline;font-size:21px;line-height:1.55;color:#3d3830;margin-bottom:8px}
+.day .b .it .bx{width:16px;height:16px;border:1.5px solid var(--ink);flex:0 0 16px}
+.day .b .it .tm{font-family:var(--num);font-size:17px;color:var(--red);flex:0 0 62px}
+
+/* ---------- S6 ---------- */
+.q3{background:#fff;border-left:6px solid var(--go);padding:18px 24px;margin-top:14px}
+.q3 .q{font-size:24px;line-height:1.5;color:var(--ink)}
+.q3 .a{font-family:var(--kai);font-size:20px;color:#6b6456;line-height:1.65;margin-top:4px}
+.ten{border:2px dashed var(--red);padding:16px 20px;background:#fffaf8}
+.ten .t{font-family:var(--xw);font-size:22px;color:var(--red)}
+.ten .l{font-size:20px;line-height:1.7;color:#3d3830;margin-top:6px}
+
+/* ---------- S7 ---------- */
+.card5{background:#fff;border:1px solid #cfc7b5;box-shadow:3px 4px 0 rgba(47,74,58,.10);padding:20px 24px 16px;transform:rotate(-.8deg);position:relative}
+.card5 .t{font-family:var(--xw);font-size:29px;letter-spacing:.02em}
+.card5 .sd{font-family:var(--num);font-size:15px;color:#9a9284;margin-top:2px;padding-bottom:9px;border-bottom:1px solid #e6dfd0}
+.card5 .r{display:grid;grid-template-columns:34px 1fr 74px;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px dashed #e6dfd0;font-size:20px;line-height:1.45}
+.card5 .r:last-child{border-bottom:none}
+.card5 .r .n{font-family:var(--num);font-size:17px;color:var(--red);text-align:center}
+.card5 .r .w{font-family:var(--num);font-size:14px;color:#9a9284;text-align:right}
+#s1 .hd .l,#s1 .cv-h,#s1 .rail-txt{font-family:"QingKe","ZCOOL QingKe HuangYou",sans-serif}
+@media print{body{background:#fff}.slide{margin:0;page-break-after:always}}
+</style>
+</head>
+<body class="all">
+
+<!-- ================= 01 封面 ================= -->
+<div class="slide on" id="s1">
+  <div class="rail"></div><div class="rail-txt">期末复习</div>
+  <div class="hd"><div class="l">十分钟家长 · 第 02 期</div><div class="r">01 / 07</div></div>
+
+  <div class="stk" style="position:absolute;right:44px;top:86px;width:96px;transform:rotate(9deg)"><img src="../03-素材/贴纸/小花.png" style="width:100%;display:block" alt=""></div>
+
+  <div class="cv-h">8 页复习范围<br><span>我只留 5 条</span></div>
+  <div class="cv-sub">剩下那 17 条不是不重要，<br>是这三天根本做不完。</div>
+
+  <div class="cv-stats">
+    <div><div class="k">老师标的知识点</div><div class="v">22</div></div>
+    <div><div class="k">离期末还剩</div><div class="v">3 天</div></div>
+    <div><div class="k">真正动手做的</div><div class="v r">5 条</div></div>
+  </div>
+
+  <div class="cv-sheet sheet">
+    <div class="tape" style="left:110px;top:-16px;transform:rotate(-2deg);width:130px;height:30px"></div>
+    <div class="t">三年级上 · 语文期末复习范围</div>
+    <div class="li strike-txt"><span class="n">01</span>生字表 1–8 单元，会写会组词</div>
+    <div class="li strike-txt"><span class="n">02</span>词语表听写，共 96 个</div>
+    <div class="li strike-txt"><span class="n">03</span>多音字 12 组，能辨析</div>
+    <div class="li strike-txt"><span class="n">04</span>近义词、反义词各 20 组</div>
+    <div class="li strike-txt"><span class="n">05</span>量词搭配，掌握常用</div>
+    <div class="li c"><span class="n">06</span>古诗默写 4 首，会背会写</div>
+    <div class="li strike-txt"><span class="n">07</span>课文背诵段落 3 段</div>
+    <div class="li strike-txt"><span class="n">08</span>冒号、引号的用法</div>
+    <div class="li c"><span class="n">09</span>修改病句，常见 5 类</div>
+    <div class="li strike-txt"><span class="n">10</span>句子排序，理清顺序</div>
+    <div class="li strike-txt"><span class="n">11</span>扩句、缩句</div>
+    <div class="li strike-txt"><span class="n">12</span>比喻、拟人，能辨认</div>
+    <div class="li c"><span class="n">13</span>阅读：概括段意</div>
+    <div class="li strike-txt"><span class="n">14</span>阅读：找中心句</div>
+    <div class="li strike-txt"><span class="n">15</span>阅读：联系上下文解词</div>
+    <div class="li c"><span class="n">16</span>看图写话，80 字以上</div>
+    <div class="li strike-txt"><span class="n">17</span>日记格式</div>
+    <div class="li strike-txt"><span class="n">18</span>书信格式</div>
+    <div class="li strike-txt"><span class="n">19</span>口语交际：向别人请教</div>
+    <div class="li strike-txt"><span class="n">20</span>综合性学习：传统节日</div>
+    <div class="li strike-txt"><span class="n">21</span>卷面书写，笔画规范</div>
+    <div class="li strike-txt"><span class="n">22</span>错题本整理（老师口头提过）</div>
+  </div>
+
+  <div class="cv-fig"><img src="../03-素材/形象/02-全身立绘-透明底.png" alt=""></div>
+
+  <div class="cv-note">划掉那 17 条，不是放弃。是承认三天只有三天。</div>
+
+  <div class="cta"><span class="s">这张单子，最后一页给你留了空的</span><span class="s">存下来，<b>今晚就划一遍</b></span></div>
+</div>
+
+<!-- ================= 02 原来 ================= -->
+<div class="slide" id="s2">
+  <div class="rail"></div><div class="rail-txt">原来的样子</div>
+  <div class="hd"><div class="l">十分钟家长 · 原来的样子</div><div class="r">02 / 07</div></div>
+  <h2>老师发的<span class="r">是范围</span><br>不是清单</h2>
+  <p class="sub">22 个知识点，8 页 PDF，每一条都写着「掌握」「理解」「了解」。<br>这三个词，一个都不能直接变成今晚要做的事。</p>
+
+  <div style="display:flex;gap:26px;margin-top:26px;align-items:flex-start">
+    <div style="flex:1.1">
+      <div class="pdf" style="transform:rotate(-.6deg)">
+        <div class="tape" style="left:calc(50% - 70px);top:-15px;transform:rotate(1deg);width:140px;height:30px"></div>
+        <div class="ph"><span class="a">期末复习范围 · 第 1 页 / 共 8 页</span><span class="b">三（2）班</span></div>
+        <div class="rows">
+          <div class="rw"><i>01</i>生字表，<u>重点掌握</u>，会写会组词</div>
+          <div class="rw"><i>02</i>词语表听写 <u>96</u> 个</div>
+          <div class="rw"><i>03</i>多音字 12 组，<u>能辨析</u></div>
+          <div class="rw"><i>04</i>近反义词各 <u>20</u> 组</div>
+          <div class="rw"><i>05</i>量词搭配，<u>了解</u>常用</div>
+          <div class="rw"><i>06</i>古诗默写 4 首，<u>重点</u></div>
+          <div class="rw"><i>07</i>课文背诵段落，<u>重点</u></div>
+          <div class="rw"><i>08</i>冒号引号，<u>掌握</u>用法</div>
+          <div class="rw"><i>09</i>修改病句 <u>5</u> 类</div>
+          <div class="rw"><i>10</i>句子排序</div>
+          <div class="rw"><i>11</i>扩句缩句，<u>了解</u></div>
+          <div class="rw"><i>12</i>比喻拟人，<u>能辨认</u></div>
+          <div class="rw"><i>13</i>阅读：概括段意 <u>重点</u></div>
+          <div class="rw"><i>14</i>阅读：找中心句，<u>理解</u></div>
+          <div class="rw"><i>15</i>阅读：联系上下文解词</div>
+          <div class="rw"><i>16</i>看图写话，80 字以上</div>
+          <div class="rw"><i>17</i>日记格式　<i>18</i>书信格式</div>
+          <div class="rw"><i>19</i>口语交际</div>
+          <div class="rw"><i>20</i>综合性学习：传统节日</div>
+          <div class="rw"><i>21</i>卷面书写，笔画规范</div>
+          <div class="rw"><i>22</i>错题本整理（口头提过）</div>
+        </div>
+      </div>
+      <div class="note" style="text-align:center;margin-top:10px;font-size:20px">「重点」出现 4 次；「掌握 / 理解 / 了解」出现 9 次</div>
+    </div>
+
+    <div style="flex:1;padding-top:2px">
+      <div class="whyrow"><div class="k">一</div><div class="t"><b>没写考什么题型。</b>「会写会组词」可能是填空题，也可能是 10 分的看拼音写词——先知道形态，才知道练哪一种。</div></div>
+      <div class="whyrow"><div class="k">二</div><div class="t"><b>没有先后。</b>22 条平铺，孩子从第 1 条开始抄，抄到第 8 条就十一点了，第二天全忘。</div></div>
+      <div class="whyrow" style="border-bottom:none"><div class="k">三</div><div class="t"><b>没有和孩子对上。</b>范围是给全班发的，可你家孩子错的一直是那一类。</div></div>
+      <div style="margin-top:18px;border-left:5px solid var(--red);padding-left:16px">
+        <div class="pen" style="font-size:23px">范围是全班平均值<br>复习得按自己那一份</div>
+      </div>
+      <div style="margin-top:20px">
+        <div style="font-family:var(--xw);font-size:19px;color:var(--soft);padding-bottom:6px;border-bottom:1px solid #d8d0bf">老师写的三个词，翻成三个动作</div>
+        <div style="display:flex;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px dashed #e6dfd0"><span style="font-family:var(--xw);font-size:20px;color:var(--red);flex:0 0 70px">掌握</span><span style="font-size:18px;line-height:1.5;color:#3d3830">合上书能写出来 → 值得整晚练</span></div>
+        <div style="display:flex;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px dashed #e6dfd0"><span style="font-family:var(--xw);font-size:20px;color:var(--red);flex:0 0 70px">理解</span><span style="font-size:18px;line-height:1.5;color:#3d3830">能用自己的话说一句 → 练一半</span></div>
+        <div style="display:flex;align-items:baseline;gap:12px;padding:8px 0"><span style="font-family:var(--xw);font-size:20px;color:var(--red);flex:0 0 70px">了解</span><span style="font-size:18px;line-height:1.5;color:#3d3830">见过、选得对 → 考前扫一眼</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:22px;border:1px solid #cfc7b5;background:#fff;padding:16px 20px">
+    <div style="font-family:var(--xw);font-size:21px;color:var(--go)">上周三晚上，我们的实际进度是这样的</div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:10px;font-family:var(--num);font-size:15px;color:#7a7264">
+      <span>19:40 开始</span><span>→</span><span>抄生字 2 页</span><span>→</span><span>21:10 默写第一首古诗，卡在「篱」</span><span>→</span><span>21:50 收摊</span><span>→</span><span style="color:var(--red)">第 10 条以后，一条没碰</span>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:14px;margin-top:auto;align-items:flex-end">
+    <img src="../03-素材/贴纸/小猫.png" style="width:84px;transform:rotate(-6deg);margin-bottom:10px;display:block" alt="">
+    <div style="flex:1;border-top:2px solid var(--ink);padding-top:14px">
+      <div class="pen" style="font-size:24px">所以我现在的做法是：先划掉，再排序</div>
+      <div style="font-size:20px;line-height:1.6;color:#3d3830;margin-top:2px">划掉是取舍，排序是承认时间有限。两件事都不做，等于把 22 条一起拖到考前一晚。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 03 判据 ================= -->
+<div class="slide" id="s3">
+  <div class="rail"></div><div class="rail-txt">怎么划</div>
+  <div class="hd"><div class="l">十分钟家长 · 怎么划</div><div class="r">03 / 07</div></div>
+  <h2>四条线，<br>把 22 条<b style="color:var(--red)">筛到 5 条</b></h2>
+  <p class="sub">每条线只问一句话。四个问题问完，能留下来的不超过一只手。</p>
+
+  <div style="display:flex;flex-direction:column;margin-top:14px">
+    <div class="rule">
+      <div class="no">01</div>
+      <div class="bd"><h3>这条会不会出现在卷子上，以什么形式</h3>
+        <p>翻一遍孩子带回来的两张旧卷子，看这条出现过没有、占几分。没出现过、也说不出题型的，先划。</p>
+        <p class="ask">问：填空、选择、判断，还是大题？说不出就划。</p></div>
+      <div class="x">留 6 条</div>
+    </div>
+    <div class="rule">
+      <div class="no">02</div>
+      <div class="bd"><h3>孩子上一次是不是栽在这里</h3>
+        <p>错题本上按类数一遍。同类的错出现三次以上，这条必须留，还要放前面。</p>
+        <p class="ask">问：最近三次里错了没有？</p></div>
+      <div class="x">留 4 条</div>
+    </div>
+    <div class="rule">
+      <div class="no">03</div>
+      <div class="bd"><h3>十分钟之内，他自己能不能看见结果</h3>
+        <p>能自己读一遍、写一遍、当场对答案的，留下。要靠家长讲半小时才懂的，这三天不做，做了也是白做。</p>
+        <p class="ask">问：十分钟能不能验证一次？</p></div>
+      <div class="x">留 5 条</div>
+    </div>
+    <div class="rule" style="border-bottom:none">
+      <div class="no">04</div>
+      <div class="bd"><h3>会不会牵动别的几条</h3>
+        <p>一条能带出三条的，优先级最高。比如默写会了，生字和标点跟着稳；反过来不成立。</p>
+        <p class="ask">问：做完这条，别的哪几条会跟着好？</p></div>
+      <div class="x">留 5 条</div>
+    </div>
+  </div>
+
+  <div style="margin-top:20px;background:#fff;border:1px solid #cfc7b5;padding:18px 22px">
+    <div class="pen" style="font-size:22px">四条全过的，才配进这三天</div>
+    <div class="note" style="font-size:21px;margin-top:4px">过三条的，放到考前一晚扫一眼。过两条以下的，划掉，不用内疚——那是给复习一个月的人准备的量。</div>
+  </div>
+
+  <div style="margin-top:16px;display:flex;gap:16px;align-items:center">
+    <img src="../03-素材/贴纸/灯泡.png" style="width:66px;transform:rotate(7deg);display:block" alt="">
+    <div style="flex:1;font-size:19px;line-height:1.6;color:#4a443a">我自己划的时候连「了解」「理解」这两个词一起划掉了。不是它不重要，是这两个词对应的是选择题，占分最低，三天里排不上号。</div>
+  </div>
+
+  <div class="cta"><span class="s">下一层：真的划一遍，划出来给你看</span></div>
+</div>
+
+<!-- ================= 04 划完 ================= -->
+<div class="slide" id="s4">
+  <div class="rail"></div><div class="rail-txt">划完的样子</div>
+  <div class="hd"><div class="l">十分钟家长 · 划完的样子</div><div class="r">04 / 07</div></div>
+    <div style="position:absolute;right:68px;top:112px;width:132px;transform:rotate(2deg);z-index:2"><img src="../03-素材/形象/05-指点表格.png" style="width:100%;display:block;border:2px solid var(--ink);box-shadow:5px 6px 0 rgba(47,74,58,.12)" alt=""></div>
+  <h2 style="font-size:74px;margin-top:18px;max-width:760px">22 条，划掉 17，<br><span style="color:var(--red);font-family:var(--num);font-size:84px;font-weight:700">5</span> 条留下</h2>
+
+  <div class="cut" style="margin-top:22px">
+    <div class="h"><span>判</span><span>知识点</span><span style="text-align:right">为什么</span></div>
+    <div class="row"><span class="tag keep">留</span><span class="nm keep">古诗默写 4 首，会背会写</span><span class="rr m">必考 · 8–10 分</span></div>
+    <div class="row"><span class="tag keep">留</span><span class="nm keep">生字表，会写会组词</span><span class="rr m">错 3 次以上</span></div>
+    <div class="row"><span class="tag keep">留</span><span class="nm keep">修改病句，常见 5 类</span><span class="rr m">大题 · 会连带</span></div>
+    <div class="row"><span class="tag keep">留</span><span class="nm keep">阅读：概括段意</span><span class="rr m">分值最高</span></div>
+    <div class="row"><span class="tag keep">留</span><span class="nm keep">看图写话，80 字以上</span><span class="rr m">20 分 · 有格式分</span></div>
+    <div class="row"><span class="tag">划</span><span class="nm strike-txt">词语表听写，共 96 个</span><span class="rr">家长听写要占一晚上</span></div>
+    <div class="row"><span class="tag">划</span><span class="nm strike-txt">多音字 12 组</span><span class="rr">选择 2 分，扫一眼就行</span></div>
+    <div class="row"><span class="tag">划</span><span class="nm strike-txt">近义词、反义词各 20 组</span><span class="rr">和词语表重叠，一起划</span></div>
+    <div class="row"><span class="tag">划</span><span class="nm strike-txt">量词搭配</span><span class="rr">靠平时，突击没用</span></div>
+    <div class="row"><span class="tag">划</span><span class="nm strike-txt">课文背诵段落 3 段</span><span class="rr">和古诗默写撞时间</span></div>
+    <div class="row"><span class="tag">划</span><span class="nm strike-txt">冒号、引号的用法</span><span class="rr">并到写话里一起练</span></div>
+    <div class="row"><span class="tag">划</span><span class="nm strike-txt">句子排序</span><span class="rr">考前一晚看两道例题</span></div>
+    <div class="row"><span class="tag">划</span><span class="nm strike-txt">扩句、缩句</span><span class="rr">同上，例题就够</span></div>
+    <div class="row"><span class="tag">划</span><span class="nm strike-txt">比喻、拟人</span><span class="rr">写话里顺手就有</span></div>
+    <div class="row"><span class="tag">划</span><span class="nm strike-txt">阅读：找中心句 / 联系上下文解词</span><span class="rr">都归到概括段意里</span></div>
+    <div class="row"><span class="tag">划</span><span class="nm strike-txt">日记格式 / 书信格式</span><span class="rr">今年没考过</span></div>
+    <div class="row"><span class="tag">划</span><span class="nm strike-txt">口语交际 / 综合性学习</span><span class="rr">不占分，不碰</span></div>
+    <div class="row" style="border-bottom:none"><span class="tag">划</span><span class="nm strike-txt">卷面书写 / 错题本整理</span><span class="rr">平时就该做，不是这三天的事</span></div>
+  </div>
+
+  <div style="margin-top:16px;display:flex;gap:22px;align-items:flex-start">
+    <div style="flex:1;border-left:5px solid var(--go);padding-left:16px">
+      <div style="font-family:var(--xw);font-size:22px;color:var(--go)">划掉不等于放弃</div>
+      <div style="font-size:20px;line-height:1.62;color:#3d3830;margin-top:2px">划掉的 12 条，考前那一晚用 20 分钟看例题。它们要的是「见过」，不是「练熟」。这两种功夫，不该在同一个晚上做。</div>
+    </div>
+  </div>
+
+  <div class="cta"><span class="s">5 条留下来了，接下来是排先后</span></div>
+</div>
+
+<!-- ================= 05 排序 ================= -->
+<div class="slide" id="s5">
+  <div class="rail"></div><div class="rail-txt">三天怎么排</div>
+  <div class="hd"><div class="l">十分钟家长 · 三天怎么排</div><div class="r">05 / 07</div></div>
+  <h2>三晚，每晚<br>只做<b style="color:var(--red)">两件</b></h2>
+  <p class="sub">排序不是按页码，是按「今晚做完，明天还能剩多少」。<br>越靠后越接近考试，留给记忆的活要往前提。</p>
+
+  <div style="margin-top:24px">
+    <div class="day">
+      <div class="d"><div class="dn">D-3</div><div class="dt">今晚<br>先啃硬的</div></div>
+      <div class="b">
+        <div class="it"><span class="bx"></span><span class="tm">40′</span><span>古诗默写 4 首：先默，再改，错的字单独抄 3 遍</span></div>
+        <div class="it"><span class="bx"></span><span class="tm">30′</span><span>生字表：只听写孩子错过的 30 个字，不全听</span></div>
+        <div style="font-family:var(--kai);font-size:19px;color:#6b6456;margin-top:2px">为什么排最前：默写和生字靠「重复」，越早开始，重复的次数越多。</div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="d"><div class="dn">D-2</div><div class="dt">明晚<br>练手感</div></div>
+      <div class="b">
+        <div class="it"><span class="bx"></span><span class="tm">35′</span><span>修改病句：5 类各做 3 道，只做错的那一类加练</span></div>
+        <div class="it"><span class="bx"></span><span class="tm">35′</span><span>概括段意：两篇短文，每篇只写一句话</span></div>
+        <div style="font-family:var(--kai);font-size:19px;color:#6b6456;margin-top:2px">为什么排中间：这两条要动脑，放在还有精力的一晚，别留到最后一晚。</div>
+      </div>
+    </div>
+    <div class="day" style="padding-bottom:0">
+      <div class="d"><div class="dn">D-1</div><div class="dt">考前一晚<br>只收口</div></div>
+      <div class="b">
+        <div class="it"><span class="bx"></span><span class="tm">30′</span><span>看图写话：完整写一篇，限时 20 分钟，写完只改三处</span></div>
+        <div class="it"><span class="bx"></span><span class="tm">20′</span><span>划掉的 12 条：翻例题，只求见过，不求会做</span></div>
+        <div style="font-family:var(--kai);font-size:19px;color:#6b6456;margin-top:2px">为什么放最后：写话是手感，隔一天就生；睡前写一篇，第二天开头不发抖。</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:22px;border:1px solid #cfc7b5;background:#fff;padding:16px 20px;display:flex;gap:20px;align-items:center">
+    <div style="flex:0 0 128px;border-right:1px solid var(--line);padding-right:16px">
+      <div style="font-family:var(--num);font-weight:700;font-size:30px;color:var(--go)">3.5 h</div>
+      <div style="font-family:var(--kai);font-size:17px;color:var(--soft)">三晚合计</div>
+    </div>
+    <div style="flex:1;font-size:19px;line-height:1.62;color:#3d3830">每晚不超过 70 分钟，中间必须休息 10 分钟。孩子连着坐两小时，最后半小时的正确率会掉一半——这不是态度问题。</div>
+  </div>
+
+  <div style="margin-top:18px;display:flex;gap:20px;align-items:stretch">
+    <div style="flex:1">
+      <div style="font-family:var(--xw);font-size:19px;color:var(--soft);margin-bottom:8px">一晚的 72 分钟，这样切</div>
+      <div style="display:flex;height:62px;border:2px solid var(--ink)">
+        <div style="flex:5;background:#f6e8c9;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-size:14px;color:#8a6a2a">热 5′</div>
+        <div style="flex:40;background:#2f4a3a;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-size:14px;color:#fbfaf4">主任务 40′</div>
+        <div style="flex:15;background:#e8e2d2;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-size:14px;color:#5b5448">讲一遍 15′</div>
+        <div style="flex:12;background:#f6ddd8;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-size:14px;color:var(--red)">休 12′</div>
+      </div>
+      <div style="font-size:17px;line-height:1.5;color:#6f685c;margin-top:6px">热的 5 分钟用来翻昨天错的题，不是新开一张卷子。</div>
+    </div>
+    <div style="flex:0 0 244px;border:1px solid #cfc7b5;background:#fff;padding:12px 16px">
+      <div style="font-family:var(--xw);font-size:18px;color:var(--red)">这三晚别做</div>
+      <div style="font-size:17px;line-height:1.62;color:#4a443a;margin-top:3px">不加新卷子<br>不复述老师的话<br>不熬过 22 点</div>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;display:flex;gap:16px;align-items:center;border:1px solid #cfc7b5;background:#fff;padding:12px 18px">
+    <div style="font-family:var(--xw);font-size:18px;color:var(--go);flex:0 0 176px">只剩 20 分钟的一晚</div>
+    <div style="font-size:17px;line-height:1.6;color:#4a443a">只做一件：默写第一首古诗，错的字抄 3 遍。别顺手把 5 条摊开——摊开就是一条都做不完。</div>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:14px;align-items:flex-start">
+    <img src="../03-素材/贴纸/勾选.png" style="width:58px;transform:rotate(-8deg);display:block" alt="">
+    <div style="flex:1;font-family:var(--kai);font-size:20px;color:#5b5448;line-height:1.7">我原来想把 5 条平均分到三晚，试了一次发现不行：古诗默写隔夜就忘，写话放第一晚，到考前又生疏了。所以改成「记忆往前，手感往后」。</div>
+  </div>
+
+  <div class="cta"><span class="s">排完还剩一个问题：怎么知道他真的会了</span></div>
+</div>
+
+<!-- ================= 06 怎么验 ================= -->
+<div class="slide" id="s6">
+  <div class="rail"></div><div class="rail-txt">怎么验</div>
+  <div class="hd"><div class="l">十分钟家长 · 怎么验</div><div class="r">06 / 07</div></div>
+  <h2>合上书，<br>让他<b style="color:var(--red)">讲给你听</b></h2>
+  <p class="sub">看不出来会没会，是因为一直在「看」。<br>换成说，三句话就能试出来。</p>
+
+  <div class="q3" style="margin-top:22px">
+    <div class="q">「这一条，你能用自己的话讲一遍吗？」</div>
+    <div class="a">讲得顺，是真会。讲着讲着停下来翻书，是半会。讲成了课文原句、一个字不差地背出来，多半只是背了，没懂。</div>
+  </div>
+  <div class="q3">
+    <div class="q">「如果题目换一种问法，你还认得它吗？」</div>
+    <div class="a">比如病句「通过这次活动，使我明白了……」，换个主语再问一遍。认不出来，说明记住的是这道题，不是这条规则。</div>
+  </div>
+  <div class="q3">
+    <div class="q">「错在哪，你自己说一句。」</div>
+    <div class="a">能说出「我把『篱』下面写成了离」，就是真改。说「粗心了」，等于没说——粗心是结果，不是原因。</div>
+  </div>
+
+  <div class="ten" style="margin-top:22px">
+    <div class="t">每条 10 分钟，做法就三步</div>
+    <div class="l">
+      一、合上书，让他讲（3 分钟）<br>
+      二、讲不顺的地方，回书里找那一行，只找那一行（4 分钟）<br>
+      三、关了书再讲一遍，这次要讲得比刚才短（3 分钟）
+    </div>
+  </div>
+
+  <div style="margin-top:18px;display:flex;gap:18px">
+    <div style="flex:1;border:1px solid #cfc7b5;background:#fff;padding:16px 18px">
+      <div style="font-family:var(--xw);font-size:20px;color:var(--red)">看着像会，其实没会</div>
+      <div style="font-size:19px;line-height:1.65;color:#4a443a;margin-top:4px">书摊在桌上，边看边点头；一合上就说不出来。这是「眼熟」，不是记住。</div>
+    </div>
+    <div style="flex:1;border:1px solid #cfc7b5;background:#fff;padding:16px 18px">
+      <div style="font-family:var(--xw);font-size:20px;color:var(--go)">讲得磕巴，但意思对</div>
+      <div style="font-size:19px;line-height:1.65;color:#4a443a;margin-top:4px">这种最该表扬。说明他真在处理内容，只是嘴还没跟上。</div>
+    </div>
+  </div>
+
+  <div style="margin-top:18px;border-left:5px solid var(--gold);padding-left:16px">
+    <div class="pen" style="font-size:22px">验不过的那一条，别硬撑到第二天</div>
+    <div style="font-size:19px;line-height:1.6;color:#3d3830;margin-top:2px">当场缩一半：只留最容易考的一半内容。三天里最怕的不是没做完，是做了一半还带着挫败感睡。</div>
+  </div>
+
+  <div class="cta"><span class="s">最后一页：这张 5 条卡，照着填</span></div>
+</div>
+
+<!-- ================= 07 收尾 ================= -->
+<div class="slide" id="s7">
+  <div class="rail"></div><div class="rail-txt">拿走这张</div>
+  <div class="hd"><div class="l">十分钟家长 · 拿走这张</div><div class="r">07 / 07</div></div>
+  <h2>空的，<br>照着自己的划</h2>
+  <p class="sub">打印一张 A4，或者照着手画。左边写知识点，右边写「为什么留」。</p>
+
+  <div style="display:flex;gap:26px;margin-top:22px;align-items:flex-start">
+    <div style="flex:1">
+      <div class="card5">
+        <div class="tape" style="left:calc(50% - 74px);top:-15px;transform:rotate(-1.6deg);width:148px;height:30px"></div>
+        <div class="t">这三天只做这 5 条</div>
+        <div class="sd">期末 · ＿＿ 科 · ＿＿ 月 ＿＿ 日</div>
+        <div class="r"><span class="n">1</span><span>＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span><span class="w">为什么留</span></div>
+        <div class="r"><span class="n">2</span><span>＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span><span class="w">为什么留</span></div>
+        <div class="r"><span class="n">3</span><span>＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span><span class="w">为什么留</span></div>
+        <div class="r"><span class="n">4</span><span>＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span><span class="w">为什么留</span></div>
+        <div class="r"><span class="n">5</span><span>＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span><span class="w">为什么留</span></div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid #e6dfd0;font-family:var(--num);font-size:14px;color:#9a9284;display:flex;justify-content:space-between">
+          <span>划掉的：＿＿＿＿＿＿＿＿ 条 · 考前那晚看例题</span><span>D-3 / D-2 / D-1</span>
+        </div>
+      </div>
+      <div class="note" style="font-size:19px;margin-top:10px;text-align:center">A4 竖放，贴在书桌上方的墙上，别收进抽屉</div>
+    </div>
+
+    <div style="flex:0 0 268px;padding-top:6px;text-align:center">
+      <img src="../03-素材/形象/04-双手递卡.png" style="width:100%;display:block;border:3px solid var(--ink);box-shadow:6px 7px 0 rgba(47,74,58,.12)" alt="">
+      <div class="pen" style="font-size:21px;margin-top:12px;line-height:1.45">这张是空的<br>填完才算你的</div>
+    </div>
+  </div>
+
+  <div style="margin-top:20px;background:#2f4a3a;padding:20px 24px">
+    <div style="font-family:var(--xw);font-size:22px;color:#f4e6c8">边界说清楚</div>
+    <div style="font-size:19px;line-height:1.62;color:#fbfaf4;margin-top:2px">哪 5 条该留，得看你家孩子错在哪、老师怎么出卷。这张单子能替你省掉「从第 1 条抄到第 22 条」的那两个晚上，替不了这个判断。</div>
+  </div>
+
+  <div style="margin-top:14px;border:1px solid #cfc7b5;background:#fff;padding:12px 18px">
+    <div style="font-family:var(--xw);font-size:18px;color:var(--red)">这三种情况，别用这张单子</div>
+    <div style="font-size:17px;line-height:1.62;color:#4a443a;margin-top:3px">离考试还有两周以上 → 照课本顺序补，不用划；前 5 条一条都不会 → 那不是取舍问题，是缺口问题；老师已经发了分层作业 → 直接用老师的，别自造一套。</div>
+  </div>
+  <div style="margin-top:16px;border:1px dashed #cfc7b5;padding:14px 20px;display:flex;justify-content:space-between;align-items:center">
+    <div style="font-family:var(--xw);font-size:19px;color:var(--go)">《家长的三张纸》第 02 张</div>
+    <div style="font-family:var(--kai);font-size:18px;color:var(--soft)">上一条：家长群 60 秒语音</div>
+  </div>
+
+  <div class="cta"><span class="s">你划掉了几条？哪一条实在舍不得？</span><span class="s">存下来，<b>今晚照着划</b></span></div>
+</div>
+
+<script>
+(function(){
+  var s = new URLSearchParams(location.search).get('s');
+  if(!s) return;
+  document.body.classList.remove('all');
+  document.querySelectorAll('.slide').forEach(function(e){ e.classList.remove('on'); e.style.display='none'; });
+  var t = document.getElementById('s'+s);
+  if(t){ t.classList.add('on'); t.style.display='flex'; }
+})();
+</script>
+</body>
+</html>

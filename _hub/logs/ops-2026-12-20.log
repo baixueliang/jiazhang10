@@ -1,0 +1,14 @@
+
+== 2026-12-21 推审（2026-12-20 16:10） ==
+按平台拍板：adai 插排、zhouling 冬被吊牌、chengzhengyu 公公放孙女喊妈妈、baixue 甘草、zhangfang 元旦被问工资、jiazhang10 书包上秤。
+topics.csv 补 6 行（待审/pass）。push.py --id 2026-12-21-001..006 --run 全部成功。
+线上 #804/#805/#806(adai article/note/video)、#807/#808(zhouling)、#809/#810(chengzhengyu)、#811/#812(baixue)、#813/#814(zhangfang)、#815(jiazhang10)，共 12 期，均 unreviewed，待审入口 console/content?stage=unreviewed。
+
+== 2026-12-21 重推（2026-12-20 16:25） ==
+用户“再次重新推一下”。push.py 重推 6 期，旧期 #804–#815 已删；新线上 #816/#817/#818(adai)、#819/#820(zhouling)、#821/#822(chengzhengyu)、#823/#824(baixue)、#825/#826(zhangfang)、#827(jiazhang10)，共 12 期，均 unreviewed。
+
+== 2026-12-21 全量重推（2026-12-20 16:40） ==
+用户“全量重推”。push.py 重推 6 期，旧期 #816–#827 已删；新线上 #828/#829/#830(adai)、#831/#832(zhouling)、#833/#834(chengzhengyu)、#835/#836(baixue)、#837/#838(zhangfang)、#839(jiazhang10)，共 12 期，unreviewed。
+
+== 2026-12-21 审核通过（2026-12-20 16:50） ==
+用户“全部通过吧”。线上 12 期 #828–#839 全部 stage=ready，写 events issue_review_pass 12 条；topics.csv 6 行改「待发布/通过/pass」。

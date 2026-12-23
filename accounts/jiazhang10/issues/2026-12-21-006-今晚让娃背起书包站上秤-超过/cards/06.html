@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+@font-face{font-family:SANS;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/MiSans-Bold.ttf')}
+@font-face{font-family:SER;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/lxgw-wenkai.ttf')}
+@font-face{font-family:CUTE;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-kuaile.ttf')}
+@font-face{font-family:TITLE;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-qingke.ttf')}
+@font-face{font-family:XW;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-xiaowei.ttf')}
+:root{--paper:#FFFDF8;--ink:#2F4A3A;--gold:#D9A13B;--goldsoft:#F6E8C9;--line:#E3DDCD;--muted:#6B7A60;--card:#FFFEFA;--sh:rgba(47,74,58,.13);--red:#B4472F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1440px;overflow:hidden}
+body{background:var(--paper);background-image:radial-gradient(#E3DDCD 1.2px,transparent 1.2px);background-size:28px 28px;color:var(--ink);font-family:SER}
+.wrap{position:relative;width:1080px;height:1440px;padding:56px 68px 46px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:2px solid var(--ink);position:relative;flex:none}
+.top span{font-family:CUTE;font-size:24px}
+.top .pg{font-family:SANS;font-size:24px;color:#B98B2C;letter-spacing:.05em}
+.top:after{content:"";position:absolute;right:0;bottom:-2px;width:120px;height:6px;background:var(--gold)}
+.kick{align-self:flex-start;margin-top:18px;font-family:CUTE;font-size:23px;color:#8A6A2A;background:var(--goldsoft);border-left:8px solid var(--gold);padding:4px 14px}
+h2{font-family:TITLE;font-weight:400;font-size:70px;line-height:1.08;letter-spacing:.05em;margin-top:14px;color:#1E3327}
+h2 .hl{display:inline-block;border-bottom:14px solid rgba(217,161,59,.5);padding-bottom:2px}
+.deep{background:var(--ink);color:#FBF6E6;padding:16px 26px;display:flex;align-items:center;gap:22px}
+.deep .a{font-family:CUTE;font-size:22px;color:#D9C89A;white-space:nowrap}
+.deep .b{font-family:SANS;font-size:34px;line-height:1.2}
+.deep .b em{font-style:normal;color:#F2C15E}
+.next{display:flex;justify-content:space-between;align-items:center}
+.next .n{font-family:CUTE;font-size:24px;color:#B98B2C}
+.next .t{font-size:26px;color:#3A4A3E}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid var(--ink);padding-top:12px;font-family:SANS;font-size:24px;color:var(--muted)}
+</style>
+<style>
+
+.stage{margin-top:22px;display:flex;gap:26px;flex:1;min-height:0}
+.bagbox{flex:0 0 430px;position:relative;display:flex;align-items:center;justify-content:center}
+.bag{position:relative;width:390px;height:470px;margin-top:30px}
+.bag .handle{position:absolute;left:50%;top:-40px;width:120px;height:54px;margin-left:-60px;border:9px solid var(--ink);border-bottom:none;border-radius:64px 64px 0 0}
+.bag .body{position:absolute;left:0;top:0;width:390px;height:470px;border-radius:84px 84px 46px 46px;background:var(--goldsoft);border:5px solid var(--ink)}
+.bag .strap{position:absolute;top:34px;width:72px;height:392px;background:var(--gold);border:5px solid var(--ink);border-radius:40px 40px 24px 24px;z-index:2}
+.bag .strap.l{left:56px}
+.bag .strap.r{right:56px}
+.bag .strap:after{content:"";position:absolute;left:12px;right:12px;top:120px;height:150px;border-radius:16px;background:rgba(255,255,255,.38)}
+.bag .chest{position:absolute;left:120px;top:150px;width:150px;height:30px;background:var(--ink);z-index:3;border-radius:4px}
+.bag .chest:after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;background:#fff;border:5px solid var(--ink);border-radius:6px}
+.bag .waist{position:absolute;left:-22px;right:-22px;top:430px;border-top:4px dashed var(--red);z-index:4}
+.bag .waist span{position:absolute;right:-2px;top:-34px;font-family:CUTE;font-size:22px;color:var(--red);white-space:nowrap;background:var(--paper);padding:0 6px}
+.bag .mk{position:absolute;width:54px;height:54px;border-radius:50%;background:var(--red);color:#fff;font-family:SANS;font-size:30px;display:flex;align-items:center;justify-content:center;z-index:6;box-shadow:0 0 0 4px var(--paper)}
+.bag .mk.m1{left:42px;top:292px}
+.bag .mk.m2{left:168px;top:138px}
+.bag .mk.m3{left:300px;top:404px}
+.bag .dim{position:absolute;left:-6px;top:34px;width:0;height:392px;border-left:3px solid var(--red);z-index:5}
+.bag .dim span{position:absolute;left:-52px;top:150px;font-family:SANS;font-size:23px;color:var(--red);white-space:nowrap;transform:rotate(-90deg)}
+.marks{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0}
+.mkcard{flex:1;display:flex;gap:14px;border:3px solid var(--ink);background:var(--card);box-shadow:7px 8px 0 var(--sh);padding:12px 18px;align-items:center}
+.mkcard .no{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;font-family:SANS;font-size:28px;display:flex;align-items:center;justify-content:center}
+.mkcard .w .t{font-family:SANS;font-size:34px;line-height:1.2;letter-spacing:.02em}
+.mkcard .w .s{font-size:24px;line-height:1.4;color:var(--muted);margin-top:5px}
+.src{margin-top:10px;font-size:20px;line-height:1.42;color:var(--muted)}
+
+</style></head><body><div class="wrap">
+<div class="top"><span>十分钟家长 · 怎么装怎么背</span><span class="pg">06 / 07</span></div>
+<div class="kick">最后一步</div>
+<h2>装完，<span class="hl">背上调三处</span></h2>
+<div class="stage">
+  <div class="bagbox">
+    <div class="bag">
+      <div class="handle"></div>
+      <div class="body"></div>
+      <div class="strap l"></div><div class="strap r"></div>
+      <div class="chest"></div>
+      <div class="dim"><span>肩带 ≥ 40 毫米</span></div>
+      <div class="waist"><span>腰线</span></div>
+      <div class="mk m1">1</div><div class="mk m2">2</div><div class="mk m3">3</div>
+    </div>
+  </div>
+  <div class="marks">
+    <div class="mkcard"><div class="no">1</div><div class="w"><div class="t">肩带够宽，带缓冲棉</div><div class="s">宽 40 毫米以上（至少 5 厘米），不细不勒肩</div></div></div>
+    <div class="mkcard"><div class="no">2</div><div class="w"><div class="t">胸带扣上</div><div class="s">双肩背，扣好胸带，让书包贴紧背</div></div></div>
+    <div class="mkcard"><div class="no">3</div><div class="w"><div class="t">包底和腰齐平</div><div class="s">底部不要低于腰部 10 厘米；肩带收短到这儿</div></div></div>
+  </div>
+</div>
+<div class="src">出处：北京 5 月 31 日《书包选对 成长不累》——背带宽 ≥40mm、有缓冲棉、双肩背并扣好胸带、重物贴背放；青海 5 月 28 日发布会——肩带至少 5 厘米、有胸扣和腰垫、书包底部不要低于腰部 10 厘米。</div>
+<div class="deep" style="margin-top:10px"><span class="a">装包一句话</span><span class="b">最厚最重的书，<em>贴着背放</em></span></div>
+<div class="next" style="margin-top:10px"><span class="n">最后一张</span><span class="t">今晚照着做</span></div>
+<div class="foot"><span>第 006 期 · 十分钟家长</span><span>重物贴背 · 扣胸带</span></div>
+</div></body></html>

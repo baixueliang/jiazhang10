@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公众号运营方法对标：我们缺什么</title>
+<style>
+:root{
+  --ink:#17181c;--ink2:#3d4048;--mut:#7c8090;--hair:#e6e3dc;--paper:#fbfaf7;--card:#fff;
+  --accent:#2f4a3a;--red:#b23a2e;--amber:#b8791f;--green:#3c7a56;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Songti SC",serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:48px 28px 80px}
+.kicker{font:600 12px/1 ui-sans-serif,system-ui,"PingFang SC";letter-spacing:.18em;color:var(--mut)}
+h1{font-size:28px;line-height:1.35;letter-spacing:-.3px;margin:14px 0 10px}
+.sub{color:var(--mut);font-size:14.5px;margin:0 0 26px}
+h2{font-size:19px;margin:42px 0 14px;padding-left:12px;border-left:3px solid var(--accent);line-height:1.5}
+h3{font-size:15.5px;margin:20px 0 8px;color:var(--accent)}
+p{margin:0 0 14px;text-align:justify}
+.lead{font-size:17px;color:#111}
+.card{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:20px 22px;margin:0 0 16px}
+.card--v{border-left:4px solid var(--accent)}
+.card--r{border-left:4px solid var(--red);background:#fdf8f7}
+.card--g{border-left:4px solid var(--green);background:#f6faf7}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:600 12px/1.4 ui-sans-serif,system-ui,"PingFang SC";color:var(--mut);background:#f6f3ec}
+ul,ol{margin:0 0 16px;padding-left:21px}
+li{margin:0 0 8px}
+li::marker{color:var(--accent)}
+.st{font:700 11.5px/1 ui-sans-serif,system-ui;padding:4px 7px;border-radius:6px;white-space:nowrap}
+.st--no{background:#f7e9e7;color:var(--red)}
+.st--half{background:#fbf3e4;color:var(--amber)}
+.st--yes{background:#eaf0ea;color:var(--green)}
+.bars{margin:12px 0 18px}
+.bar{display:grid;grid-template-columns:120px 1fr 46px;gap:10px;align-items:center;margin:0 0 9px;font-size:13.5px}
+.bar .track{background:#efece4;border-radius:999px;height:9px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:999px}
+.bar .fill.low{background:var(--red)}
+.bar .n{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.gap{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:18px 20px;margin:0 0 14px}
+.gap h4{margin:0 0 6px;font-size:16px}
+.gap h4 span{font:700 11px/1 ui-sans-serif;vertical-align:2px;margin-left:8px;padding:4px 7px;border-radius:6px}
+.gap .now{font-size:13.5px;color:var(--red);margin:0 0 8px}
+.gap .fix{font-size:14px;margin:0;color:var(--ink2)}
+.gap .fix b{color:var(--accent)}
+.foot{margin-top:46px;padding-top:18px;border-top:1px solid var(--hair);color:var(--mut);font-size:12.5px;line-height:1.7}
+@media (max-width:760px){
+  .wrap{padding:32px 20px 64px;max-width:100%}
+  h1{font-size:22px}h2{font-size:17.5px;margin-top:32px}body{font-size:15.5px;line-height:1.85}
+  table{font-size:13px}th,td{padding:8px 5px}
+  .bar{grid-template-columns:92px 1fr 40px;font-size:12.5px}
+  .gap{padding:16px}
+}
+@media (max-width:420px){
+  .wrap{padding:26px 16px 56px}h1{font-size:20px}.card{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">自查 · 公众号运营侧 · 2026-12-15</div>
+  <h1>我们缺的不是内容，是内容的“后半程”</h1>
+  <p class="sub">拿六个对标号的运营方法，逐条对我们自己的规则目录和总线状态。</p>
+
+  <div class="card card--v">
+    <p class="lead"><b>一句话：我们的写作端比他们严，运营端几乎是空的。</b></p>
+    <p>六个人讲的都是“怎么让文章被看见、被点开、被转发、能换钱”。我们现在的规则里，写作有 16 条口径、11 项自检、排版元素台账，但<b>没有一条管标题被不被点、发在几点、读者留不留、钱从哪来</b>。</p>
+    <p style="margin-bottom:0">最硬的证据：总线 42 条选题，<b>已发布 0 条，复盘 0 条，回采表全空</b>。也就是说，我们对“自己的文章行不行”目前没有任何真实数据。</p>
+  </div>
+
+  <h2>一、我们比他们强的地方（别改）</h2>
+  <div class="card card--g">
+    <ul style="margin-bottom:0">
+      <li><b>读者判据是原话</b>：阿呆的“我这情况算不算”“别再让我跑一趟”是验收尺。他们六个没有一个人的记忆里写着“怎么算认”。</li>
+      <li><b>数字带出处</b>：只用原文有的，查不到标【待核】。他们大量口播“日赚十几到 100”“第四篇起推荐缩水”，没有一条有出处。</li>
+      <li><b>视觉有台账</b>：每期 1–2 个新结构，登记、标 borrowed、红框标名。他们多数是同一套版式换个标题。</li>
+      <li><b>交付有自检</b>：11 项 pass 带证据才推审。他们靠个人手感，没有验收。</li>
+    </ul>
+  </div>
+  <p>这四条是我们的护城河，补运营短板时不能拿它们换流量。</p>
+
+  <h2>二、把他们的方法拆成可执行的条目，对着我们查</h2>
+  <table>
+    <tr><th>他们的运营动作</th><th>谁在用</th><th>我们现状</th></tr>
+    <tr><td>标题公式库（10 个公式，痛点＋具体物前置）</td><td>刘先生、路小北</td><td><span class="st st--no">无</span> 只有“标题与内容一致”</td></tr>
+    <tr><td>隐形标题党自检（标题承诺 > 正文兑现）</td><td>刘先生（卡 100 归因）</td><td><span class="st st--half">半有</span> selfcheck 有“标题保真”一项，无判定方法</td></tr>
+    <tr><td>仿写四步：拆骨架 → 提框架 → 换内容 → 重组句</td><td>刘先生（第 34 集）</td><td><span class="st st--no">无</span> 有视觉元素库，无文章骨架库</td></tr>
+    <tr><td>同质化自查（配图二创、结构不照搬、矩阵不同题）</td><td>刘先生、平台红线</td><td><span class="st st--half">半有</span> 红线写了原则，没有跨号查重清单</td></tr>
+    <tr><td>结尾轻引导（六个结尾模板，不硬要点在看）</td><td>刘先生（第 11 课）</td><td><span class="st st--half">半有</span> selfcheck 有 ending，标准是“收得住”，不是“留个动作”</td></tr>
+    <tr><td>留言区运营（提问、精选、置顶）</td><td>小高、任品</td><td><span class="st st--no">无</span></td></tr>
+    <tr><td>发布节奏（1–2 篇/天，群发与不限次数的取舍）</td><td>刘先生（问答 26）</td><td><span class="st st--no">无</span> 公众号发布时间、频次都没写</td></tr>
+    <tr><td>数据诊断顺序（先标题，再同质化，再互动）</td><td>刘先生（卡 100 / 卡 1000）</td><td><span class="st st--no">无</span> 回采表空，诊断无从谈起</td></tr>
+    <tr><td>合集与话题（读者能顺着看，也是开通变现的入口）</td><td>任品（0 粉开通路径第一步就是建合集）</td><td><span class="st st--no">无</span> 全库零覆盖</td></tr>
+    <tr><td>搜一搜 / 关键词布局</td><td>六个号普遍吃长尾</td><td><span class="st st--no">无</span></td></tr>
+    <tr><td>变现三条路（流量主、返利商品、互选广告）</td><td>小高（讲得最清楚）、任品</td><td><span class="st st--no">无</span> 有广告位位置规则，没有开通与收益基线</td></tr>
+    <tr><td>删除 / 修改 / 申诉的处置流程</td><td>刘先生（第 12 课）</td><td><span class="st st--no">无</span></td></tr>
+  </table>
+
+  <div class="bars">
+    <div class="bar"><span>写作端</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="n">高</span></div>
+    <div class="bar"><span>视觉端</span><span class="track"><span class="fill" style="width:80%"></span></span><span class="n">高</span></div>
+    <div class="bar"><span>验收端</span><span class="track"><span class="fill" style="width:85%"></span></span><span class="n">高</span></div>
+    <div class="bar"><span>标题端</span><span class="track"><span class="fill low" style="width:25%"></span></span><span class="n">低</span></div>
+    <div class="bar"><span>发布端</span><span class="track"><span class="fill low" style="width:20%"></span></span><span class="n">低</span></div>
+    <div class="bar"><span>互动端</span><span class="track"><span class="fill low" style="width:15%"></span></span><span class="n">低</span></div>
+    <div class="bar"><span>数据端</span><span class="track"><span class="fill low" style="width:5%"></span></span><span class="n">空</span></div>
+    <div class="bar"><span>变现端</span><span class="track"><span class="fill low" style="width:8%"></span></span><span class="n">空</span></div>
+  </div>
+  <p>（判断依据：规则文件是否覆盖、是否有执行工具、是否有回采数据。不是主观打分。）</p>
+
+  <h2>三、七个真欠缺，按致命程度排</h2>
+
+  <div class="gap">
+    <h4>1 · 没有数据回来<span class="st st--no">致命</span></h4>
+    <p class="now">现状：<code>metrics.csv</code> 只有表头；总线 42 条选题，0 条到「已发布」，0 条到「复盘」。</p>
+    <p class="fix"><b>为什么致命：</b>他们所有方法都是从数据倒推的——“卡 100 是标题问题，卡 1000 是同质化”。我们没有真实阅读数，所有判断只能靠感觉，写完就不知道对不对。<br><b>补法：</b>先发三篇，把 T+3 的阅读、完读、在看、涨粉抄进表。哪怕只有三行，也比四十条没发过强。</p>
+  </div>
+
+  <div class="gap">
+    <h4>2 · 没有标题工程<span class="st st--no">致命</span></h4>
+    <p class="now">现状：口径里只有“标题与内容一致、不写收益承诺、不编日期”。这是防守，不是进攻。</p>
+    <p class="fix"><b>为什么致命：</b>公众号 80% 的打开率在标题上。他们有 10 个公式、有“痛点＋具体物前置”、有“隐形标题党”这条红线（标题给了一个正文没兑现的承诺）。我们只有红线的一半。<br><b>补法：</b>建 <code>_shared/rules/标题库.md</code>：按“钱 / 时间 / 身体 / 面子”四维归档我们自己的成功标题，每期从库里挑结构，不自创。同时加一条自检：标题里承诺的事，正文第几段兑现。</p>
+  </div>
+
+  <div class="gap">
+    <h4>3 · 只有视觉结构，没有文章骨架<span class="st st--no">重要</span></h4>
+    <p class="now">现状：<code>排版元素库.md</code> 管的是贴图长什么样；正文怎么写，靠各号 memory 的“顺序”文件。</p>
+    <p class="fix"><b>为什么重要：</b>刘先生的“拆-提-换-组”本质是把别人的骨架抽出来、换自己的血肉。我们连一张骨架表都没有，每期都在从零搭。<br><b>补法：</b>建 <code>文章骨架库.md</code>：把六个号的通用结构（悬念→身份→三个理由→三种找法→六步框架→提问）和我们自己的（现场→代价→怎么办）并列登记，每期标用了哪个骨架。</p>
+  </div>
+
+  <div class="gap">
+    <h4>4 · 发布节奏是空白<span class="st st--half">重要</span></h4>
+    <p class="now">现状：<code>publish.md</code> 写了头条 20:00–21:00、小红书顺序，公众号只写了字段和上限，没写几点发、一天几篇。</p>
+    <p class="fix"><b>为什么重要：</b>刘先生的结论是一天 1–2 篇最稳，超过 3 篇边际递减。这不是玄学，是我们现在完全没有的排期依据。<br><b>补法：</b>公众号定 7:00–8:00 和 18:00–19:00 两个窗口（民生读者通勤和晚饭后），七个号错峰，一天每号 1 篇，先跑两周再调。</p>
+  </div>
+
+  <div class="gap">
+    <h4>5 · 结尾只管收，不管留<span class="st st--half">重要</span></h4>
+    <p class="now">现状：selfcheck 有 <code>ending</code>，判定是“收得住、不升华”。没有一条要求读者留下动作。</p>
+    <p class="fix"><b>为什么重要：</b>小高 6105 赞那条，最后一句是“想知道的评论区留公众号”；刘先生六个结尾模板全部指向一个轻动作。我们写完就结束了。<br><b>补法：</b>每期结尾必须有一个具体动作：报个数（“你家这个月到账多少”）、问一个二选一、或指下一期。不许写“欢迎留言讨论”。</p>
+  </div>
+
+  <div class="gap">
+    <h4>6 · 合集、话题、搜一搜，全空<span class="st st--half">重要</span></h4>
+    <p class="now">现状：全库“合集”零命中，“搜一搜”零命中。</p>
+    <p class="fix"><b>为什么重要：</b>合集是公众号唯一的“栏目”入口，读者能顺着看十篇；任品那条 1908 赞的爆款，第一步就是建合集。搜一搜是民生类内容最稳的长尾。<br><b>补法：</b>每个号定 3 个固定合集（如阿呆：养老金 / 医保 / 社保卡），标题里固定带一个能被搜的词（“2026 年”“怎么办理”），发文时勾进合集。</p>
+  </div>
+
+  <div class="gap">
+    <h4>7 · 变现路径一个字没写<span class="st st--no">致命（如果目标是赚钱）</span></h4>
+    <p class="now">现状：“流量主”全库 1 次，且在别人的文件里；广告位只写了“前后各 300 字符”的位置规则。</p>
+    <p class="fix"><b>为什么致命：</b>我们做的是民生号，正是流量主单价最高、完读最好的一类。他们把这个当主业在讲，我们连开通条件、收益基线都没记。<br><b>补法：</b>先查清五个公众号的开通状态（粉丝数、是否已开流量主），把“还差多少粉”写成一行数字。不写收益承诺，但要知道现在离钱差几步。</p>
+  </div>
+
+  <h2>四、这周只补三件，别一次补七件</h2>
+  <table>
+    <tr><th>优先级</th><th>做什么</th><th>产出物</th><th>判断标准</th></tr>
+    <tr><td>1</td><td>把已在「待发布」的稿真发出去 3 篇，抄回 T+3 数据</td><td><code>metrics.csv</code> 有 3 行真数</td><td>能回答“哪篇阅读最高、为什么”</td></tr>
+    <tr><td>2</td><td>建标题库，先收 30 条我们自己的标题按四维归档</td><td><code>_shared/rules/标题库.md</code></td><td>下一期标题是从库里挑的，不是现编</td></tr>
+    <tr><td>3</td><td>结尾加“一个动作”硬要求，写进 selfcheck</td><td>口径第 17 条</td><td>七号新稿结尾都有具体动作</td></tr>
+  </table>
+  <p>骨架库、发布节奏、合集、变现放到下一周。理由：<b>没有数据，补标题库是拍脑袋；有了三篇真数据，标题库才有依据。</b></p>
+
+  <h2>五、三条不学</h2>
+  <div class="card card--r">
+    <ul style="margin-bottom:0">
+      <li><b>不学收益承诺。</b>“日赚十几到 100”“35 天 160 块”可以当故事讲，不能当承诺写。</li>
+      <li><b>不学平台机制说法。</b>“第四篇起推荐缩水”“刷新就能开通”是个人实测，进正文就违我们的口径。</li>
+      <li><b>不学私域导流。</b>六个号五个在导微信，我们明确禁止。</li>
+    </ul>
+  </div>
+
+  <h2>六、一句话</h2>
+  <p class="lead">他们已经跑完了“写得好 → 被看见 → 换到钱”的全程，我们只跑完了第一段，而且第一段跑得比他们稳。</p>
+  <p style="margin-bottom:0">现在最该做的不是再拆一个号，是<b>把手里 42 条稿真正发出去三条，让数据回来</b>。数据一回来，标题库、骨架库、发布节奏全都有了依据。</p>
+
+  <div class="foot">
+    核对对象：<code>_shared/rules/</code>（口径 16 条、publish、低创红线、排版元素库）、<code>_hub/bus/</code>（topics 42 行 / metrics 空 / publish-queue 待发）、<code>accounts/*/memory/</code>。对标结论来自六账号语音转写与作品标题，不用其收益数字。<br>
+    2026-12-15 · 单文件，无外链。
+  </div>
+</div>
+</body>
+</html>

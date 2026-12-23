@@ -1,0 +1,55 @@
+{
+ "account": "jiazhang10",
+ "issue": "2026-12-15-007",
+ "cards": [
+  {
+   "file": "slides/slide-01.png",
+   "element": "struct-collage",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "封面：满幅错题本实拍横条压顶（姓名已隐去），下面纸面两行大标、胶带签压在图边，收尾深墨结论条＋三件清单，右下站读小人"
+  },
+  {
+   "file": "slides/slide-02.png",
+   "element": "struct-handwrite-scan",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "实拍手写扫描：整页错题本横铺，右上时间戳 22:40，红笔椭圆圈住错因那行，下面两段批注（问过什么、本子上这句错因）＋金条"
+  },
+  {
+   "file": "slides/slide-03.png",
+   "element": "struct-compare-2col",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "两栏对照：左“整题手抄”打叉、六条虚线横格誊满＋三条症状；右“剪下贴上”打勾、斜贴的纸片＋四条做法；下接深墨判语、金条与一句先问的话"
+  },
+  {
+   "file": "slides/slide-04.png",
+   "element": "struct-3line-note",
+   "is_new": true,
+   "borrowed": "—",
+   "shape": "三行批注条：左墨绿标签列 ①②③ 各带字段名，右一行为例、一行反例、一行“写成这样”，行间细线；下接写法说明与金条"
+  },
+  {
+   "file": "slides/slide-05.png",
+   "element": "struct-steps",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "竖标步骤：一条竖线串当晚／隔天／一周后三节点，每节点一句动作＋两枚小签；下接三题从哪来、做对／又错两张结果卡与金条"
+  },
+  {
+   "file": "slides/slide-06.png",
+   "element": "struct-redo-stamp",
+   "is_new": true,
+   "borrowed": "—",
+   "shape": "重做打卡格：3×3 九格，每格题号＋大号状态（✓／↻／—）＋一行说明，未做的格填浅金；格下压政策条与金条"
+  },
+  {
+   "file": "slides/slide-07.png",
+   "element": "struct-card-flow",
+   "is_new": false,
+   "borrowed": "—",
+   "shape": "卡片流收口：三条勾选横卡（别抄整题／只写三行／隔天重做三题）各带小注，下接“他说我会了”提示、深墨收口与小人看钟并置"
+  }
+ ]
+}

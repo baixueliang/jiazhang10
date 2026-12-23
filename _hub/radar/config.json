@@ -1,0 +1,151 @@
+{
+  "run_at": "07:00",
+  "budget_sec": 2400,
+  "note": "超过预算就砍低优先级那几步，不硬跑；三路以上全挂就出单页失败报告。",
+  "tier": {
+    "likes_min": 10000,
+    "pain_min": 3,
+    "note": "S/A/B/C 按证据齐不齐，不看名次：热搜在榜 + 赞过万 + 痛点够 + 能直接迁，四条齐 S，缺一 A，缺二 B，再少 C"
+  },
+  "keywords": {
+    "adai": [
+      "老人 跌倒",
+      "浴室 防滑",
+      "扶手 安装",
+      "燃气 软管",
+      "取暖 安全",
+      "电热毯",
+      "插排 起火",
+      "一氧化碳",
+      "陪诊",
+      "老人 走失",
+      "居家 隐患",
+      "楼梯 灯"
+    ],
+    "zhouling": [
+      "租房退押金",
+      "独居省钱",
+      "水电燃气费",
+      "一个人住",
+      "二手转卖",
+      "时令",
+      "当季",
+      "水果 挑选",
+      "怎么挑",
+      "怎么存",
+      "节气"
+    ],
+    "chengzhengyu": [
+      "父母 老家",
+      "照护 老人",
+      "旧物 回忆",
+      "告别",
+      "陪伴",
+      "代际",
+      "老物件"
+    ],
+    "baixue": [
+      "本草纲目",
+      "中药材 名字",
+      "古籍 记载",
+      "本草 故事",
+      "药名 由来",
+      "植物 古籍"
+    ],
+    "zhangfang": [
+      "随礼",
+      "份子钱",
+      "人情往来",
+      "酒桌 礼仪",
+      "送礼",
+      "怎么拒绝",
+      "借钱 开口",
+      "称呼 规矩"
+    ],
+    "jiazhang10": [
+      "小学 家长",
+      "亲子沟通",
+      "时间表",
+      "作业 清单",
+      "可打印",
+      "学习 方法"
+    ]
+  },
+  "opensource_queries": [
+    "topic:writing created:>{since} stars:>30",
+    "topic:image-generation created:>{since} stars:>30",
+    "topic:video-generation created:>{since} stars:>30",
+    "topic:automation created:>{since} stars:>50"
+  ],
+  "archive": {
+    "max_bytes": 300000,
+    "keep_per_day": 4
+  },
+  "gates": {
+    "drop_year_before": 2025,
+    "dedup_days": 60,
+    "min_title_len": 6
+  },
+  "budget": {
+    "hot": 8,
+    "bench": 12,
+    "opensource": 10
+  },
+  "archive_sites": [
+    "sohu.com",
+    "gov.cn",
+    "people.com.cn",
+    "news.cn",
+    "thepaper.cn",
+    "jfdaily.com"
+  ],
+  "_archive_sites说明": "每天轮一个站，专门搜能抓到正文的页——必应前排大半是头条/知乎/百科，那些抓不动，存不进库。",
+  "name_ban": [
+    "你妈",
+    "我妈",
+    "你爸",
+    "我爸",
+    "你奶奶",
+    "你爷爷",
+    "你公公",
+    "你婆婆"
+  ],
+  "scoring_profiles": {
+    "_note": "按号型分维，供选题官与日报判题使用；自动打分暂不接管，校准一周后再开 enabled",
+    "enabled": false,
+    "functional": {
+      "dim": [
+        "时效",
+        "处境具体",
+        "可执行",
+        "增量"
+      ],
+      "threshold": 7
+    },
+    "emotional": {
+      "dim": [
+        "场面完整",
+        "代人感",
+        "原话与物件"
+      ],
+      "threshold": 5
+    },
+    "traffic": {
+      "dim": [
+        "时效",
+        "影响面",
+        "可核实"
+      ],
+      "threshold": 6
+    },
+    "by_channel": {
+      "chengzhengyu": "emotional",
+      "banshi": "traffic",
+      "adai": "functional",
+      "zhouling": "functional",
+      "baixue": "functional",
+      "zhangfang": "functional",
+      "jiazhang10": "functional"
+    }
+  }
+}

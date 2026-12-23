@@ -1,0 +1,18 @@
+{
+  "appId": "6b20b65a15df2c001511219f",
+  "appName": "错题重做打卡格",
+  "slogan": "一格一道题，格满长出花",
+  "iconFileId": "red_skill_tool_image/GMBY-Zjlqzl4FVROd3RNNDb8cLzoz5h-mdbt8_5N2HL1Vog.png",
+  "coverFileId": "red_skill_tool_image/tH3RM2cTLNcHYXWmD9J3q6UdPFih2vpmW8jeB5KQI8xQ-zw.png",
+  "version": "4.0.0",
+  "pkgFileId": "red_app/sUAWvhleD_UzhRMLfMMq5KXVhbZArPEzeFUCWsZ0O2DeygE.zip",
+  "md5": "a72757002487b684f905c2b43c387fc7",
+  "categories": [
+    "learning_education"
+  ],
+  "authorizations": [
+    "camera",
+    "photos",
+    "apiCloudStore"
+  ]
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+@font-face{font-family:SANS;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/MiSans-Bold.ttf')}
+@font-face{font-family:SER;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/lxgw-wenkai.ttf')}
+@font-face{font-family:CUTE;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-kuaile.ttf')}
+@font-face{font-family:TITLE;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-qingke.ttf')}
+@font-face{font-family:XW;src:url('file:///Users/baixueliang/Desktop/自媒体/accounts/jiazhang10/assets/字体/zcool-xiaowei.ttf')}
+:root{--paper:#FFFDF8;--ink:#2F4A3A;--gold:#D9A13B;--goldsoft:#F6E8C9;--line:#E3DDCD;--muted:#6B7A60;--card:#FFFEFA;--sh:rgba(47,74,58,.13);--red:#B4472F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1440px;overflow:hidden}
+body{background:var(--paper);background-image:radial-gradient(#E3DDCD 1.2px,transparent 1.2px);background-size:28px 28px;color:var(--ink);font-family:SER}
+.wrap{position:relative;width:1080px;height:1440px;padding:56px 68px 46px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:2px solid var(--ink);position:relative;flex:none}
+.top span{font-family:CUTE;font-size:24px}
+.top .pg{font-family:SANS;font-size:24px;color:#B98B2C;letter-spacing:.05em}
+.top:after{content:"";position:absolute;right:0;bottom:-2px;width:120px;height:6px;background:var(--gold)}
+.kick{align-self:flex-start;margin-top:18px;font-family:CUTE;font-size:23px;color:#8A6A2A;background:var(--goldsoft);border-left:8px solid var(--gold);padding:4px 14px}
+h2{font-family:TITLE;font-weight:400;font-size:70px;line-height:1.08;letter-spacing:.05em;margin-top:14px;color:#1E3327}
+h2 .hl{display:inline-block;border-bottom:14px solid rgba(217,161,59,.5);padding-bottom:2px}
+.deep{background:var(--ink);color:#FBF6E6;padding:16px 26px;display:flex;align-items:center;gap:22px}
+.deep .a{font-family:CUTE;font-size:22px;color:#D9C89A;white-space:nowrap}
+.deep .b{font-family:SANS;font-size:34px;line-height:1.2}
+.deep .b em{font-style:normal;color:#F2C15E}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid var(--ink);padding-top:12px;font-family:SANS;font-size:24px;color:var(--muted)}
+.seal{position:absolute;right:0;top:0;width:112px;height:112px;background:var(--red);color:#FDF3E4;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:XW;font-size:44px;line-height:1.05;letter-spacing:.06em;transform:rotate(3deg);box-shadow:4px 5px 0 rgba(0,0,0,.12);border-radius:8px}
+</style>
+<style>
+
+.fold{display:flex;gap:34px;margin-top:22px;flex:1;min-height:0}
+.paper{position:relative;flex:0 0 556px;background:#fff;border:3px solid var(--ink);box-shadow:10px 12px 0 var(--sh);height:766px}
+.paper .vline{position:absolute;left:50%;top:0;bottom:0;border-left:5px dashed #9DB0A0}
+.paper .hline{position:absolute;left:0;right:0;border-top:5px dashed #9DB0A0}
+.paper .cellno{position:absolute;font-family:SANS;font-size:30px;color:#B98B2C;line-height:1}
+.paper .c1{left:18px;top:14px}
+.paper .c2{left:298px;top:14px}
+.paper .c3{left:18px;top:206px}
+.paper .c4{left:298px;top:206px}
+.paper .c5{left:18px;top:398px}
+.paper .c6{left:298px;top:398px}
+.paper .c7{left:18px;top:590px}
+.paper .c8{left:298px;top:590px}
+.demo{position:absolute;left:58px;top:70px;width:230px;font-family:SER;font-size:34px;line-height:1.5;color:#2C3F33;text-align:center}
+.demo b{font-family:SANS;font-weight:400;font-size:52px;display:block;color:#1E3327}
+.demo .ans{border-top:4px solid var(--ink);margin-top:6px;padding-top:4px;font-family:SANS;font-size:46px}
+.tnum{position:absolute;left:18px;top:14px;font-family:SANS;font-size:30px;color:var(--red)}
+.arw{position:absolute;left:236px;top:46px;font-family:SANS;font-size:40px;color:var(--red)}
+.arw2{position:absolute;left:248px;top:150px;font-family:SANS;font-size:40px;color:var(--red)}
+.legend{position:absolute;left:0;right:0;bottom:-4px;text-align:center;font-family:SANS;font-size:24px;color:var(--muted)}
+.side{flex:1;display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.st{border:3px solid var(--ink);background:var(--card);box-shadow:6px 7px 0 var(--sh);padding:14px 18px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.st .n{font-family:SANS;font-size:26px;color:var(--red);letter-spacing:.04em}
+.st .t{font-family:SANS;font-size:35px;line-height:1.22;margin-top:6px;letter-spacing:.02em}
+.st .s{font-size:22px;color:var(--muted);margin-top:6px;line-height:1.35}
+.st.gold{background:var(--goldsoft);border-color:#B98B2C}
+.note{margin-top:12px;font-size:24px;color:var(--muted);line-height:1.4}
+
+</style></head><body><div class="wrap">
+<div class="top"><span>十分钟家长 · 今晚折一次</span><span class="pg">02 / 07</span></div>
+<div class="kick">今晚十分钟</div>
+<h2>一张白纸，<span class="hl">折成八格</span></h2>
+<div class="fold">
+  <div class="paper">
+    <div class="vline"></div>
+    <div class="hline" style="top:192px"></div>
+    <div class="hline" style="top:384px"></div>
+    <div class="hline" style="top:576px"></div>
+    <div class="tnum">① 题 3</div>
+    <div class="demo"><span>52</span><span style="float:right">−37</span><div class="ans">15</div></div>
+    <div class="arw">→</div>
+    <div class="cellno c2">②</div>
+    <div class="cellno c3">③</div><div class="cellno c4">④</div>
+    <div class="cellno c5">⑤</div><div class="cellno c6">⑥</div>
+    <div class="cellno c7">⑦</div><div class="cellno c8">⑧</div>
+    <div class="arw2">↓</div>
+    <div class="legend">2 列 × 4 行 ＝ 8 格（示意）</div>
+  </div>
+  <div class="side">
+    <div class="st"><div class="n">STEP 1</div><div class="t">竖着放，先竖着对折一下</div><div class="s">留出装订边，别压到字</div></div>
+    <div class="st"><div class="n">STEP 2</div><div class="t">再横着对折两下</div><div class="s">摊开，就是 8 个格</div></div>
+    <div class="st gold"><div class="n">STEP 3</div><div class="t">从左上格开始</div><div class="s">从左到右、从上到下，写清题号</div></div>
+  </div>
+</div>
+<div class="note" style="margin-top:26px">原文补了一句：不用每个格只算一道题，格子不够就接下一格。</div>
+<div class="deep" style="margin-top:10px"><span class="a">今晚折一次</span><span class="b">8 格，<em>10 秒的事</em></span></div>
+<div class="foot" style="margin-top:12px"><span>第 006 期 · 十分钟家长</span><span>出处：山东莱西 · 月湖小学《考试管理规定》</span></div>
+</div></body></html>

@@ -1,0 +1,48 @@
+{
+  "account": "jiazhang10",
+  "issue": "2026-12-12-007",
+  "cards": [
+    {
+      "file": "slides/slide-01.png",
+      "element": "struct-num-triple",
+      "is_new": false,
+      "shape": "三组数字（3 条路／1 句问／1 张纸）"
+    },
+    {
+      "file": "slides/slide-02.png",
+      "element": "struct-ledger-row",
+      "is_new": false,
+      "shape": "三条路逐行：左项目右要问的一句"
+    },
+    {
+      "file": "slides/slide-03.png",
+      "element": "struct-steps",
+      "is_new": false,
+      "shape": "打电话三步：打给班主任→问三件事→记在同一页"
+    },
+    {
+      "file": "slides/slide-04.png",
+      "element": "struct-table",
+      "is_new": false,
+      "shape": "四行参数：时段/作业/午饭/生病 × 怎么说清 × 落到纸上"
+    },
+    {
+      "file": "slides/slide-05.png",
+      "element": "struct-compare-2col",
+      "is_new": false,
+      "shape": "拼班三件事：能做的打勾／不能的划叉"
+    },
+    {
+      "file": "slides/slide-06.png",
+      "element": "struct-fill-quad",
+      "is_new": true,
+      "shape": "四个待填字段横排，格内留白等人手填"
+    },
+    {
+      "file": "slides/slide-07.png",
+      "element": "struct-checklist",
+      "is_new": false,
+      "shape": "今天要做的四条，方框可勾"
+    }
+  ]
+}

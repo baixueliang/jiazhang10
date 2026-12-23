@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>公众号运营与写作干货 · 抖音样本核查报告（2026-12）</title>
+<style>
+  :root{
+    --paper:#FBFAF7; --ink:#1B1B1F; --ink2:#4A4A52; --ink3:#77777F;
+    --line:#E4E0D6; --red:#B4231F; --redbg:#FBEDEA;
+    --green:#2C5F45; --greenbg:#EDF4EF; --amber:#8A5A00; --amberbg:#FBF3E4;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+    font-size:15px; line-height:1.72; letter-spacing:.01em;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+  @media (max-width:430px){ .wrap{padding:0 14px 64px} body{font-size:14.5px} }
+
+  header.top{padding:34px 0 18px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:.14em;color:var(--ink3);text-transform:uppercase}
+  h1{font-size:26px;line-height:1.34;margin:10px 0 8px;letter-spacing:-.01em}
+  @media (max-width:430px){ h1{font-size:22px} }
+  .sub{color:var(--ink2);font-size:14px;margin:0}
+  .meta{font-size:12.5px;color:var(--ink3);margin-top:12px}
+
+  h2{font-size:19px;margin:44px 0 6px;letter-spacing:-.01em}
+  h2 .no{color:var(--red);font-variant-numeric:tabular-nums;margin-right:8px;font-size:14px;vertical-align:2px}
+  h3{font-size:15.5px;margin:26px 0 8px}
+  p{margin:10px 0}
+  .lead{font-size:15.5px;color:var(--ink2)}
+
+  .verdict{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px 14px;margin:22px 0 0}
+  .verdict ol{margin:8px 0 0;padding-left:22px}
+  .verdict li{margin:10px 0}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 0}
+  @media (max-width:560px){ .stats{grid-template-columns:repeat(2,1fr)} }
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px}
+  .stat b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:11.5px;color:var(--ink3);margin-top:4px}
+
+  .box{border-radius:12px;padding:14px 16px;margin:16px 0;border:1px solid var(--line);background:var(--card)}
+  .box.risk{background:var(--redbg);border-color:#F0C9C4}
+  .box.ok{background:var(--greenbg);border-color:#CFE0D4}
+  .box.warn{background:var(--amberbg);border-color:#EBD9B6}
+  .box h4{margin:0 0 6px;font-size:14px;letter-spacing:.02em}
+  .box.risk h4{color:var(--red)}
+  .box.ok h4{color:var(--green)}
+  .box.warn h4{color:var(--amber)}
+  .box ul{margin:6px 0 0;padding-left:20px}
+  .box li{margin:6px 0}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;background:var(--card)}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--ink3);font-weight:600;letter-spacing:.04em}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+  .tag.hi{background:var(--greenbg);border-color:#CFE0D4;color:var(--green)}
+  .tag.mid{background:var(--amberbg);border-color:#EBD9B6;color:var(--amber)}
+  .tag.low{background:var(--redbg);border-color:#F0C9C4;color:var(--red)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+  .card .h{font-size:14.5px;font-weight:600;line-height:1.5}
+  .card .d{font-size:12px;color:var(--ink3);margin-top:4px;font-variant-numeric:tabular-nums}
+  .card dl{margin:10px 0 0;font-size:13.5px}
+  .card dt{float:left;width:64px;color:var(--ink3);font-size:12.5px;clear:left;line-height:1.8}
+  .card dd{margin:0 0 6px 64px;line-height:1.8}
+
+  .bar{margin:10px 0}
+  .bar .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+  .bar .track{height:8px;background:#EDE9DF;border-radius:99px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:99px;background:var(--ink)}
+  .bar .fill.r{background:var(--red)}
+  .bar .fill.g{background:var(--green)}
+  .bar .fill.a{background:#C08A2A}
+
+  .before-after{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  @media (max-width:560px){ .before-after{grid-template-columns:1fr} }
+  .ba{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);font-size:13.5px}
+  .ba .t{font-size:11.5px;color:var(--ink3);margin-bottom:4px}
+  .ba.old .t{color:var(--red)}
+  .ba.new .t{color:var(--green)}
+
+  .src{font-size:12.5px;color:var(--ink3);word-break:break-all;line-height:1.9}
+  .src a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">干货核查报告 / 2026-12-11</div>
+  <h1>你发的那条「强起笔」是对的，但「90% 不是内容」是夸大</h1>
+  <p class="sub">对一条抖音图文的全量核查 + 20 条同类干货筛选 + 交叉验证 + 七个号能直接用的改法</p>
+  <div class="meta">样本：抖音 2026-05 至 2026-11 发布的 20 条公众号相关干货 ｜ 官方口径：微信公开课 2026-07</div>
+</header>
+
+<div class="verdict">
+  <ol>
+    <li><b>核心结论可用</b>：前 3 行决定读者走留，这个方向没问题；把背景交代往后挪，第一句给冲突或具体场景，是对的。</li>
+    <li><b>两个说法要打问号</b>：「首段停留时长权重高到无法想象」「90% 不是内容」——微信从未公开过「首段停留」这个指标；官方 2026 年 7 月公开的推荐偏好里，提的是标题清晰完整、主题明确的原创、真人真实分享、有价值或共鸣、专业认证，没有这条。</li>
+    <li><b>对你的号最该改的</b>：不是标题，是正文第一段第一句。但强情绪钩子（「我今天在办公室崩溃了」）不能照搬——阿呆、本草、人情账房这三个号照搬会人设断裂，得换成同强度的「具体场景 + 代价」。</li>
+  </ol>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>20</b><span>筛出的可用样本</span></div>
+  <div class="stat"><b>4</b><span>方法类型（开头/标题/贴图/流量）</span></div>
+  <div class="stat"><b>6</b><span>变现路径，仅 3 条有直接信源</span></div>
+  <div class="stat"><b>1 : 6</b><span>官方口径 vs 民间经验</span></div>
+</div>
+
+<h2><span class="no">01</span>你发的那条，逐句拆</h2>
+<p class="lead">你发的是抖音「图文/贴图」帖，不是视频。我拿短链跑了一遍，跳转到的是图文分享页，所以他给的那段文字就是全文。授权的部分留下，没证据的部分标出来。</p>
+
+<div class="box ok">
+  <h4>能直接用的 4 点</h4>
+  <ul>
+    <li><b>前 3 行定生死</b>：结构上等于「开门见山」。把「最近很多人问我」「先说背景」这类铺垫砍掉，第一句就进现场。</li>
+    <li><b>冲突优先</b>：第一句制造矛盾，不给解释。他给的「月入 5 万却决定离婚」就是这个结构——两个不该并存的事实并排放。</li>
+    <li><b>场景替代道理</b>：不写「很多老人都会遇到」，写「周三下午三点，窗口前站着第三个人」。细节本身就是钩子。</li>
+    <li><b>结果前置</b>：先说结论或收益，再补过程。这条和你现在的「补题五问」是一个逻辑——先让人知道跟自己有关。</li>
+  </ul>
+</div>
+
+<div class="box risk">
+  <h4>要打问号的 3 点</h4>
+  <ul>
+    <li><b>「首段停留时长权重高到无法想象」</b>：微信官方没有公开过这个指标，也没公开过任何权重数值。可核的是完读、转发、收藏、互动这几类信号（第三方拆解常这么排，但权重数字同样没有官方出处）。</li>
+    <li><b>「90% 的原因不是内容」</b>：官方原话是「单篇内容的推荐表现会受到多种因素影响，推荐流量出现波动是正常现象，不一定代表账号或内容被限制推荐」。这句话既不支持「90%」，也不支持「第一秒就判定你不值得」。</li>
+    <li><b>「首段停留翻 4 倍、当天阅读 2.7w」</b>：单人单号个案，没有对照、没有后台截图、没有时间段。可以当方向参考，不能当基准线。</li>
+  </ul>
+</div>
+
+<h2><span class="no">02</span>交叉验证：民间说法 vs 官方口径</h2>
+<div class="tbl-scroll">
+<table>
+  <tr><th>说法</th><th>来源强度</th><th>核查结果</th></tr>
+  <tr>
+    <td>「首段停留时长」是核心权重</td>
+    <td><span class="tag low">不可核</span></td>
+    <td>微信未公开该指标与任何权重数值。可核的是完读、转发、收藏、互动。</td>
+  </tr>
+  <tr>
+    <td>推荐偏好：标题清晰完整、主题明确的原创、真人真实分享、有价值或共鸣、专业领域认证</td>
+    <td><span class="tag hi">官方</span></td>
+    <td>微信公开课 2026-07 公开表述，多家媒体转载一致。</td>
+  </tr>
+  <tr>
+    <td>贴图流量大：账号改群发规则后可连续发贴图</td>
+    <td><span class="tag mid">多方一致</span></td>
+    <td>多条独立视频提到同一次规则变化；具体入口与次数以后台实际为准，别按视频描述操作。</td>
+  </tr>
+  <tr>
+    <td>贴图 10–11 月集体断流、0 阅读</td>
+    <td><span class="tag mid">多方一致</span></td>
+    <td>两条不同账号视频都提到这轮审查与断流，与官方「推荐流量会波动」的说法方向一致。</td>
+  </tr>
+  <tr>
+    <td>中老年赛道广告单价远高于其他赛道</td>
+    <td><span class="tag low">经验</span></td>
+    <td>无任何报价或后台数据。方向可参考（该人群转发与收藏意愿强），数字不可引用。</td>
+  </tr>
+  <tr>
+    <td>一千粉垂直号商业价值可能超过十万粉泛号</td>
+    <td><span class="tag low">经验</span></td>
+    <td>行业共识级说法，但没有任何一方给过报价对照表。谈合作时可以这么讲，写进稿子要谨慎。</td>
+  </tr>
+</table>
+</div>
+
+<h3>六个说法里，能被硬证据撑住的只有一条</h3>
+<div class="bar"><div class="lbl"><span>官方口径（可引用）</span><span>1 条</span></div><div class="track"><div class="fill g" style="width:17%"></div></div></div>
+<div class="bar"><div class="lbl"><span>多方独立一致（可用，需自查后台）</span><span>2 条</span></div><div class="track"><div class="fill a" style="width:33%"></div></div></div>
+<div class="bar"><div class="lbl"><span>个人经验 / 无数据（只能当方向）</span><span>3 条</span></div><div class="track"><div class="fill r" style="width:50%"></div></div></div>
+
+<h2><span class="no">03</span>20 条样本：谁在讲什么</h2>
+<p class="lead">按四类分。每条给七个字段：标题 / 发布日与互动 / 主张 / 可执行动作 / 证据强度 / 适配哪个号 / 风险。点赞数是检索时读到的公开数值，会变。</p>
+
+<h3>A · 开头与钩子（6 条，最贴你这次的问题）</h3>
+
+<div class="card">
+  <div class="h">公众号爆款密码：用户情绪调动旅程（10w+ 拆解）</div>
+  <div class="d">2026-05-15 ｜ 赞 324 · 评 29 ｜ 时长较长，逐段拆一篇 10w+</div>
+  <dl>
+    <dt>主张</dt><dd>标题挂两个钩子最稳：借势（蹭已有 IP）+ 好奇（结果意外）。常用钩子：给利益、造悬念、共鸣、打破认知。</dd>
+    <dt>动作</dt><dd>标题写完自查：有没有一个「读者已知的参照物」和一个「意料之外的结果」。两个都缺就重写。</dd>
+    <dt>强度</dt><dd><span class="tag mid">中</span> 有具体拆解过程，比空讲方法论可信；但样本是一篇。</dd>
+    <dt>适配</dt><dd>阿呆（政策类可用「本以为…结果…」）、家长十分钟。</dd>
+    <dt>风险</dt><dd>借势容易变成蹭热点，本草这种考据号不适合。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">分享一个很好用的爆款公众号文章结构：冲突开头</div>
+  <div class="d">2026-09-24 ｜ 赞 59 · 评 5</div>
+  <dl>
+    <dt>主张</dt><dd>开头只有一个任务：扔矛盾。「我老公月入 5 万，但我还是决定离婚」；职场版「大厂年薪 80 万，我羡慕月薪 5000 的朋友」。</dd>
+    <dt>动作</dt><dd>第一段只写两句话，第二句必须是第一句的反面。</dd>
+    <dt>强度</dt><dd><span class="tag mid">中</span> 结构讲得清楚，全程无数据。</dd>
+    <dt>适配</dt><dd>人情账房（人情与钱的反差天然存在）、省事君。</dd>
+    <dt>风险</dt><dd>硬造反差最容易被读者识破，尤其生活服务类读者，反差必须有事实支撑。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">文案开头总写不好？3 种钩子模板</div>
+  <div class="d">2026-09-04 ｜ 赞 100 · 评 54（评论比点赞多，说明争议或追问多）</div>
+  <dl>
+    <dt>主张</dt><dd>痛点直击（说中困境）／场景提问（「有没有人跟我一样…」）／结果前置（先说拿到了什么）。</dd>
+    <dt>动作</dt><dd>三种各写一版开头，选最不像广告的那版。</dd>
+    <dt>强度</dt><dd><span class="tag mid">中</span> 模板可复用，无案例数据。</dd>
+    <dt>适配</dt><dd>家长十分钟、省事君；山海永相逢适合「场景提问」。</dd>
+    <dt>风险</dt><dd>「有没有人跟我一样」用多了会像营销号，本草、阿呆别用。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">新书开篇 500 字决定读者走留：4 个开篇钩子</div>
+  <div class="d">2026-10-10 ｜ 赞 624 · 评 11 ｜ 网文写作</div>
+  <dl>
+    <dt>主张</dt><dd>信息反差钩、危机生死钩、欲望钩、视觉化钩。「先给火药桶，再点引信」。</dd>
+    <dt>动作</dt><dd>只借它的「信息反差」：把两个不该并存的事实放第一句。</dd>
+    <dt>强度</dt><dd><span class="tag mid">中</span> 方法清晰，但对象是小说，不是公众号。</dd>
+    <dt>适配</dt><dd>可借结构，不借情绪强度。</dd>
+    <dt>风险</dt><dd>「危机生死钩」在生活号里会显得用力过猛，读者会觉得你在编。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">开头钩子太差留不住人：老王五招</div>
+  <div class="d">2026-10-16 ｜ 赞 436 · 评 8 ｜ 网文写作</div>
+  <dl>
+    <dt>主张</dt><dd>悬念留白（只掀桌布一角）、极度反差、以及另外三招（视频内展开）。</dd>
+    <dt>动作</dt><dd>「悬念留白」可直接移植：第一段只抛现象，不解释原因。</dd>
+    <dt>强度</dt><dd><span class="tag mid">中</span> 例子都是小说桥段。</dd>
+    <dt>适配</dt><dd>山海永相逢（写人写场景的号最适合留白）。</dd>
+    <dt>风险</dt><dd>公众号读者耐心比小说读者低，留白超过两段就跑。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">如何提高公众号爆款概率（上）：黄金三角</div>
+  <div class="d">2026-09-11 ｜ 赞 31 · 评 3</div>
+  <dl>
+    <dt>主张</dt><dd>话题、选题、标题三者构成一体；同题材换标题换号发，数据能从 1–2 万到 10w+。</dd>
+    <dt>动作</dt><dd>先定话题（人群），再定选题（角度），最后才写标题。顺序反了就是白改。</dd>
+    <dt>强度</dt><dd><span class="tag mid">中</span> 自称做过对照测试，但没给截图和样本量。</dd>
+    <dt>适配</dt><dd>全号通用，尤其你现在七个号共用一个选题池的情况。</dd>
+    <dt>风险</dt><dd>「同一个题材不同号发」在你这里会撞车，七个号同天发同一题材是自杀。</dd>
+  </dl>
+</div>
+
+<h3>B · 标题（5 条，同质化最严重的一块）</h3>
+
+<div class="card">
+  <div class="h">公众号标题加上这几个字，阅读量翻倍</div>
+  <div class="d">2026-09-21 ｜ 赞 82 · 评 5</div>
+  <dl>
+    <dt>主张</dt><dd>加群体词（让读者觉得跟自己有关）、加痛点词（看到心里一紧）。</dd>
+    <dt>动作</dt><dd>「旅游攻略」→「带爸妈去旅游，怎么说他们才肯去」。</dd>
+    <dt>强度</dt><dd><span class="tag mid">中</span> 无数据。</dd>
+    <dt>适配</dt><dd>阿呆、家长十分钟（群体明确）。</dd>
+    <dt>风险</dt><dd>痛点词堆两个以上就像标题党，官方明确不喜欢「标题与内容不符」。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">7 个标题公式（每个配了提示词）</div>
+  <div class="d">2026-09-10 ｜ 赞 29 · 评 2</div>
+  <dl>
+    <dt>主张</dt><dd>身份场景／场景认同／观点／利益／悬念／意外反转／数据，七种公式各配一段提示词。</dd>
+    <dt>动作</dt><dd>七个公式当检查表，一篇文章至少能套中两个再发。</dd>
+    <dt>强度</dt><dd><span class="tag low">低</span> 纯模板，无案例验证。</dd>
+    <dt>适配</dt><dd>全号，当自检清单用。</dd>
+    <dt>风险</dt><dd>公式化标题七个号会写成同一个腔调，必须叠加本号人设词。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">公众号 5 种爆款标题公式</div>
+  <div class="d">2026-06-14 ｜ 赞 22 · 评 2</div>
+  <dl>
+    <dt>主张</dt><dd>数字类必须带结果（「下班做好这 3 件事，每月多赚 2000」）；故事经历类适合成长号。</dd>
+    <dt>动作</dt><dd>数字标题写完，检查有没有落到一个具体结果上。</dd>
+    <dt>强度</dt><dd><span class="tag low">低</span></dd>
+    <dt>适配</dt><dd>省事君、家长十分钟。</dd>
+    <dt>风险</dt><dd>「多赚 2000」这类承诺在没有依据时会踩广告法，你的号别写收益承诺。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">标题公式 50 个之 6–10：痛点+解法／时间限定／避坑清单／清单体／对比反差</div>
+  <div class="d">2026-07-16 ｜ 赞 10</div>
+  <dl>
+    <dt>主张</dt><dd>五个公式，每个配现成例子。</dd>
+    <dt>动作</dt><dd>「时间限定」最适合你：「12 月 31 日前不办，这两件事要等明年」就是这一型。</dd>
+    <dt>强度</dt><dd><span class="tag low">低</span> 系列视频，信息密度低。</dd>
+    <dt>适配</dt><dd>生活办事指南、阿呆。</dd>
+    <dt>风险</dt><dd>时间限定必须真实，编日期等于自己埋雷。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">标题公式 50 个之 11–15：故事开头／数字／悬念／第二人称／权威背书</div>
+  <div class="d">2026-07-17 ｜ 赞 16</div>
+  <dl>
+    <dt>主张</dt><dd>公式写标题比凭感觉点开率高；同系列里唯一强调「读者一眼知道能得到什么」。</dd>
+    <dt>动作</dt><dd>标题里必须有一个「你能拿到的东西」。</dd>
+    <dt>强度</dt><dd><span class="tag low">低</span></dd>
+    <dt>适配</dt><dd>本草（权威背书可用书名卷次，这是真背书）。</dd>
+    <dt>风险</dt><dd>权威背书不能瞎挂，本草的「出处」必须能翻到原句。</dd>
+  </dl>
+</div>
+
+<h3>C · 贴图玩法（4 条，和你矩阵关系最大）</h3>
+
+<div class="card">
+  <div class="h">贴图新动作，流量太大了：3 个新人赛道</div>
+  <div class="d">2026-09-22 ｜ 赞 4010 · 评 67（本次样本里互动最高）</div>
+  <dl>
+    <dt>主张</dt><dd>群发规则调整后可连续发贴图，平台给贴图更多流量；举证「5 千粉的号昨天阅读近 14 万」。</dd>
+    <dt>动作</dt><dd>生活赛道（菜市场、楼道杂物）+ 怀旧赛道（老物件、老街道），配「这当年为什么让人羡慕、现在差在哪」。</dd>
+    <dt>强度</dt><dd><span class="tag mid">中</span> 规则变化多方一致；阅读数字是自述，无截图。</dd>
+    <dt>适配</dt><dd>省事君、阿呆、人情账房（生活与怀旧都吃得住）。</dd>
+    <dt>风险</dt><dd>贴图红利期伴随审查，别把产能全押贴图（见 05 风险区）。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">贴图如何跟爆款：4 个步骤</div>
+  <div class="d">2026-08-28 ｜ 赞 874 · 评 58</div>
+  <dl>
+    <dt>主张</dt><dd>先分析别人为什么爆（图特别？标题？共鸣？），再对标；圈点注意力（用圈圈把视线钉在关键处）。</dd>
+    <dt>动作</dt><dd>同一张普通图，加圈点后注意力和点击都会变——这是贴图最便宜的改造。</dd>
+    <dt>强度</dt><dd><span class="tag mid">中</span> 有前后对照描述，无数据。</dd>
+    <dt>适配</dt><dd>所有出贴图的号；和你的「每期新增一个排版元素」不冲突，圈点可算一种元素。</dd>
+    <dt>风险</dt><dd>圈点用滥会显得廉价，且你的 spec 里禁止装饰性元素，得先过元素库。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">一条贴图 125 万阅读量的背后：2 个核心流程</div>
+  <div class="d">2026-08-11 ｜ 赞 808 · 评 149</div>
+  <dl>
+    <dt>主张</dt><dd>别发自嗨内容（残羹剩菜那种）；对标已经爆的，爆款会再爆。</dd>
+    <dt>动作</dt><dd>建一个「爆款贴图库」，按题材存档，选题时先翻库。</dd>
+    <dt>强度</dt><dd><span class="tag mid">中</span> 数字是自述。</dd>
+    <dt>适配</dt><dd>省事君、家长十分钟。</dd>
+    <dt>风险</dt><dd>纯对标会掉原创度，官方口径里「原创、真实分享」是明确加分项。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">公众号长文没流量？手把手发贴图</div>
+  <div class="d">2026-10-17 ｜ 赞 893 · 评 231（评论最多，多为操作提问）</div>
+  <dl>
+    <dt>主张</dt><dd>贴图入口在手机端公众号助手；图片可相册选、拍照、AI 生成或文字海报。</dd>
+    <dt>动作</dt><dd>当成操作手册看，别当方法论。</dd>
+    <dt>强度</dt><dd><span class="tag hi">高</span>（就操作步骤而言）</dd>
+    <dt>适配</dt><dd>你自己发布时用。</dd>
+    <dt>风险</dt><dd>里面提到「AI 生图」，和你的硬规则冲突——你不用生图，只搜实拍。</dd>
+  </dl>
+</div>
+
+<h3>D · 流量、限流与变现（5 条）</h3>
+
+<div class="card">
+  <div class="h">发啥都没流量、账号检测正常 = 暗限流？</div>
+  <div class="d">2026-08-26 ｜ 赞 1884 · 评 184</div>
+  <dl>
+    <dt>主张</dt><dd>删文不等于整改；要连续发原创优质内容 3–5 天；优质贴图文案 = 图片信息 + 个人经历 + 个人观点。</dd>
+    <dt>动作</dt><dd>这个「三段式」可以直接写进贴图文案规范，比空讲「有信息增量」可执行。</dd>
+    <dt>强度</dt><dd><span class="tag mid">中</span> 是经验，但与官方「持续发布内容质量」方向一致。</dd>
+    <dt>适配</dt><dd>全号，尤其省事君的贴图。</dd>
+    <dt>风险</dt><dd>「暗限流」本身是民间概念，官方只说流量波动正常；别据此频繁删文。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">贴图突然断流，两个申诉恢复方法</div>
+  <div class="d">2026-11-10 ｜ 赞 1103 · 评 126 ｜ 时效最新</div>
+  <dl>
+    <dt>主张</dt><dd>10 月起平台内容大审查，多号断流；给出两个申诉路径。</dd>
+    <dt>动作</dt><dd>断流先查账号检测入口，有「待优化项」先处理，再谈申诉。</dd>
+    <dt>强度</dt><dd><span class="tag mid">中</span> 多号同期吻合。</dd>
+    <dt>适配</dt><dd>运营层面，不涉及内容。</dd>
+    <dt>风险</dt><dd>申诉话术别照抄，重复申诉会拖时间。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">公众号光靠流量主能赚多少：3 阶段变现</div>
+  <div class="d">2026-06-12 ｜ 赞 2534 · 评 146</div>
+  <dl>
+    <dt>主张</dt><dd>流量主（内容换分成）→ 商业广告（影响力换合作，单篇几百到几千）→ 知识付费。垂直千粉号可能比泛十万粉号更值钱。</dd>
+    <dt>动作</dt><dd>从第一天就把定位做窄，别等粉丝多了再想商业化。</dd>
+    <dt>强度</dt><dd><span class="tag low">低到中</span> 报价区间无出处。</dd>
+    <dt>适配</dt><dd>你的六个公众号都在这个框架里。</dd>
+    <dt>风险</dt><dd>「几百到几千」不能当报价依据，谈之前要自己问同行。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">中老年赛道永远滴神</div>
+  <div class="d">2026-07-20 ｜ 赞 2414 · 评 198</div>
+  <dl>
+    <dt>主张</dt><dd>40–70 岁人群粘性高、爱转发、收藏意愿强，广告单价更高。</dd>
+    <dt>动作</dt><dd>选题优先考虑这个年龄段的实际需求（看病、缴费、带孙、防骗）。</dd>
+    <dt>强度</dt><dd><span class="tag low">低</span> 无数据。</dd>
+    <dt>适配</dt><dd>阿呆、本草、人情账房已经是这个盘子。</dd>
+    <dt>风险</dt><dd>这条最容易被误读成「只做中老年」，你的家长十分钟和山海永相逢不在这个盘子里。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">靠「抄」写出公众号爆文</div>
+  <div class="d">2026-07-09 ｜ 赞 1068 · 评 140</div>
+  <dl>
+    <dt>主张</dt><dd>抄选题（扒同领域 50 篇爆文的关键词与情绪痛点）、抄结构。</dd>
+    <dt>动作</dt><dd>建「50 篇爆文」清单，只提取结构，不搬运句子。</dd>
+    <dt>强度</dt><dd><span class="tag mid">中</span> 方法可执行，效果无数据。</dd>
+    <dt>适配</dt><dd>全号做选题校准。</dd>
+    <dt>风险</dt><dd>「抄」的边界很容易越界成洗稿，官方明确要原创；结构可以学，表达必须自己写。</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <div class="h">AI 写文章的小技巧：20 分钟一篇还不带 AI 味</div>
+  <div class="d">2026-06-02 ｜ 赞 2338 · 评 102</div>
+  <dl>
+    <dt>主张</dt><dd>先把自己身上的原始资料丢给 AI（经历、对话、细节），再让它组织；这样出来的东西没有机器腔。</dd>
+    <dt>动作</dt><dd>和你的流程刚好互补：你的「素材/原文.md」是外部资料，还缺「自己的原始材料」这一层。</dd>
+    <dt>强度</dt><dd><span class="tag mid">中</span> 有具体步骤，收益自述。</dd>
+    <dt>适配</dt><dd>全号。</dd>
+    <dt>风险</dt><dd>「3 小时 7 人付费」这类数字不要引用，无法核实。</dd>
+  </dl>
+</div>
+
+<h2><span class="no">04</span>落到你的号：只改第一段，别改标题</h2>
+<p class="lead">标题你已经有一套（补题五问 + 三秒测试），问题出在正文第一段还在交代背景。下面是三个号的示意改法，讲的是结构，不是定稿文案。</p>
+
+<h3>阿呆有办法（政策/办事，读者 45–70 岁）</h3>
+<div class="before-after">
+  <div class="ba old"><div class="t">现在这种</div>年底了，很多人来问医保的事。最近有不少读者留言，说不太清楚年底前要办什么，今天统一说一下。</div>
+  <div class="ba new"><div class="t">改成</div>他拿着单子站在窗口前，被告知「这个月不办，明年重新排」。单子上只有一行字，是他一直以为不用管的那项。</div>
+</div>
+
+<h3>人情账房（人情与钱）</h3>
+<div class="before-after">
+  <div class="ba old"><div class="t">现在这种</div>随礼这件事，各地风俗不同，金额也不一样，今天聊聊怎么记。</div>
+  <div class="ba new"><div class="t">改成</div>我妈那个本子摊在灯下，一页一页翻，翻到第三页她停住了：那笔钱，对方从来没还过，也没人提。</div>
+</div>
+
+<h3>本草有出处（只写名与记载）</h3>
+<div class="before-after">
+  <div class="ba old"><div class="t">现在这种</div>冬至吃羊肉是很多地方的习俗，关于它的记载也有很多，下面我们来梳理一下。</div>
+  <div class="ba new"><div class="t">改成</div>「冬至吃羊肉」这句话，我在三本书里查过：一本写得明白，一本只提了羊，还有一本，压根没提冬至。</div>
+</div>
+
+<div class="box warn">
+  <h4>不能照搬的地方</h4>
+  <ul>
+    <li>「我今天第一次在办公室崩溃了」这类强情绪开头，只适合个人成长号。阿呆、本草用了会让人设崩——读者来这里是办事和查出处的，不是来看你情绪的。</li>
+    <li>反差必须有事实。写「12 度我妈说不冷」可以，因为温度计是证据；写「月入 5 万却离婚」到你号里就是编。</li>
+    <li>第一段砍到两句以内。你的贴图只有 540×720，正文第一屏也就三行，超过两句等于没改。</li>
+  </ul>
+</div>
+
+<h2><span class="no">05</span>风险区（先看这块，比收益重要）</h2>
+
+<div class="box risk">
+  <h4>1 · 贴图红利正在被审查对冲</h4>
+  <p>两条不同账号的视频（2026-08、2026-11）都提到同一件事：平台大审查期间贴图集体断流、发什么都是 0 阅读。同时另一条高赞视频在讲贴图流量暴涨。这两件事同时为真——红利和风险来自同一个变化。<b>不要为了追贴图流量，把七个号的产能全押在贴图上。</b></p>
+</div>
+
+<div class="box risk">
+  <h4>2 · 钩子与内容不匹配，会被判成标题党</h4>
+  <p>第三方拆解里有一句值得记住：标题吸引但内容撑不住，用户读两段就退出，系统会把它当成标题与内容不符，影响的不只是这一篇。你现在的产能是每天七篇，一旦批量用强钩子，翻车也是批量的。</p>
+</div>
+
+<div class="box risk">
+  <h4>3 · 「抄爆款」这条最容易踩线</h4>
+  <p>官方口径里，原创和真实分享是明确加分项。「抄选题、抄结构」在方法上成立，但抄到句子就是洗稿。对你这种一天七篇的产能，最容易发生的不是故意抄，是结构套太熟，写出来像同一篇。</p>
+</div>
+
+<div class="box risk">
+  <h4>4 · 变现路径里，只有 3 条有直接信源</h4>
+  <p>流量主分成、商业广告、知识付费这三条有视频直接讲；「贴图流量主叠加」「私域转化」「矩阵代运营接单」这三条我只在样本里看到间接提及，没有报价、没有案例，标【待核】。任何数字都不要写进你的账号简介或招商话术。</p>
+</div>
+
+<h2><span class="no">06</span>一周验证：只改一处，看得见结果</h2>
+<p class="lead">不要一次改七件事。这一周只改「正文第一段前两行」，其他全不动，否则你不知道是谁起的作用。</p>
+<div class="tbl-scroll">
+<table>
+  <tr><th>步骤</th><th>做法</th><th>记录</th></tr>
+  <tr><td class="num">1</td><td>每个号挑 2 篇同类型题材，一篇原写法（A），一篇改开头（B）</td><td>题材、字数、发布日</td></tr>
+  <tr><td class="num">2</td><td>A、B 分两天发，不同时发，避免互相抢量</td><td>发布时间</td></tr>
+  <tr><td class="num">3</td><td>24 小时后只记三个数：阅读、完读比例、转发+收藏</td><td>后台截图</td></tr>
+  <tr><td class="num">4</td><td>判定：B 阅读 ≥ A 的 1.5 倍且完读不降 → 采用；阅读涨但完读降 → 钩子与内容不符，退回去改内容不是改钩子</td><td>结论写进各号「写作记忆.md」</td></tr>
+</table>
+</div>
+
+<div class="box">
+  <h4>一句话总结</h4>
+  <p>这条图文能给你的是「开头怎么写」，给不了「为什么没流量」。它把机制讲成了一个确定的第一秒判定，而官方口径是「多种因素、会波动」。把它当写作规范用，别当流量公式用；改开头可以立刻做，改机制的说法先放一放。</p>
+</div>
+
+<h2><span class="no">07</span>信源</h2>
+<p class="src">
+官方口径：<br>
+· 微信解释公众号推荐机制（环球网科技，2026-07-23）<a href="https://tech.huanqiu.com/article/4SUpU7w3GGH">tech.huanqiu.com</a><br>
+· 公众号「推荐」功能说明（微信开放社区）<a href="https://developers.weixin.qq.com/community/develop/doc/0000a4c99dccb8f21d816ffe661009">developers.weixin.qq.com</a><br>
+· 微信官方揭秘最爱推荐的 5 类内容（太平洋科技，2026-07-22）<a href="https://g.pconline.com.cn/x/2178/21789662.html">g.pconline.com.cn</a><br>
+· 算法调整与分发变革综述（上观新闻，2026-09-25）<a href="http://m.toutiao.com/group/7689294682391593522/">m.toutiao.com</a><br>
+抖音样本（按文中顺序）：<br>
+· 用户情绪调动旅程 7688134681425874191 系列同上作者 7640015413585169679<br>
+· 爆款文章结构 7689034556175375025 ｜ 3 种钩子模板 7681642638612753403<br>
+· 开篇 4 钩子 7694879458792164642 ｜ 老王五招 7697136713358039717<br>
+· 黄金三角 7684275167756815679 ｜ 标题加字 7687881138144677605<br>
+· 7 个标题公式 7683821872877751604 ｜ 5 种标题公式 7651080676506094894<br>
+· 标题公式 6–10 期 7663084254751126143 ｜ 11–15 期 7663468696547605110<br>
+· 贴图新动作 7688134681425874191 ｜ 跟爆款 4 步 7679074369574643557<br>
+· 125 万阅读拆解 7672671483814909817 ｜ 手把手发贴图 7697624809924629440<br>
+· 暗限流 7678261328352867429 ｜ 贴图断流申诉 7706505430926728617<br>
+· 3 阶段变现 7650448531785862415 ｜ 中老年赛道 7664534776489423985<br>
+· 靠抄写爆文 7660346586426796017 ｜ AI 写文章 7646812656155066619
+</p>
+
+<footer>
+样本均为抖音公开内容，点赞数为检索时读数，会随时间变化。凡标注「经验」「不可核」的说法，均未找到官方或可复现数据支撑，不要引用为事实。本篇不构成平台规则解读，实际操作以公众号后台提示为准。
+</footer>
+
+</div>
+</body>
+</html>

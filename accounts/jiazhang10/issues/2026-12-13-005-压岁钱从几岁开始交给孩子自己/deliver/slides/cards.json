@@ -1,0 +1,55 @@
+{
+  "account": "jiazhang10",
+  "issue": "2026-12-13-005",
+  "cards": [
+    {
+      "file": "slides/slide-01.png",
+      "element": "struct-note-dialog",
+      "is_new": false,
+      "borrowed": "—",
+      "shape": "封面：大标压左上，两条胶带便签错开（孩子的问、你的答），下接三句白卡与深墨收口，金条落底"
+    },
+    {
+      "file": "slides/slide-02.png",
+      "element": "struct-q3",
+      "is_new": true,
+      "borrowed": "zhangfang 三问",
+      "shape": "三张问话横卡，左大引号、右角编号，卡内一句问话加两行答案标准（答得出／答不出），卡下虚线提醒＋金条"
+    },
+    {
+      "file": "slides/slide-03.png",
+      "element": "struct-ledger-row",
+      "is_new": false,
+      "borrowed": "zhangfang 账页横格",
+      "shape": "账页卡：抬头上写「谁给·哪天·收了多少」，三条实记带右角小标（记／翻／念），末两行留空待记"
+    },
+    {
+      "file": "slides/slide-04.png",
+      "element": "struct-table",
+      "is_new": false,
+      "borrowed": "—",
+      "shape": "三列表卡：两行写法每格带小字提醒、两行空格给他写，下方便签＋红圈印「他写你看」"
+    },
+    {
+      "file": "slides/slide-05.png",
+      "element": "struct-compare-2col",
+      "is_new": false,
+      "borrowed": "—",
+      "shape": "两卡对开拼成一整条，左「他自己定」四条、右「先说一声」四条，下接虚线提醒、金条与一句引文"
+    },
+    {
+      "file": "slides/slide-06.png",
+      "element": "struct-two-stub",
+      "is_new": true,
+      "borrowed": "—",
+      "shape": "存根卡：抬头 No.，上联给他、下联留底，中间红虚线可撕，末三格填空，卡外虚线＋金条"
+    },
+    {
+      "file": "slides/slide-07.png",
+      "element": "struct-dialog",
+      "is_new": false,
+      "borrowed": "—",
+      "shape": "两气泡带小尾巴（他问／你答），中间横排三格「记·说·报」，下压深墨收口，右上 IP 看钟"
+    }
+  ]
+}

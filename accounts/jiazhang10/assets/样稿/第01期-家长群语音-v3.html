@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>十分钟家长 · 第 01 期 · v3</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+@font-face{font-family:"KuaiLe";src:url("../03-素材/fonts/zcool-kuaile.ttf") format("truetype");font-display:block}
+:root{
+  --paper:#fffdf8; --ink:#191817; --muted:#6b6459; --line:#ded5c3;
+  --go:#2f4a3a; --gold:#d9a13b; --gold-soft:#f6e8c9; --red:#9e2b20; --green:#95ec69;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB",sans-serif;
+  --cute:"KuaiLe","ZCOOL KuaiLe","Hannotate SC","HanziPen SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e8e2d5;font-family:var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1440px;background:var(--paper);position:relative;overflow:hidden;
+  padding:60px 72px 54px;display:none;flex-direction:column;
+  background-image:radial-gradient(#eae2d2 1.2px,transparent 1.2px);background-size:28px 28px}
+.slide.on{display:flex}
+body.all .slide{display:flex;margin:0 auto 30px}
+
+.stk{position:absolute;pointer-events:none}
+.stk img{display:block;width:100%}
+.tape{position:absolute;width:190px;height:50px;background:rgba(217,161,59,.42);
+  border-left:1px dashed rgba(255,255,255,.65);border-right:1px dashed rgba(255,255,255,.65);pointer-events:none}
+.frame img{border:3px solid var(--ink);box-shadow:7px 8px 0 rgba(47,74,58,.13);background:#fff;border-radius:6px;display:block;width:100%}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.top span{font-family:var(--cute);font-size:25px;color:var(--go)}
+.pg{font-family:var(--sans);font-weight:700;font-size:25px;color:#b98b2c;letter-spacing:.05em}
+
+h2{font-family:var(--sans);font-weight:900;font-size:78px;line-height:1.16;letter-spacing:-.02em;margin-top:38px}
+h2 em{font-style:normal;color:var(--go)}
+h2 .num{color:var(--gold)}
+.sub{font-size:29px;color:#3a352d;line-height:1.68;margin-top:14px}
+.pen{font-family:var(--cute);font-size:29px;color:var(--go);line-height:1.55}
+.note{font-size:24px;line-height:1.85;color:var(--red)}
+.cta{display:flex;align-items:center;justify-content:space-between;padding-top:18px;border-top:2px solid var(--ink)}
+.cta .s{font-family:var(--cute);font-size:24px;color:var(--muted)}
+.cta .s b{color:var(--ink)}
+.bx{width:20px;height:20px;border:2px solid var(--ink);flex:0 0 20px;border-radius:3px}
+
+/* ---------- S1 ---------- */
+.cv-wrap{flex:1;position:relative;margin-top:2px;display:flex;flex-direction:column}
+.cv-kicker{font-family:var(--cute);font-size:27px;color:#b98b2c}
+.cv-h{font-family:var(--sans);font-weight:900;font-size:100px;line-height:1.06;letter-spacing:-.03em;margin-top:14px}
+.cv-h .strike{position:relative;display:inline-block;padding-bottom:4px;border-bottom:14px solid rgba(217,161,59,.45)}
+.cv-sub{font-family:var(--cute);font-size:34px;color:var(--go);line-height:1.55;margin-top:18px}
+.cv-stats{display:flex;margin-top:36px;border:3px solid var(--ink);background:#fff;width:520px;position:relative;z-index:4}
+.cv-stats div{flex:1;padding:16px 14px;text-align:center;border-right:1px solid var(--line)}
+.cv-stats div:last-child{border-right:none}
+.cv-stats .k{font-family:var(--cute);font-size:18px;color:var(--muted)}
+.cv-stats .v{font-family:var(--sans);font-weight:900;font-size:34px;margin-top:2px}
+.cv-stats .v.r{color:var(--red)}
+.cv-chips{display:flex;flex-direction:column;gap:8px;margin-top:24px;width:366px}
+.cv-chips div{border:2px solid var(--line);background:#fff;padding:9px 14px;font-size:19px;color:#3a352d;line-height:1.4;display:flex;align-items:center;gap:10px}
+.cv-chips b{font-family:var(--sans);font-weight:900;color:var(--go);flex:0 0 26px;text-align:center}
+.cv-card{position:relative;width:366px;margin-top:24px;background:#fff;border:3px solid var(--ink);
+  padding:18px 20px 14px;box-shadow:9px 10px 0 rgba(47,74,58,.14);transform:rotate(-4deg);z-index:3}
+.cv-card .hh{font-family:var(--cute);font-size:19px;color:var(--go);padding-bottom:8px;border-bottom:2px dashed var(--line);display:flex;justify-content:space-between}
+.cv-card .rr{display:flex;gap:9px;align-items:flex-start;font-size:19px;line-height:1.5;margin-top:10px}
+.cv-card .rr .bx{width:15px;height:15px;flex:0 0 15px;margin-top:5px;border-width:1.6px}
+.cv-fig{position:absolute;right:-24px;bottom:88px;height:590px;z-index:2}
+.cv-fig img{height:100%;display:block;filter:drop-shadow(6px 8px 0 rgba(47,74,58,.10))}
+.cv-note{position:relative;margin-top:22px;font-family:var(--cute);font-size:23px;color:#8a6a2a;transform:rotate(-2deg)}
+
+/* ---------- S2 ---------- */
+.phone{background:#fff;border:3px solid var(--ink);border-radius:34px;padding:20px 18px;position:relative}
+.phone .bar{font-family:var(--cute);font-size:19px;color:var(--muted);text-align:center;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.msg{display:flex;gap:11px;margin-top:16px;align-items:flex-start}
+.av{width:46px;height:46px;border-radius:50%;background:var(--gold-soft);border:2px solid var(--line);flex:0 0 46px}
+.mb{background:var(--green);border:2px solid #6fc247;border-radius:15px;padding:11px 15px;display:flex;align-items:center;gap:9px;position:relative}
+.tb{background:#fff;border:2px solid var(--line);border-radius:15px;padding:10px 15px;font-size:19px;font-family:var(--serif);color:#3a352d}
+.wave{display:flex;align-items:center;gap:4px}
+.wave i{display:block;width:5px;background:#2a2a2a;border-radius:3px}
+.dur{font-family:var(--sans);font-size:25px;font-weight:700}
+.ring{position:absolute;inset:-7px;border:3px dashed var(--red);border-radius:19px}
+.reason{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px dashed var(--line)}
+.reason:last-child{border-bottom:none}
+.reason .rn{font-family:var(--sans);font-weight:900;font-size:24px;color:#b98b2c;flex:0 0 34px;line-height:1.3}
+.reason .rt{font-size:22px;line-height:1.65;color:#3a352d}
+.reason .rt b{color:var(--ink)}
+
+/* ---------- S3 ---------- */
+.steprow{display:flex;align-items:flex-start;gap:22px;background:#fff;border:3px solid var(--ink);
+  padding:24px 26px;box-shadow:7px 8px 0 rgba(47,74,58,.12);position:relative}
+.steprow .idx{font-family:var(--sans);font-weight:900;font-size:62px;color:var(--gold);line-height:.92;flex:0 0 74px}
+.steprow h3{font-family:var(--sans);font-weight:900;font-size:37px;line-height:1.2}
+.steprow p{font-size:23px;color:#3a352d;line-height:1.7;margin-top:7px}
+.steprow .tip{font-family:var(--cute);font-size:20px;color:#8a6a2a;margin-top:9px}
+
+/* ---------- S4 ---------- */
+.form{background:#fff;border:3px solid var(--ink);position:relative;box-shadow:10px 11px 0 rgba(47,74,58,.13)}
+.form .fh{display:flex;justify-content:space-between;align-items:flex-end;padding:20px 22px 12px;border-bottom:3px solid var(--ink)}
+.form .fh .t{font-family:var(--sans);font-weight:900;font-size:30px}
+.form .fh .d{font-family:var(--sans);font-size:17px;color:var(--muted)}
+.form .fr{display:flex;align-items:center;gap:12px;padding:21px 22px;border-bottom:2px dashed var(--line)}
+.form .fr:last-of-type{border-bottom:none}
+.form .fr .bx{width:22px;height:22px;flex:0 0 22px}
+.form .fr .c1{width:90px;flex:0 0 90px;font-family:var(--sans);font-size:16px;color:#a8a093;letter-spacing:.06em}
+.form .fr .c2{flex:1;height:2px;background:repeating-linear-gradient(90deg,#ded5c3 0 10px,transparent 10px 18px)}
+.form .fr .c3{width:60px;flex:0 0 60px;font-family:var(--sans);font-size:16px;color:#a8a093;letter-spacing:.06em;text-align:right}
+.form .ff{padding:13px 22px 15px;border-top:3px solid var(--ink);font-family:var(--sans);font-size:16px;color:#a8a093;letter-spacing:.06em}
+
+/* ---------- S5 ---------- */
+.bigform{background:#fff;border:3px solid var(--ink);box-shadow:10px 11px 0 rgba(47,74,58,.13);position:relative}
+.bigform .bh{display:flex;justify-content:space-between;align-items:flex-end;padding:22px 24px 14px;border-bottom:3px solid var(--ink);background:var(--gold-soft)}
+.bigform .bh .t{font-family:var(--sans);font-weight:900;font-size:34px;color:#8a6a2a}
+.bigform .bh .d{font-family:var(--cute);font-size:20px;color:#8a6a2a}
+.bigform .br{display:flex;align-items:center;gap:16px;padding:22px 24px;border-bottom:2px dashed var(--line);font-size:26px}
+.bigform .br:last-child{border-bottom:none}
+.bigform .br .bx{width:26px;height:26px;flex:0 0 26px;border-width:3px}
+.bigform .br .w{width:124px;flex:0 0 124px;font-family:var(--sans);font-weight:700;font-size:21px;color:#8a6a2a}
+.bigform .br .x{flex:1;line-height:1.45}
+.who-chip{font-family:var(--cute);font-size:19px;color:var(--go);border:2px solid #c4d2c4;background:#eef2ee;padding:2px 11px;border-radius:999px;white-space:nowrap}
+
+/* ---------- S6 ---------- */
+.mini-card{background:#fff;border:3px solid var(--ink);box-shadow:8px 9px 0 rgba(47,74,58,.13);padding:20px 20px 18px;position:relative}
+.mini-card .mt{font-family:var(--cute);font-size:23px;color:var(--go);padding-bottom:10px;border-bottom:2px dashed var(--line)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.week div{border:1.5px solid var(--line);height:124px;border-radius:4px;display:flex;flex-direction:column;align-items:center;padding-top:8px;font-family:var(--sans);font-size:13px;color:#c3bbaa}
+.week div b{font-size:16px;color:var(--muted);font-weight:700}
+.chain{display:flex;align-items:center;gap:0;margin-top:26px}
+.chain .c{flex:1;border:3px solid var(--ink);background:#fff;padding:16px 14px;text-align:center}
+.chain .c .n{font-family:var(--sans);font-weight:900;font-size:22px;color:var(--go)}
+.chain .c .d{font-size:18px;color:#5a5346;margin-top:4px;line-height:1.4}
+.chain .ar{flex:0 0 46px;text-align:center;font-family:var(--sans);font-weight:900;color:#b98b2c;font-size:26px}
+
+/* ---------- 通用补充 ---------- */
+.cost{margin-top:30px;border:3px solid var(--ink);background:#fff;padding:18px 22px 20px}
+.cost .ct{font-family:var(--cute);font-size:21px;color:var(--red)}
+.cost .cline{display:flex;align-items:center;gap:8px;margin-top:12px}
+.cost .cs{flex:1;background:#fbf6ec;border:2px solid var(--line);padding:16px 8px;text-align:center;border-radius:4px}
+.cost .cs .h{font-family:var(--sans);font-weight:700;font-size:17px;color:#8a6a2a}
+.cost .cs .t{font-size:18px;color:#3a352d;margin-top:3px;line-height:1.4}
+.cost .ar{flex:0 0 26px;text-align:center;color:#b98b2c;font-family:var(--sans);font-weight:900}
+
+.demo{margin-top:22px;border:3px solid var(--ink);background:#fff;display:flex;align-items:stretch}
+.demo .dside{padding:18px 20px;flex:1}
+.demo .dside.bad{border-right:2px dashed var(--line);background:#fdf6f4}
+.demo .dl{font-family:var(--cute);font-size:19px;margin-bottom:8px}
+.demo .dside.bad .dl{color:var(--red)}
+.demo .dside.good .dl{color:var(--go)}
+.demo .dt{font-size:20px;line-height:1.75;color:#3a352d}
+.demo .dt s{text-decoration:none;background:#f3ddd7;color:#7a4038;padding:0 3px}
+.demo .dside.good .dt{font-size:21px;line-height:2;color:#2b2a26}
+
+.wrongrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:21px;line-height:1.5}
+.wrongrow:last-child{border-bottom:none}
+.wrongrow .m{font-family:var(--sans);font-weight:900;font-size:24px;flex:0 0 26px}
+.wrongrow .m.x{color:var(--red)}
+.wrongrow .m.v{color:var(--go)}
+.wrongrow .txt{flex:1;color:#3a352d}
+.wrongrow .why{font-family:var(--cute);font-size:18px;color:#8a6a2a;text-align:right}
+
+.collbox{margin-top:24px;border:3px solid var(--line);background:#fff;padding:16px 20px}
+.collbox .ch{font-family:var(--cute);font-size:21px;color:var(--go)}
+.collgrid{display:flex;gap:10px;margin-top:12px}
+.collgrid div{flex:1;border:2px solid var(--line);padding:10px 6px;text-align:center;font-size:17px;color:#8a8070;line-height:1.4;border-radius:3px}
+.collgrid div.on{background:var(--gold-soft);border-color:#c8912f;color:#7a5a1e;font-family:var(--cute)}
+
+@media print{body{background:#fff}.slide{margin:0;page-break-after:always}}
+</style>
+</head>
+<body class="all">
+
+<!-- ================= 01 封面 ================= -->
+<div class="slide on" id="s1">
+  <div class="top"><span>十分钟家长 · 家长群通知</span><span class="pg">01</span></div>
+
+  <div class="stk" style="right:30px;top:118px;width:110px;transform:rotate(8deg)"><img src="../03-素材/贴纸/小鸟.png" alt=""></div>
+
+  <div class="cv-wrap">
+    <div class="cv-kicker">别慌，十分钟的事。</div>
+    <div class="cv-h">60 秒语音<br><span class="strike">我不听第二遍</span></div>
+    <div class="cv-sub">不是记性好，<br>是有一张纸在替我记。</div>
+
+    <div class="cv-stats">
+      <div><div class="k">语音里有</div><div class="v">4 件</div></div>
+      <div><div class="k">听完记住</div><div class="v">2 件</div></div>
+      <div><div class="k">第二天漏</div><div class="v r">2 件</div></div>
+    </div>
+
+    <div class="cv-chips">
+      <div><b>□</b>一个能勾掉的方框</div>
+      <div><b>时</b>一个对得上的时间</div>
+      <div><b>事</b>一件照着就能做的事</div>
+      <div><b>人</b>一个写得出的名字</div>
+    </div>
+
+    <div class="cv-card">
+      <div class="tape" style="left:86px;top:-20px;transform:rotate(-3deg);width:136px;height:36px"></div>
+      <div class="hh"><span>本周要做的事</span><span>12.1</span></div>
+      <div class="rr"><span class="bx"></span><span>今天 · 带跳绳</span></div>
+      <div class="rr"><span class="bx"></span><span>明天 · 水彩 12 色</span></div>
+      <div class="rr"><span class="bx"></span><span>周五前 · 回执签字</span></div>
+      <div class="rr"><span class="bx"></span><span>周六 8:30 · 家长会</span></div>
+    </div>
+
+    <div class="cv-fig"><img src="../03-素材/形象/02-全身立绘-透明底.png" alt=""></div>
+    <div class="cv-note">三张纸的模板，最后一页都在</div>
+  </div>
+
+  <div class="cta"><span class="s">存下来，明早照着填</span><span class="s"><b>收藏</b> 这一页</span></div>
+</div>
+
+<!-- ================= 02 原来 ================= -->
+<div class="slide" id="s2">
+  <div class="top"><span>十分钟家长 · 原来</span><span class="pg">02</span></div>
+  <h2>听了三遍<br>还是<b style="color:var(--red)">漏了</b></h2>
+
+  <div style="display:flex;gap:36px;margin-top:22px;align-items:flex-start">
+    <div style="flex:0 0 440px">
+      <div class="phone">
+        <div class="bar">三年二班家长群（48）</div>
+        <div class="msg"><div class="av"></div><div class="mb"><div class="wave"><i style="height:10px"></i><i style="height:20px"></i><i style="height:32px"></i><i style="height:22px"></i></div><span class="dur">20″</span></div></div>
+        <div class="msg"><div class="av"></div>
+          <div class="mb" style="background:#fff;border-color:var(--ink)">
+            <div class="ring"></div>
+            <div class="wave"><i style="height:10px"></i><i style="height:26px"></i><i style="height:38px"></i><i style="height:28px"></i><i style="height:14px"></i></div><span class="dur">38″</span>
+          </div>
+        </div>
+        <div class="msg"><div class="av"></div><div class="mb"><div class="wave"><i style="height:12px"></i><i style="height:28px"></i><i style="height:18px"></i></div><span class="dur">27″</span></div></div>
+        <div class="msg"><div class="av" style="background:#eef2ee"></div><div class="tb">收到</div></div>
+        <div class="msg"><div class="av" style="background:#eef2ee"></div><div class="tb">收到，谢谢老师</div></div>
+      </div>
+      <p style="font-family:var(--cute);font-size:20px;color:#8a6a2a;margin-top:12px;text-align:center">群里 48 个人，45 个回了「收到」</p>
+    </div>
+
+    <div style="flex:1;padding-top:4px">
+      <div style="background:#fff;border:3px solid var(--red);padding:18px 20px">
+        <div style="font-family:var(--cute);font-size:21px;color:var(--red)">红框那条，第 34 秒才说</div>
+        <div style="font-size:22px;line-height:1.7;color:#3a352d;margin-top:6px">「……对了，明天体育课记得带跳绳。」前面 33 秒都在说春游。</div>
+      </div>
+
+      <div style="margin-top:22px">
+        <div style="font-family:var(--cute);font-size:23px;color:var(--red);padding-bottom:6px">为什么会漏</div>
+        <div class="reason"><div class="rn">01</div><div class="rt">口语句子长，一件事后面还挂着<b>下一件</b></div></div>
+        <div class="reason"><div class="rn">02</div><div class="rt">语音<b>搜不了</b>，想确认只能从头再听一遍</div></div>
+        <div class="reason"><div class="rn">03</div><div class="rt">记在脑子里，没有<b>「勾掉」</b>这个动作</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cost">
+    <div class="ct">漏掉的那一条，第二天早上是这样结算的</div>
+    <div class="cline">
+      <div class="cs"><div class="h">7:05</div><div class="t">背上书包<br>才想起来</div></div>
+      <div class="ar">→</div>
+      <div class="cs"><div class="h">7:20</div><div class="t">跑下楼<br>文具店</div></div>
+      <div class="ar">→</div>
+      <div class="cs"><div class="h">7:45</div><div class="t">校门口堵住<br>车进不去</div></div>
+      <div class="ar">→</div>
+      <div class="cs"><div class="h">7:58</div><div class="t">迟到两分钟<br>值日没赶上</div></div>
+    </div>
+    <div style="margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;display:flex;gap:10px;align-items:baseline">
+      <span style="font-family:var(--cute);font-size:18px;color:var(--go);flex:0 0 auto">已经漏了</span>
+      <span style="font-size:19px;color:#3a352d;line-height:1.55">给老师发一句「今天忘了带跳绳，明天补上」，比装没看见强十倍。</span>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:16px;margin-top:auto;align-items:flex-end">
+    <img src="../03-素材/贴纸/小猫.png" style="width:92px;transform:rotate(-7deg);margin-bottom:12px" alt="">
+    <div style="flex:1;background:#2f4a3a;padding:22px 26px">
+      <div style="font-family:var(--cute);font-size:23px;color:#f6e8c9">所以我不听了，我把它写下来</div>
+      <div style="font-size:22px;line-height:1.7;color:#fffdf8;margin-top:2px">听，是被动的；写，才会发现少了一条。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 03 三步 ================= -->
+<div class="slide" id="s3">
+  <div class="top"><span>十分钟家长 · 做法</span><span class="pg">03</span></div>
+  <h2>三步，<em>五分钟</em></h2>
+  <p class="sub">不用装新东西，手机里现成的就够。</p>
+
+  <div class="stk" style="right:54px;top:196px;width:100px;transform:rotate(9deg)"><img src="../03-素材/贴纸/灯泡.png" alt=""></div>
+
+  <div style="display:flex;flex-direction:column;gap:18px;margin-top:26px">
+    <div class="steprow" style="transform:rotate(-.6deg)">
+      <div class="idx">1</div>
+      <div style="flex:1"><h3>把语音转成字</h3><p>长按那条语音，点「转文字」。听一遍改成看一遍，中间那一段就跑不掉了。</p></div>
+      <div style="font-family:var(--sans);font-size:15px;color:#a8a093;width:96px;text-align:right;line-height:1.5">1 分钟</div>
+    </div>
+    <div class="steprow" style="transform:rotate(.5deg);margin-left:24px">
+      <div class="idx">2</div>
+      <div style="flex:1"><h3>只留三样东西</h3><p>什么时候、带什么或做什么、谁去做。其余全删。</p>
+        <div class="tip">连「重要通知」四个字都不要。</div></div>
+      <div style="font-family:var(--sans);font-size:15px;color:#a8a093;width:96px;text-align:right;line-height:1.5">2 分钟</div>
+    </div>
+    <div class="steprow" style="transform:rotate(-.4deg)">
+      <div class="idx">3</div>
+      <div style="flex:1"><h3>写成四行</h3><p>一行一件事，前面留个方框，出门前自己勾。</p></div>
+      <div style="font-family:var(--sans);font-size:15px;color:#a8a093;width:96px;text-align:right;line-height:1.5">2 分钟</div>
+    </div>
+  </div>
+
+  <div style="display:flex;margin-top:26px;border:3px solid var(--line);background:#fff">
+    <div style="flex:1;padding:20px 22px;border-right:1px solid var(--line)">
+      <div style="font-family:var(--cute);font-size:19px;color:var(--muted)">以前</div>
+      <div style="font-family:var(--sans);font-size:36px;font-weight:900;color:var(--red);margin-top:2px">听 3 遍</div>
+      <div style="font-size:20px;color:var(--muted)">还是漏</div>
+    </div>
+    <div style="flex:1;padding:20px 22px;border-right:1px solid var(--line)">
+      <div style="font-family:var(--cute);font-size:19px;color:var(--muted)">现在</div>
+      <div style="font-family:var(--sans);font-size:36px;font-weight:900;color:var(--go);margin-top:2px">5 分钟</div>
+      <div style="font-size:20px;color:var(--muted)">一次就够</div>
+    </div>
+    <div style="flex:1;padding:20px 22px">
+      <div style="font-family:var(--cute);font-size:19px;color:var(--muted)">花钱</div>
+      <div style="font-family:var(--sans);font-size:36px;font-weight:900;color:#b98b2c;margin-top:2px">0 元</div>
+      <div style="font-size:20px;color:var(--muted)">不用开会员</div>
+    </div>
+  </div>
+
+  <div style="margin-top:22px;border-left:6px solid var(--gold);padding-left:18px">
+    <div style="font-family:var(--cute);font-size:21px;color:#8a6a2a">哪一步最容易卡住</div>
+    <div style="font-size:22px;line-height:1.7;color:#3a352d;margin-top:2px">第二步。舍不得删，是这一步最大的敌人——留得越多，越没人看。</div>
+  </div>
+
+  <div class="demo" style="transform:rotate(-.4deg)">
+    <div class="dside bad">
+      <div class="dl">转出来的原话（88 字）</div>
+      <div class="dt">各位家长<strong>注意一下</strong>，明天学校组织春游，大家<s>辛苦配合</s>……对了<s>那个</s>，明天体育课<s>记得</s>带跳绳，<s>还有</s>回执周四前交<s>一下</s>。</div>
+    </div>
+    <div class="dside good">
+      <div class="dl">只留三样（11 字）</div>
+      <div class="dt">今天 · 带跳绳<br>周四前 · 交回执</div>
+    </div>
+  </div>
+
+  <div class="cta" style="margin-top:auto"><span class="s">下一层：把它画成一张卡</span></div>
+</div>
+
+<!-- ================= 04 模板 ================= -->
+<div class="slide" id="s4">
+  <div class="top"><span>十分钟家长 · 模板</span><span class="pg">04</span></div>
+  <h2>这张卡<br><em>照着画就行</em></h2>
+
+  <div style="display:flex;gap:30px;margin-top:26px;align-items:flex-start">
+    <div style="flex:1;position:relative;padding-left:40px">
+      <div style="position:absolute;left:10px;top:0;bottom:0;width:1px;background:repeating-linear-gradient(180deg,#b98b2c 0 7px,transparent 7px 13px)"></div>
+      <div style="position:absolute;left:-8px;top:44%;font-family:var(--sans);font-size:15px;color:#b98b2c;letter-spacing:.1em;transform:rotate(-90deg);transform-origin:left center">高 14.8 cm</div>
+
+      <div class="form" style="transform:rotate(-.8deg)">
+        <div class="tape" style="left:calc(50% - 80px);top:-20px;transform:rotate(-2deg);width:160px;height:38px"></div>
+        <div class="fh"><span class="t">本周要做的事</span><span class="d">＿＿ 月 ＿＿ 日</span></div>
+        <div class="fr"><span class="bx"></span><span class="c1">今天</span><span class="c2"></span><span class="c3">谁</span></div>
+        <div class="fr"><span class="bx"></span><span class="c1">明天</span><span class="c2"></span><span class="c3">谁</span></div>
+        <div class="fr"><span class="bx"></span><span class="c1">周五前</span><span class="c2"></span><span class="c3">谁</span></div>
+        <div class="fr"><span class="bx"></span><span class="c1">周末</span><span class="c2"></span><span class="c3">谁</span></div>
+        <div class="ff">贴在：＿＿＿＿＿＿＿＿＿＿＿＿＿＿</div>
+      </div>
+      <div style="text-align:right;font-family:var(--sans);font-size:15px;color:#b98b2c;letter-spacing:.1em;margin-top:8px">宽 21 cm · A5 横放</div>
+    </div>
+
+    <div style="flex:0 0 296px;padding-top:10px">
+      <div class="frame" style="transform:rotate(1.4deg)"><img src="../03-素材/形象/05-指点表格.png" alt=""></div>
+      <p class="pen" style="font-size:25px;margin-top:18px">打印店 A5 一张五毛，<br>手画也行。</p>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:16px;margin-top:26px">
+    <div style="flex:1;border:3px solid var(--line);background:#fff;padding:16px 18px">
+      <div style="font-family:var(--cute);font-size:19px;color:#b98b2c">① 左边写时间</div>
+      <div style="font-size:20px;line-height:1.6;color:#3a352d;margin-top:4px">「今天」「明天」「周五前」，写死一点，别写「近期」</div>
+    </div>
+    <div style="flex:1;border:3px solid var(--line);background:#fff;padding:16px 18px">
+      <div style="font-family:var(--cute);font-size:19px;color:#b98b2c">② 中间写事</div>
+      <div style="font-size:20px;line-height:1.6;color:#3a352d;margin-top:4px">只写动词加名词，比如「带跳绳」，不写「记得带跳绳哦」</div>
+    </div>
+    <div style="flex:1;border:3px solid var(--line);background:#fff;padding:16px 18px">
+      <div style="font-family:var(--cute);font-size:19px;color:#b98b2c">③ 右边写谁</div>
+      <div style="font-size:20px;line-height:1.6;color:#3a352d;margin-top:4px">孩子、妈妈、爸爸，写名字。这一栏省了，全家都以为别人会带</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:16px;margin-top:22px;border:2px dotted var(--line);background:#fff;padding:14px 20px;align-items:center">
+    <span style="font-family:var(--cute);font-size:19px;color:var(--red);flex:0 0 auto">不要写上去的三样</span>
+    <span style="font-size:20px;color:#3a352d;line-height:1.5">家长群的原话　·　老师的语气　·　「记得」两个字</span>
+  </div>
+
+  <div style="margin-top:auto;border-left:6px solid var(--gold);padding-left:18px">
+    <div style="font-family:var(--cute);font-size:21px;color:#8a6a2a">三个地方不能省</div>
+    <div style="font-size:21px;line-height:1.7;color:#3a352d;margin-top:2px">左边的时间，中间的事项，右边的「谁」。省掉哪一栏，这张纸都会变成一张废话。</div>
+  </div>
+  <div class="cta" style="margin-top:14px"><span class="s">这张是空的，下页填给你看</span></div>
+</div>
+
+<!-- ================= 05 成品 ================= -->
+<div class="slide" id="s5">
+  <div class="top"><span>十分钟家长 · 填好的样子</span><span class="pg">05</span></div>
+  <h2>填完，<em>就这样</em></h2>
+
+  <div class="bigform" style="margin-top:24px">
+    <div class="tape" style="left:calc(50% - 84px);top:-22px;transform:rotate(2deg);width:168px;height:40px"></div>
+    <div class="bh"><span class="t">本周要做的事</span><span class="d">12 月 1 日 · 第 14 周</span></div>
+    <div class="br"><span class="bx"></span><span class="w">今天 18:00</span><span class="x">带跳绳，体育课要用</span><span class="who-chip">孩子</span></div>
+    <div class="br"><span class="bx"></span><span class="w">明天</span><span class="x">美术：水彩 12 色 + 8 开素描纸 2 张</span><span class="who-chip">妈妈</span></div>
+    <div class="br"><span class="bx"></span><span class="w">周五前</span><span class="x">回执签字交回，老师要收</span><span class="who-chip">爸爸</span></div>
+    <div class="br"><span class="bx"></span><span class="w">周六 8:30</span><span class="x">家长会，教室在三楼东侧</span><span class="who-chip">爸爸</span></div>
+  </div>
+
+  <div style="display:flex;gap:22px;margin-top:24px;align-items:stretch">
+    <div style="flex:1;border:3px dashed var(--line);padding:18px 22px">
+      <div style="font-family:var(--cute);font-size:21px;color:var(--go)">写的时候两个习惯</div>
+      <div style="font-size:21px;line-height:1.85;color:#3a352d;margin-top:4px">
+        一、事项后面补一句「为什么要带」，孩子才知道不是妈妈随口说的<br>
+        二、不写「记得带」，只写「带跳绳」
+      </div>
+    </div>
+    <div style="flex:0 0 200px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border:3px solid var(--ink);background:var(--gold-soft);padding:12px">
+      <img src="../03-素材/贴纸/勾选.png" style="width:78px" alt="">
+      <div style="font-family:var(--cute);font-size:20px;color:#8a6a2a;text-align:center;line-height:1.4">勾掉一条<br>就是办完一件</div>
+    </div>
+  </div>
+
+  <p class="pen" style="margin-top:24px;font-size:28px">贴在玄关，出门前十秒扫一眼，比在群里回「收到」有用。</p>
+
+  <div style="margin-top:22px;border-left:6px solid var(--go);padding-left:18px">
+    <div style="font-family:var(--cute);font-size:21px;color:var(--go)">到了周日晚上</div>
+    <div style="font-size:21px;line-height:1.7;color:#3a352d;margin-top:2px">划掉一整张，换一张空的。别把旧的和新的挤在一张上——挤了就不想看了。</div>
+  </div>
+
+  <div style="margin-top:22px;border:3px solid var(--line);background:#fff;padding:16px 22px">
+    <div style="font-family:var(--cute);font-size:20px;color:var(--go);margin-bottom:2px">同一件事，三种写法</div>
+    <div class="wrongrow"><span class="m x">✕</span><span class="txt">准备一下明天要带的东西</span><span class="why">看不出要带什么</span></div>
+    <div class="wrongrow"><span class="m x">✕</span><span class="txt">记得明天带跳绳啊，别忘了</span><span class="why">像催，会被跳过</span></div>
+    <div class="wrongrow"><span class="m v">✓</span><span class="txt">今天 18:00 · 带跳绳</span><span class="why">一眼能照做</span></div>
+  </div>
+
+  <div class="cta" style="margin-top:auto"><span class="s">四行字，A5 一张，没有一个字是废话</span></div>
+</div>
+
+<!-- ================= 06 另外两张纸 ================= -->
+<div class="slide" id="s6">
+  <div class="top"><span>十分钟家长 · 顺手多做两张</span><span class="pg">06</span></div>
+  <h2>再顺手<br><span class="num">两张</span>纸</h2>
+  <p class="sub">三张纸，一个小夹子，贴在玄关就够了。</p>
+
+  <div style="display:flex;gap:26px;margin-top:26px;align-items:flex-start">
+    <div class="mini-card" style="flex:1.12;transform:rotate(-1.2deg)">
+      <div class="mt">第 02 张 · 一周时间轴</div>
+      <div class="week">
+        <div><b>一</b></div><div><b>二</b></div><div><b>三</b></div><div><b>四</b></div><div><b>五</b></div><div><b>六</b></div><div><b>日</b></div>
+      </div>
+      <div style="font-size:20px;line-height:1.65;color:#4a443c;margin-top:14px">只填学校固定不变的事：哪天值日、哪个下午有社团、几号开家长会。会变动的那些，照旧写第 01 张。</div>
+    </div>
+    <div class="mini-card" style="flex:1;transform:rotate(1.4deg);margin-top:30px">
+      <div class="mt">第 03 张 · 出门前 30 秒</div>
+      <div style="display:flex;gap:10px;align-items:flex-start;font-size:21px;line-height:1.6;margin-top:12px"><span class="bx" style="margin-top:5px"></span><span>看第 01 张，今天那行勾了吗</span></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;font-size:21px;line-height:1.6;margin-top:10px"><span class="bx" style="margin-top:5px"></span><span>水杯、红领巾、校牌，摸一遍</span></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;font-size:21px;line-height:1.6;margin-top:10px"><span class="bx" style="margin-top:5px"></span><span>不问「都带了吗」，让他自己念一遍</span></div>
+      <div style="font-family:var(--cute);font-size:19px;color:#8a6a2a;margin-top:12px">最后一条最难，也最有用。</div>
+    </div>
+  </div>
+
+  <div class="chain">
+    <div class="c" style="transform:rotate(-.8deg)"><div class="n">第 01 张</div><div class="d">管这一周</div></div>
+    <div class="ar">+</div>
+    <div class="c" style="transform:rotate(.6deg)"><div class="n">第 02 张</div><div class="d">管整学期</div></div>
+    <div class="ar">+</div>
+    <div class="c" style="transform:rotate(-.6deg)"><div class="n">第 03 张</div><div class="d">管每天早上那 30 秒</div></div>
+    <div class="ar">=</div>
+    <div class="c" style="background:var(--gold-soft);transform:rotate(.8deg)"><div class="n">玄关一块地方</div><div class="d">出门前不用问任何人</div></div>
+  </div>
+
+  <div style="margin-top:26px;background:#2f4a3a;padding:24px 28px">
+    <div style="font-family:var(--cute);font-size:24px;color:#f6e8c9">为什么不合成一张</div>
+    <div style="font-size:22px;line-height:1.72;color:#fffdf8;margin-top:4px">三层各管各的，才不会互相挤成一团。合成一张，信息一多，谁都不看。</div>
+  </div>
+
+  <div style="display:flex;gap:16px;margin-top:22px">
+    <div style="flex:1;border:2px dashed var(--line);background:#fff;padding:16px 18px">
+      <div style="font-family:var(--cute);font-size:19px;color:#8a6a2a">没有打印机</div>
+      <div style="font-size:19px;line-height:1.6;color:#3a352d;margin-top:2px">笔记本裁一张，对折，就是 A5</div>
+    </div>
+    <div style="flex:1;border:2px dashed var(--line);background:#fff;padding:16px 18px">
+      <div style="font-family:var(--cute);font-size:19px;color:#8a6a2a">不想画格子</div>
+      <div style="font-size:19px;line-height:1.6;color:#3a352d;margin-top:2px">一叠便签，一张写一件事</div>
+    </div>
+    <div style="flex:1;border:2px dashed var(--line);background:#fff;padding:16px 18px">
+      <div style="font-family:var(--cute);font-size:19px;color:#8a6a2a">给孩子看的</div>
+      <div style="font-size:19px;line-height:1.6;color:#3a352d;margin-top:2px">字写大，一行别超过八个字</div>
+    </div>
+  </div>
+
+  <p class="pen" style="margin-top:auto;font-size:27px">一个夹子，五块钱，比任何 App 都管用。</p>
+
+  <div class="cta" style="margin-top:14px"><span class="s">三张都能手画，一张 A5 五毛</span></div>
+</div>
+
+<!-- ================= 07 收尾 ================= -->
+<div class="slide" id="s7">
+  <div class="top"><span>十分钟家长 · 拿去用</span><span class="pg">07</span></div>
+  <h2>这周就<br><em>先用起来</em></h2>
+  <p class="sub">不用一次全上，先只做第 01 张。用顺手了再加第二张。</p>
+
+  <div style="display:flex;gap:28px;margin-top:26px;align-items:flex-start">
+    <div style="flex:0 0 300px">
+      <div class="frame" style="transform:rotate(-1.2deg)"><img src="../03-素材/形象/04-双手递卡.png" alt=""></div>
+    </div>
+    <div style="flex:1;padding-top:2px">
+      <div style="border:3px solid var(--ink);background:#fff;padding:20px 22px">
+        <div style="font-family:var(--cute);font-size:22px;color:var(--go)">三步再压成一句</div>
+        <div style="font-size:24px;line-height:1.7;color:#3a352d;margin-top:6px">转成字 → 只留时间、东西、人 → 写成四行贴门口。</div>
+      </div>
+      <div style="border:3px solid var(--line);background:#fff;padding:18px 22px;margin-top:14px">
+        <div style="font-family:var(--cute);font-size:20px;color:#8a6a2a">说句实在的</div>
+        <div style="font-size:21px;line-height:1.72;color:#3a352d;margin-top:4px">模板能给，判断得你自己来。哪条重要、谁去做，机器猜不准，也不该由它猜。</div>
+      </div>
+      <div style="padding:14px 18px;background:#f6f2e8;margin-top:14px">
+        <span style="font-size:18px;color:#8a8070;line-height:1.7">懒得自己动手转字的话，记这一句就够：<b style="color:#5a5346">只留时间、东西、人，其余全删。</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:26px;border-top:2px dashed var(--line);padding-top:20px">
+    <div style="font-family:var(--cute);font-size:21px;color:var(--go);margin-bottom:10px">明天早上，只做这三件</div>
+    <div style="display:flex;gap:14px">
+      <div style="flex:1;border:2px solid var(--line);background:#fff;padding:14px 16px;font-size:20px;line-height:1.55;color:#3a352d">① 把昨天那条语音转成字</div>
+      <div style="flex:1;border:2px solid var(--line);background:#fff;padding:14px 16px;font-size:20px;line-height:1.55;color:#3a352d">② 划掉所有形容词，只留三样</div>
+      <div style="flex:1;border:2px solid var(--line);background:#fff;padding:14px 16px;font-size:20px;line-height:1.55;color:#3a352d">③ 写四行，贴上去</div>
+    </div>
+  </div>
+
+  <div class="stk" style="right:64px;bottom:196px;width:92px;transform:rotate(7deg)"><img src="../03-素材/贴纸/小猫.png" alt=""></div>
+
+  <div class="collbox">
+    <div class="ch">这期属于合集《家长的三张纸》</div>
+    <div class="collgrid">
+      <div class="on">第 01 张<br>本周待办</div>
+      <div>第 02 张<br>一周时间轴</div>
+      <div>第 03 张<br>出门 30 秒</div>
+      <div>第 04 张<br>假期实践</div>
+      <div>第 05 张<br>错题一页</div>
+    </div>
+  </div>
+
+  <div style="margin-top:auto;border-top:2px solid var(--ink);padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div>
+      <div style="font-family:var(--cute);font-size:22px;color:var(--muted)">下一期</div>
+      <div style="font-family:var(--sans);font-weight:900;font-size:34px;margin-top:2px;line-height:1.25">8 页活动方案，<br>只挑 <span style="color:var(--gold)">3</span> 件事</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-family:var(--cute);font-size:23px;color:var(--go);line-height:1.5">别慌，<br>十分钟的事。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const q=new URLSearchParams(location.search);
+const s=q.get('s');
+if(s){document.body.classList.remove('all');
+  document.querySelectorAll('.slide').forEach(e=>e.classList.remove('on'));
+  const el=document.getElementById('s'+s); if(el)el.classList.add('on');}
+</script>
+</body>
+</html>

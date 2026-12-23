@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>AI 能力探测</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #FBF3E1;
+    color: #2F4A3A;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    padding: 22px 18px 34px;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 21px; letter-spacing: 1px; margin-bottom: 8px; }
+  .sub { font-size: 12.5px; line-height: 1.7; color: #6B7A6C; margin-bottom: 18px; }
+  .sub b { color: #2F4A3A; }
+  .btn {
+    display: block; width: 100%; border: 0; border-radius: 10px;
+    background: #2F4A3A; color: #FBF3E1; font-size: 15.5px; font-weight: 700;
+    letter-spacing: 1px; padding: 14px 0; margin-bottom: 10px;
+    font-family: inherit;
+  }
+  .btn:active { background: #24382C; transform: scale(0.99); }
+  .btn[disabled] { opacity: .55; }
+  .btn.ghost { background: transparent; color: #2F4A3A; border: 1px solid #C9BFA5; font-weight: 600; }
+  .btn.ghost:active { background: #F1E8D4; transform: scale(0.99); }
+  .card {
+    background: #FFFDF4; border: 1px solid #E2D8BF; border-radius: 12px;
+    padding: 12px 13px; margin-bottom: 12px;
+  }
+  .row { display: flex; align-items: flex-start; padding: 9px 0; border-bottom: 1px dashed #EDE4CE; }
+  .row:last-child { border-bottom: 0; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #CFC6B0; margin: 6px 10px 0 0; flex: 0 0 9px; }
+  .dot.ok { background: #3C7A58; }
+  .dot.fail { background: #A8553A; }
+  .dot.warn { background: #D9A13B; }
+  .body { flex: 1 1 auto; min-width: 0; }
+  .name { font-size: 13.5px; font-weight: 700; line-height: 1.5; }
+  .detail {
+    font-size: 11.5px; line-height: 1.65; color: #6B7A6C; margin-top: 3px;
+    word-break: break-all; white-space: pre-wrap;
+  }
+  .detail.mono { font-family: Menlo, Consolas, monospace; font-size: 11px; }
+  .thumb { width: 56px; height: 56px; border-radius: 8px; border: 1px solid #E2D8BF; display: block; margin-top: 6px; }
+  .env { font-size: 11px; line-height: 1.7; color: #8A9689; word-break: break-all; margin-top: 14px; }
+  .verdict { margin-top: 4px; padding: 12px 13px; border-radius: 12px; background: #F3EEDC; border: 1px solid #E2D8BF; font-size: 12.5px; line-height: 1.75; }
+  .verdict b { color: #A8553A; }
+  .sect { font-size: 12px; font-weight: 700; color: #6B7A6C; letter-spacing: 1px; margin: 16px 0 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI 能力探测</h1>
+  <p class="sub">这个页面只做一件事：在真实容器里跑一遍平台 AI，看它<b>能不能用</b>、<b>能不能吃图片</b>。请在小红书 App 内打开小工具后点下面的按钮，等结果跑完。</p>
+
+  <button class="btn" id="run" type="button">开始检测</button>
+  <button class="btn ghost" id="again" type="button">再跑一次</button>
+
+  <div class="sect">检测项</div>
+  <div class="card" id="list"></div>
+
+  <div class="verdict" id="verdict" hidden></div>
+
+  <div class="env" id="env"></div>
+</div>
+<script src="./probe.js"></script>
+</body>
+</html>
